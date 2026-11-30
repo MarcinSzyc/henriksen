@@ -66,6 +66,10 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
   - **Czyje to?** (kafel `#en-t-whose`, widok `#enw`, hash `#angielski-czyje`, moduł `en-whose`, puchar `en-whose`, lekcja `LX` „whose”): 4 tematy `WH_TOPICS`
     (my/your/his… z pułapkami it's/they're, Whose…? is it / are they, imię + 's, zwroty z lekcji: Help me, What's happening?, It's my fault, What a mess!),
     `whQs`, sesja `cfg:{mode:"whose",topic}`, punkty jak A1.
+  - **Our things** (rozdział 3 podręcznika; kafel `#en-t-things`, widok `#enr`, hash `#angielski-rzeczy`, moduł `en-things`, puchar `en-things`, lekcja `LX` „things”):
+    7 tematów `OT_TOPICS` (my things `OT_POSS`, meble `OT_HOME`, przyimki in/on/under/behind/in front of/next to, this/that/these/those, zakupy i ceny w £/p
+    z resztą i sumą, recykling z tekstu podręcznika, powtórka z „Czyje to?” – generatory `WH_BY`). `otQs` (mix = 16), sesja `cfg:{mode:"things",topic}`, punkty jak A1.
+    Pytanie może mieć `pic` (HTML/SVG nad treścią w `#enq-clk`, `a1Q` je przenosi): `otPrep(przyimek, "box"|"table")` – kot i pudełko/stół, `otArrow(daleko, emoji, ile)` – strzałka blisko/daleko.
 - **Szachy** (kafel `#t-sz`, widoki `#sz` (3 kafle), `#szl` lekcje, `#szz` ustawienia zadań, `#szo` przeciwnicy, `#szg` jedna szachownica `#szb`;
   hashe `#szachy…`; przedmiot `subj:"sz"`, moduły `sz-nauka` / `sz-zadania` / `sz-gra`). Pliki w `chess/`: `chess.js` (chess.js 1.4.0 ESM, BSD,
   wczytywany `szLoad()` przez `import()`), `puzzles.json` (480 zadań mat w 1/2/3 z bazy Lichess, CC0; skrypt `tools/lichess_puzzles.py`),

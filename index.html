@@ -555,7 +555,7 @@ h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .lx-ex b{font-size:1.05rem}.lx-ex span{color:var(--muted);font-size:.9rem}
 .lx-tip{background:rgba(252,196,25,.15);border:2px solid #fcc419;border-radius:14px;padding:10px 12px}
 .lx-bad{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}.lx-bad span:first-child{color:#e03131}.lx-bad span:last-child{color:#2b8a3e}
-.tile.en-t4{background:linear-gradient(135deg,#f76707,#9c36b5)}.tile.en-t6{background:linear-gradient(135deg,#1c7ed6,#c2255c)}.tile.en-t7{background:linear-gradient(135deg,#7048e8,#0ca678)}
+.tile.en-t4{background:linear-gradient(135deg,#f76707,#9c36b5)}.tile.en-t6{background:linear-gradient(135deg,#1c7ed6,#c2255c)}.tile.en-t7{background:linear-gradient(135deg,#7048e8,#0ca678)}.tile.en-t8{background:linear-gradient(135deg,#e8590c,#2b8a3e)}
 .lx-clk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.lx-clk>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.82rem}.lx-clk span{color:var(--muted);font-weight:700}
 #ena-mix .wm,#enh-mix .wm,#en-t-learn .wm{font-size:2.9rem}
 .en-clk{display:flex;justify-content:center;margin:2px 0 6px}.en-clk[hidden]{display:none}
@@ -1475,6 +1475,7 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <button type="button" class="tile en pl-t en-t4" id="en-t-a1" data-new="2026-11-08"><span class="wm" aria-hidden="true">isn't · can't</span><span class="tt">Podstawy A1</span><small>Skróty isn't, haven't, can't, do / does, a / an i więcej</small></button>
   <button type="button" class="tile en pl-t en-t6" id="en-t-time" data-new="2026-11-10"><span class="wm" aria-hidden="true">3:15</span><span class="tt">Godziny</span><small>What time is it? o'clock, half past, a.m. i p.m.</small></button>
   <button type="button" class="tile en pl-t en-t7" id="en-t-whose" data-new="2026-11-15"><span class="wm" aria-hidden="true">Whose?</span><span class="tt">Czyje to?</span><small>Whose…? my, his, her, their i Bartek's book</small></button>
+  <button type="button" class="tile en pl-t en-t8" id="en-t-things" data-new="2026-11-30"><span class="wm" aria-hidden="true">🎸 £</span><span class="tt">Our things</span><small>Rozdział 3: rzeczy i meble, in / on / under, this · these, How much is it?, recykling</small></button>
 </div>
 
 <div class="wrap" id="matl" hidden>
@@ -1541,6 +1542,14 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <button type="button" class="tile en pl-t en-t7" id="enw-mix"><span class="wm" aria-hidden="true">Whose?</span><span class="tt">Wszystko na raz</span><small id="enw-mix-s"></small></button>
   <div class="lbl" style="margin-top:12px">Tematy</div>
   <div class="tiles2 mat-tiles" id="enw-topics"></div>
+</div>
+
+<div class="wrap" id="enr" hidden>
+  <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Our things</h1></header>
+  <button type="button" class="more pmore lx-go" data-lxgo="things"><span><b>📘 Lekcja: Our things – nasze rzeczy</b><small>przedmioty, meble, gdzie coś jest, this / that, ceny i recykling</small></span></button>
+  <button type="button" class="tile en pl-t en-t8" id="enr-mix"><span class="wm" aria-hidden="true">🎸 £</span><span class="tt">Wszystko na raz</span><small id="enr-mix-s"></small></button>
+  <div class="lbl" style="margin-top:12px">Tematy</div>
+  <div class="tiles2 mat-tiles" id="enr-topics"></div>
 </div>
 
 <div class="wrap" id="ent" hidden>
@@ -2916,12 +2925,12 @@ const isWrong=(x,t)=>Math.abs(+String(x).replace(",",".")-answer(t))>1e-9;
 const sec=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
 
 /* Nawigacja: start (kafle) / gra / statystyki; przycisk "wstecz" telefonu wraca na start */
-const HASH={home:"",nat:"#przyroda",natv:"#przyroda-lekcja",his:"#historia",hisv:"#historia-opowiastka",matl:"#matematyka-nauka",matlv:"#matematyka-lekcja",enl:"#angielski-nauka",enlv:"#angielski-lekcja",ena:"#angielski-a1",enh:"#angielski-godziny",enw:"#angielski-czyje",lgf:"#flow",lgfg:"#flow-gra",lgt:"#trojki",lgm:"#mosty",lgs:"#mosty-gra",lg:"#lamiglowki",lgb:"#block-out",lgg:"#block-out-gra",szw:"#szachy-wyglad",szrules:"#szachy-zasady",sz:"#szachy",sz3:"#szachy-3d",szl:"#szachy-nauka",szop:"#szachy-otwarcia",szcf:"#szachy-ciekawostki",szz:"#szachy-zadania",szo:"#szachy-gra-wybor",szg:"#szachy-plansza",play:"#gra",stats:"#statystyki",pl:"#polski",plws:"#slowka",plw:"#slowka-gra",pld:"#dyktanda",pldt:"#dyktando",plzs:"#znaczenia",plz:"#znaczenia-gra",plzk:"#slownik",mat:"#matematyka",cups:"#puchary",lig:"#ligi",help:"#pomoc",kidcfg:"#co-widzi-dziecko",ptask:"#zadania",zd:"#zdrowie",reqs:"#prosby",admin:"#administracja",en:"#angielski",ent:"#to-be",enset:"#angielski-cwicz",enq:"#angielski-gra"};
-const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl",matlv:"matlv",enl:"enl",enlv:"enlv",ena:"ena",enh:"enh",enw:"enw",lgf:"lgf",lgfg:"lgfg",lgt:"lgt",lgm:"lgm",lgs:"lgs",lg:"lg",lgb:"lgb",lgg:"lgg",szw:"szw",szrules:"szrules",sz:"sz",sz3:"sz3",szl:"szl",szop:"szop",szcf:"szcf",szz:"szz",szo:"szo",szg:"szg",play:"play",stats:"stats-v",pl:"pl",plws:"plws",plw:"plw",pld:"pld",pldt:"pldt",plzs:"plzs",plz:"plz",plzk:"plzk",mat:"mat",cups:"cups",lig:"lig",help:"help",kidcfg:"kidcfg",ptask:"ptask",zd:"zd",reqs:"reqs",admin:"admin",en:"en",ent:"ent",enset:"enset",enq:"enq"};
+const HASH={home:"",nat:"#przyroda",natv:"#przyroda-lekcja",his:"#historia",hisv:"#historia-opowiastka",matl:"#matematyka-nauka",matlv:"#matematyka-lekcja",enl:"#angielski-nauka",enlv:"#angielski-lekcja",ena:"#angielski-a1",enh:"#angielski-godziny",enw:"#angielski-czyje",enr:"#angielski-rzeczy",lgf:"#flow",lgfg:"#flow-gra",lgt:"#trojki",lgm:"#mosty",lgs:"#mosty-gra",lg:"#lamiglowki",lgb:"#block-out",lgg:"#block-out-gra",szw:"#szachy-wyglad",szrules:"#szachy-zasady",sz:"#szachy",sz3:"#szachy-3d",szl:"#szachy-nauka",szop:"#szachy-otwarcia",szcf:"#szachy-ciekawostki",szz:"#szachy-zadania",szo:"#szachy-gra-wybor",szg:"#szachy-plansza",play:"#gra",stats:"#statystyki",pl:"#polski",plws:"#slowka",plw:"#slowka-gra",pld:"#dyktanda",pldt:"#dyktando",plzs:"#znaczenia",plz:"#znaczenia-gra",plzk:"#slownik",mat:"#matematyka",cups:"#puchary",lig:"#ligi",help:"#pomoc",kidcfg:"#co-widzi-dziecko",ptask:"#zadania",zd:"#zdrowie",reqs:"#prosby",admin:"#administracja",en:"#angielski",ent:"#to-be",enset:"#angielski-cwicz",enq:"#angielski-gra"};
+const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl",matlv:"matlv",enl:"enl",enlv:"enlv",ena:"ena",enh:"enh",enw:"enw",enr:"enr",lgf:"lgf",lgfg:"lgfg",lgt:"lgt",lgm:"lgm",lgs:"lgs",lg:"lg",lgb:"lgb",lgg:"lgg",szw:"szw",szrules:"szrules",sz:"sz",sz3:"sz3",szl:"szl",szop:"szop",szcf:"szcf",szz:"szz",szo:"szo",szg:"szg",play:"play",stats:"stats-v",pl:"pl",plws:"plws",plw:"plw",pld:"pld",pldt:"pldt",plzs:"plzs",plz:"plz",plzk:"plzk",mat:"mat",cups:"cups",lig:"lig",help:"help",kidcfg:"kidcfg",ptask:"ptask",zd:"zd",reqs:"reqs",admin:"admin",en:"en",ent:"ent",enset:"enset",enq:"enq"};
 let CUR="home";
 // znaczek „nowe” po skosie w rogu kafla: przez 7 dni od data-new="rrrr-mm-dd" (dodawaj przy każdej nowej sekcji)
 // kafel nadrzędny dziedziczy najnowszą datę z kafli w środku (aż do ekranu startowego); ukryte (wyłączone przez rodzica) się nie liczą
-const NEW_TREE={"t-math":["mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"]};
+const NEW_TREE={"t-math":["mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"]};
 function newDate(id){const el=$(id);if(!el||el.hidden) return "";const own=el.dataset.own??(el.dataset.own=el.dataset.new||"");
   return [own,...(NEW_TREE[id]||[]).map(newDate)].reduce((a,b)=>b>a?b:a,"");}
 function newBadges(){const now=Date.now();Object.keys(NEW_TREE).forEach(id=>{const el=$(id);if(!el) return;const d=newDate(id);if(d) el.dataset.new=d; else delete el.dataset.new;
@@ -3306,7 +3315,7 @@ function plLiveNow(){
 }
 function plShow(v){
   if(v==="pl") renderPl();
-  if(v==="szw") renderSzw();if(v==="szrules"){SZR={kid:SZR.kid,prefs:null,sec:SZR.sec};renderSzRules();}document.querySelectorAll("[data-lgr]").forEach(b=>{b.hidden=!(ME&&ME.role==="parent");});if(v==="ena") renderEnA1();if(v==="enh") renderEnH();if(v==="enw") renderEnW();if(v==="enl") renderEnl();if(v==="matl") renderMatl();if(v==="his") renderHis();if(v==="nat") renderNat();if(v!=="hisv"&&v!=="natv"){try{hisStop();}catch(e){}}if(v==="lg") renderLg();if(v==="lgb") renderLgb();if(v==="lgm") renderLgm();if(v==="lgf") renderLgf();try{if(v!=="lgs"&&BR&&BR.S) brStop();}catch(e){} /* zawsze świeże cele i ustawienia dziecka (np. po dodaniu celu) */if(v!=="szg") szHush();else szFace();if(v==="sz"){SZ3D=false;renderSz();}if(v==="sz3"){SZ3D=true;renderSz();}if(v==="szl") renderSzl();if(v==="szop") renderSzop();if(v==="szcf") renderSzcf();
+  if(v==="szw") renderSzw();if(v==="szrules"){SZR={kid:SZR.kid,prefs:null,sec:SZR.sec};renderSzRules();}document.querySelectorAll("[data-lgr]").forEach(b=>{b.hidden=!(ME&&ME.role==="parent");});if(v==="ena") renderEnA1();if(v==="enh") renderEnH();if(v==="enw") renderEnW();if(v==="enr") renderEnR();if(v==="enl") renderEnl();if(v==="matl") renderMatl();if(v==="his") renderHis();if(v==="nat") renderNat();if(v!=="hisv"&&v!=="natv"){try{hisStop();}catch(e){}}if(v==="lg") renderLg();if(v==="lgb") renderLgb();if(v==="lgm") renderLgm();if(v==="lgf") renderLgf();try{if(v!=="lgs"&&BR&&BR.S) brStop();}catch(e){} /* zawsze świeże cele i ustawienia dziecka (np. po dodaniu celu) */if(v!=="szg") szHush();else szFace();if(v==="sz"){SZ3D=false;renderSz();}if(v==="sz3"){SZ3D=true;renderSz();}if(v==="szl") renderSzl();if(v==="szop") renderSzop();if(v==="szcf") renderSzcf();
   if(window.S3&&v!=="szg") S3.pause();if(v==="szz") renderSzz();if(v==="szo") renderSzo();
   if(v==="plws") renderPws();
   if(v==="pld") renderPd();
@@ -4260,7 +4269,7 @@ function enShow(){
   FXC={card:$("enq-card"),eq:$("enq-q"),box:$("enq-qt")};
   $("enq-card").classList.remove("ok","bad");P.t0=Date.now();
   $("enq-count").textContent=`${P.i+1} / ${n}`;
-  $("enq-type").textContent=q.lab;$("enq-qt").textContent=q.q;$("enq-clk").hidden=!q.clk;$("enq-clk").innerHTML=q.clk?clkSvg(q.clk[0],q.clk[1]):"";$("enq-msg").textContent="";$("enq-q").classList.toggle("long",!!q.long);
+  $("enq-type").textContent=q.lab;$("enq-qt").textContent=q.q;$("enq-clk").hidden=!(q.clk||q.pic);$("enq-clk").innerHTML=q.clk?clkSvg(q.clk[0],q.clk[1]):q.pic||"";$("enq-msg").textContent="";$("enq-q").classList.toggle("long",!!q.long);
   $("enq-why").hidden=true;$("enq-next").hidden=true;$("enq-opts").hidden=false;
   $("enq-opts").classList.toggle("three",!!q.three);
   $("enq-opts").replaceChildren(...q.opts.map(o=>{const b=document.createElement("button");b.type="button";b.textContent=o;b.dataset.o=o;if(!q.long) b.className="w";return b;}));
@@ -4313,7 +4322,7 @@ $("enq-end").addEventListener("click",e=>{const b=e.target.closest("[data-a]");i
    Każdy temat ma generatory zadań: zwracają {lab,q,c,bad,why}; a1Q tasuje odpowiedzi. Quiz to ten sam enStart co To be,
    sesja cfg:{mode:"a1",topic:id}. Punkty: wybór formy 1, całe zdanie 2 (ptsW). */
 const a1R=a=>a[Math.floor(Math.random()*a.length)];
-const a1Q=x=>{const opts=shuffle([x.c,...[...new Set(x.bad)].filter(b=>b!==x.c).slice(0,3)]);return {lab:x.lab,q:x.q,c:x.c,opts,why:x.why,...(x.clk?{clk:x.clk}:{}),long:x.c.length>14||opts.some(o=>o.length>14)};};
+const a1Q=x=>{const opts=shuffle([x.c,...[...new Set(x.bad)].filter(b=>b!==x.c).slice(0,3)]);return {lab:x.lab,q:x.q,c:x.c,opts,why:x.why,...(x.clk?{clk:x.clk}:{}),...(x.pic?{pic:x.pic}:{}),long:x.c.length>14||opts.some(o=>o.length>14)};};
 const A1_BE=[["I","am","I'm","I'm not","Ja"],["You","are","You're","aren't","Ty"],["He","is","He's","isn't","On"],["She","is","She's","isn't","Ona"],
   ["It","is","It's","isn't","To"],["We","are","We're","aren't","My"],["They","are","They're","aren't","Oni"]];
 const A1_ADJ=["happy","tired","hungry","at home","at school","in the park","late","ten years old","cold","in the garden"];
@@ -4595,6 +4604,147 @@ $("en-t-whose").addEventListener("click",()=>go("enw"));
 $("enw-mix").addEventListener("click",()=>{if(!lxNeed("whose")) whStart("mix");});
 $("enw-topics").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b&&!lxNeed("whose")) whStart(b.dataset.t);});
 
+/* --- Angielski: Our things (rozdział 3 podręcznika: przedmioty, meble, przyimki miejsca, this/that/these/those, zakupy i ceny, recykling) ---
+   Tematy jak w „Czyje to?” (generatory {lab,q,c,bad,why,pic?}, a1Q), sesja cfg:{mode:"things",topic}, punkty jak A1. Lekcja LX "things".
+   pic = obrazek SVG nad pytaniem (#enq-clk): otPrep (kot i pudełko / stół), otArrow (blisko / daleko). */
+const OT_NEW="2026-11-30";
+// [angielski, polski, emoji (może być pusty)]
+const OT_POSS=[["board game","gra planszowa","🎲"],["electric toothbrush","elektryczna szczoteczka do zębów","🪥"],["games console","konsola do gier","🎮"],["guitar","gitara","🎸"],["laptop","laptop","💻"],["skateboard","deskorolka","🛹"],
+  ["charger","ładowarka","🔌"],["hairbrush","szczotka do włosów",""],["helmet","kask",""],["sketchbook","szkicownik",""],["smartwatch","smartwatch","⌚"],["sunglasses","okulary przeciwsłoneczne","🕶️"],["tablet","tablet",""],["water bottle","butelka na wodę",""],["earphones","słuchawki","🎧"]];
+const OT_HOME=[["armchair","fotel",""],["bed","łóżko","🛏️"],["bookcase","regał na książki",""],["box","pudełko","📦"],["cupboard","szafka",""],["lamp","lampa",""],["mirror","lustro","🪞"],["plant","roślina","🪴"],
+  ["poster","plakat",""],["rug","chodnik, dywanik",""],["shelf","półka",""],["sofa","sofa","🛋️"],["table","stół",""],["wardrobe","szafa na ubrania",""],["desk","biurko",""]];
+const OT_END=[["lap","top"],["skate","board"],["smart","watch"],["hair","brush"],["cup","board"],["book","case"],["ward","robe"],["arm","chair"],["mir","ror"],["post","er"],["sun","glasses"],["sketch","book"],["head","phones"]];
+const OT_RID=[["You wear it on your head when you ride a bike.","helmet","kask"],["You play music on it. It has six strings.","guitar","gitara"],["You put water in it and take it to school.","water bottle","butelka na wodę"],
+  ["You wear them when it's sunny.","sunglasses","okulary przeciwsłoneczne"],["It tells the time. It's on your hand.","smartwatch","smartwatch"],["You brush your teeth with it.","electric toothbrush","elektryczna szczoteczka do zębów"],
+  ["You brush your hair with it.","hairbrush","szczotka do włosów"],["Your phone needs it when the battery is low.","charger","ładowarka"],["You draw pictures in it.","sketchbook","szkicownik"],
+  ["You ride it in the park. It has four small wheels.","skateboard","deskorolka"],["You play it with your family on the table.","board game","gra planszowa"],["You listen to music with them.","earphones","słuchawki"]];
+const OT_HRID=[["You sleep in it.","bed","łóżko"],["You put your clothes in it.","wardrobe","szafa na ubrania"],["You see your face in it.","mirror","lustro"],["It's on the wall. You put your books on it.","shelf","półka"],
+  ["It's a big, soft chair.","armchair","fotel"],["It's on the floor. It's small and soft.","rug","dywanik"],["It's on the wall. It's a big picture of your favourite star.","poster","plakat"],
+  ["It's green and it needs water.","plant","roślina"],["It gives light at night.","lamp","lampa"],["You do your homework at it.","desk","biurko"]];
+const OT_ROOM=[["What's your bedroom like?","It's big and it's cool."],["Where is your desk?","It's next to the armchair."],["Where are your earphones?","They're on my desk."],["What is your favourite thing?","My favourite thing is my laptop."],["Whose room is it?","It's my brother's and my bedroom."]];
+const otScr=w=>{let s=w;for(let k=0;k<20&&s===w;k++) s=shuffle(w.split("")).join("");return s;};
+const otVocab=(L,grp)=>[
+  ()=>{const x=a1R(L.filter(x=>x[2]));return {lab:"Co to jest?",q:x[2],c:x[0],bad:shuffle(L.filter(y=>y!==x).map(y=>y[0])),why:`${x[2]} = ${x[0]} – ${x[1]}.`};},
+  ()=>{const x=a1R(L);return {lab:"Po angielsku",q:x[1],c:x[0],bad:shuffle(L.filter(y=>y!==x).map(y=>y[0])),why:`${x[1]} = ${x[0]}.`};},
+  ()=>{const x=a1R(L);return {lab:"Po polsku",q:x[0],c:x[1],bad:shuffle(L.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}.`};},
+  ()=>{const x=a1R(L.filter(x=>!x[0].includes(" ")&&x[0].length>=5)),w=x[0];return {lab:"Ułóż słowo z liter",q:otScr(w).toUpperCase(),c:w,bad:shuffle(L.filter(y=>y!==x&&!y[0].includes(" ")).map(y=>y[0])),why:`${w} = ${x[1]}.`};},
+  ()=>{const E=grp==="h"?OT_END.slice(4,10):OT_END,x=a1R(E);return {lab:"Dokończ słowo",q:`${x[0]} + ___`,c:x[1],bad:shuffle(OT_END.filter(y=>y[1]!==x[1]).map(y=>y[1])),why:`${x[0]} + ${x[1]} = ${x[0]}${x[1]}.`};}];
+// --- Gdzie to jest? (przyimki miejsca) – obrazek: kot i pudełko albo stół ---
+const OT_PREP=[["in","w","box"],["on","na","box,table"],["under","pod","table"],["behind","za","box"],["in front of","przed","box"],["next to","obok","box,table"]];
+const OT_PREPS=OT_PREP.map(x=>x[0]);
+function otPrep(p,o,w=230){const L="#8a5a2b",F="#e0a86a",cat=(x,y,s=30)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">🐱</text>`;
+  const box=`<rect x="58" y="50" width="54" height="52" rx="3" fill="${F}" stroke="${L}" stroke-width="2.5"/><line x1="58" y1="62" x2="112" y2="62" stroke="${L}" stroke-width="1.6"/>`;
+  const open=`<rect x="56" y="48" width="58" height="54" rx="3" fill="#5c3d1e" stroke="${F}" stroke-width="6"/>`;
+  const table=`<rect x="36" y="56" width="98" height="8" rx="2" fill="${F}" stroke="${L}" stroke-width="2"/><rect x="42" y="64" width="7" height="40" fill="${L}"/><rect x="121" y="64" width="7" height="40" fill="${L}"/>`;
+  const T=o==="table"?table:box;let s;
+  if(p==="in") s=open+cat(85,97);
+  else if(p==="on") s=T+cat(85,o==="table"?55:49);
+  else if(p==="under") s=table+cat(85,101,28);
+  else if(p==="behind") s=cat(116,90)+box;
+  else if(p==="in front of") s=box+cat(85,110,36);
+  else s=T+cat(o==="table"?158:142,101);
+  return `<svg viewBox="0 0 170 116" width="${w}" height="${Math.round(w*116/170)}" style="align-self:center" role="img" aria-label="${p}"><line x1="6" y1="104" x2="164" y2="104" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>${s}</svg>`;}
+const OT_OBJ={box:["box","pudełka"],table:["table","stołu"]};
+const OT_WHERE=[["Kot jest pod łóżkiem.","The cat is under the bed."],["Lampa jest obok sofy.","The lamp is next to the sofa."],["Książki są na półce.","The books are on the shelf."],["Plakat jest za drzwiami.","The poster is behind the door."],
+  ["Dywanik jest przed szafą.","The rug is in front of the wardrobe."],["Ładowarka jest w pudełku.","The charger is in the box."],["Roślina jest na biurku.","The plant is on the desk."],["Gitara jest obok łóżka.","The guitar is next to the bed."],
+  ["Lustro jest za roślinami.","The mirror is behind the plants."],["Pudełko jest pod stołem.","The box is under the table."],["Fotel jest przed regałem.","The armchair is in front of the bookcase."],["Słuchawki są w szafce.","The earphones are in the cupboard."]];
+const otSwapPrep=(s,p)=>OT_PREPS.filter(x=>x!==p).map(x=>s.replace(" "+p+" "," "+x+" "));
+// --- this / that / these / those – obrazek: dziecko, strzałka krótka (blisko) albo długa (daleko) ---
+const OT_DEM=[["skateboard","🛹",0],["guitar","🎸",0],["laptop","💻",0],["bed","🛏️",0],["mirror","🪞",0],["box","📦",0],["games console","🎮",0],["smartwatch","⌚",0],
+  ["sunglasses","🕶️",1],["earphones","🎧",1],["books","📚",1],["plants","🪴",2],["boxes","📦",2],["guitars","🎸",2]];
+function otArrow(far,em,n){const x2=far?118:52,ix=far?150:84,it=Array.from({length:n},(_,k)=>`<text x="${ix+(k-(n-1)/2)*20}" y="${66-(k%2)*6}" font-size="${n>1?22:30}" text-anchor="middle">${em}</text>`).join("");
+  return `<svg viewBox="0 0 190 90" width="260" height="123" style="align-self:center" role="img" aria-label="${far?"daleko":"blisko"}"><text x="20" y="66" font-size="32" text-anchor="middle">🧒</text><line x1="38" y1="55" x2="${x2}" y2="55" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M${x2-8} 48 L${x2+2} 55 L${x2-8} 62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${it}</svg>`;}
+const OT_DEMW=[["This","blisko, jedna rzecz"],["That","daleko, jedna rzecz"],["These","blisko, wiele rzeczy"],["Those","daleko, wiele rzeczy"]];
+const OT_BUILD=[["This","he","hat"],["That","I","book"],["Those","you","earphones"],["These","they","plants"],["This","she","games console"],["That","we","sofa"],["These","I","sunglasses"],["Those","he","posters"],["This","you","helmet"],["That","she","laptop"]];
+const OT_POSSA={I:"my",you:"your",he:"his",she:"her",we:"our",they:"their"};
+const OT_DEMPL=[["To (tu, blisko) jest moje lustro.","This is my mirror."],["Tamte rośliny są moje.","Those are my plants."],["To (tam, daleko) jest jego biurko.","That is his desk."],["To (tu) są moje książki.","These are my books."],
+  ["To (tam) jest nasza sofa.","That is our sofa."],["To (tu) są jej słuchawki.","These are her earphones."],["Tamte okulary są twoje.","Those are your sunglasses."],["To (tu) jest moja deskorolka.","This is my skateboard."]];
+// --- Zakupy: How much is it? ---
+const otP=v=>v<100?`${v}p`:`£${v%100?(v/100).toFixed(2):v/100}`;
+const OT_PRICE=[["£2","two pounds"],["£1.50","one pound fifty"],["£4.50","four pounds fifty"],["£6.50","six pounds fifty"],["£9.50","nine pounds fifty"],["£3.99","three pounds ninety-nine"],
+  ["£10.99","ten pounds ninety-nine"],["80p","eighty pence"],["50p","fifty pence"],["£20","twenty pounds"],["£30.99","thirty pounds ninety-nine"],["£5.50","five pounds fifty"]];
+const OT_SHOP=[["skateboard",650],["helmet",300],["plant",200],["mirror",450],["poster",400],["sketchbook",250],["lamp",550],["water bottle",350],["board game",500],["hairbrush",150]];
+const OT_REPLY=[["How much is this skateboard?","It's £6.50."],["How much are the earphones?","They're £5."],["Can I have the plant, please?","Sure. That's £2."],["Here's £10.","Thank you. That's £3.50 change."],
+  ["Anything else?","No, thank you."],["Welcome to my garage sale!","Hi! It's great!"],["Bye!","See you!"],["Here's 30p change.","Thanks!"]];
+const OT_GAP=[["How ___ is this poster? – It's £4.","much",["many","price","cost"],"How much…? = Ile kosztuje…?"],["Can I ___ the board game, please?","have",["has","get to","buy me"],"Can I have…, please? = Poproszę…"],
+  ["Thank you. That's £1.50 ___.","change",["money","rest","price"],"change = reszta."],["___ else? – No, thank you.","Anything",["Something","Nothing","Everything"],"Anything else? = Czy coś jeszcze?"],
+  ["___ £5. – Thank you.","Here's",["Here","Its","That"],"Here's £5. = Proszę, (oto) 5 funtów."],["How much ___ the sunglasses?","are",["is","am","be"],"sunglasses to liczba mnoga → How much are…?"],
+  ["How much ___ this helmet?","is",["are","am","be"],"Jedna rzecz → How much is…?"],["Sure. ___ £9.50.","That's",["This","It","They're"],"That's £9.50. = To będzie 9,50 funta."]];
+const OT_SHOPPL=[["Ile to kosztuje?","How much is it?"],["Poproszę deskorolkę i kask.","Can I have the skateboard and the helmet, please?"],["Czy coś jeszcze?","Anything else?"],["Nie, dziękuję!","No, thank you!"],
+  ["Proszę, 10 funtów.","Here's £10."],["Ile kosztują te słuchawki?","How much are these earphones?"],["To będzie 9 funtów i 50 pensów.","That's £9.50."],["Witaj na mojej wyprzedaży garażowej!","Welcome to my garage sale!"]];
+// --- Recykling ---
+const OT_REC=[["In the USA, a lot of zoos have recycling bins for old ___.","phones",["books","toys","bottles"],"W USA w wielu zoo stoją pojemniki na stare telefony."],
+  ["In phones there is a metal called coltan. It comes from Africa – the home of the ___.","gorilla",["lion","horse","dog"],"Koltan pochodzi z Afryki, gdzie żyją goryle. Recykling telefonów chroni ich środowisko."],
+  ["In India, students give old notebooks to a charity. It makes new notebooks from the ___ pages.","empty",["old","big","red"],"empty = pusty. Z pustych kartek powstają nowe zeszyty – to chroni drzewa."],
+  ["In Norway, people put plastic bottles in a machine and get a ___.","voucher",["bottle","notebook","phone"],"voucher = bon zniżkowy – oszczędzają przy następnym zakupie."],
+  ["In Norway, people recycle ___ of plastic bottles.","97%",["9%","50%","17%"],"W Norwegii przetwarza się aż 97% plastikowych butelek."],
+  ["To upcycle = to use an old object to make a ___ one.","new",["old","small","broken"],"Upcycling: ze starej rzeczy robimy nową."],
+  ["When we ___, we put an object in a recycling bin.","recycle",["upcycle","buy","sell"],"recycle – wrzucamy do pojemnika do recyklingu; upcycle – robimy coś nowego."]];
+const OT_GLOSS=[["charity","organizacja charytatywna"],["empty","pusty"],["save","chronić; oszczędzać"],["voucher","bon zniżkowy"],["natural habitat","środowisko naturalne"],["recycle","przetwarzać (ponownie)"],["rubbish","śmieci"],["toy","zabawka"],["building","budynek"],["tree","drzewo"]];
+const OT_BIN=[["phone","E-WASTE"],["charger","E-WASTE"],["laptop","E-WASTE"],["tablet","E-WASTE"],["notebook","PAPER"],["sketchbook","PAPER"],["water bottle","PLASTIC"],["hairbrush","PLASTIC"]];
+const OT_BINS=["PAPER – papier","PLASTIC – plastik","E-WASTE – elektrośmieci","GLASS – szkło"];
+const OT_IDEA=[["Let's recycle this old phone.",1],["Let's buy six new skateboards.",0],["Let's give these books to a charity.",1],["Let's have a garage sale.",1],["Let's put old clothes under the bed.",0],["Let's make a new object with this bottle.",1],["Let's put the old phone in the rubbish.",0]];
+const OT_ART=[["Who makes sculptures of dogs, horses and people from old plastic toys?","Robert Bradford (UK)"],["Who makes art from rubbish – old paper and old metal?","HA Schult (Germany)"],["Who makes beautiful trees from old clothes?","Guerra de la Paz (Cuba)"],["Who makes sculptures of people from old plastic bags?","Khalil Chishtee (Pakistan / USA)"]];
+const OT_TOPICS=[
+  {id:"poss",name:"My things – moje rzeczy",ic:"🎸",tone:"#f08c00",gen:[...otVocab(OT_POSS,"p"),
+    ()=>{const x=a1R(OT_RID);return {lab:"Zgadnij, co to",q:x[0],c:x[1],bad:shuffle(OT_RID.filter(y=>y!==x).map(y=>y[1])),why:`${x[1]} – ${x[2]}.`};}]},
+  {id:"home",name:"W domu – meble",ic:"🛋️",tone:"#1c7ed6",gen:[...otVocab(OT_HOME,"h"),
+    ()=>{const x=a1R(OT_HRID);return {lab:"Zgadnij, co to",q:x[0],c:x[1],bad:shuffle(OT_HRID.filter(y=>y!==x).map(y=>y[1])),why:`${x[1]} – ${x[2]}.`};},
+    ()=>{const x=a1R(OT_ROOM);return {lab:"Dopasuj odpowiedź",q:x[0],c:x[1],bad:shuffle(OT_ROOM.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} → ${x[1]}`};}]},
+  {id:"where",name:"Where is it? – in, on, under…",ic:"in · on",tone:"#0ca678",gen:[
+    ()=>{const x=a1R(OT_PREP),o=a1R(x[2].split(","));return {lab:"Gdzie jest kot?",pic:otPrep(x[0],o),q:`The cat is ___ the ${o}.`,c:x[0],bad:shuffle(OT_PREPS.filter(p=>p!==x[0])),why:`${x[0]} = ${x[1]}.`};},
+    ()=>{const x=a1R(OT_PREP),o=a1R(x[2].split(","));return {lab:"Popatrz na obrazek",pic:otPrep(x[0],o),q:"Where's the cat?",c:`It's ${x[0]} the ${o}.`,bad:shuffle(OT_PREPS.filter(p=>p!==x[0]).map(p=>`It's ${p} the ${o}.`)),why:`${x[0]} = ${x[1]}.`};},
+    ()=>{const x=a1R(OT_WHERE),p=OT_PREPS.find(p=>x[1].includes(" "+p+" ")&&!(p==="in"&&x[1].includes("in front of")));return {lab:"Przetłumacz",q:x[0],c:x[1],bad:shuffle(otSwapPrep(x[1],p)),why:x[1]};},
+    ()=>{const x=a1R(OT_PREP);return {lab:"Po angielsku",q:x[1],c:x[0],bad:shuffle(OT_PREPS.filter(p=>p!==x[0])),why:`${x[1]} = ${x[0]}.`};},
+    ()=>a1R([{lab:"Uzupełnij",q:"___ my sunglasses? – They're on the table.",c:"Where are",bad:["Where's","Where is","What are"],why:"sunglasses to liczba mnoga → Where are…? – They're…"},
+      {lab:"Uzupełnij",q:"Where are your books? – ___ on the shelf.",c:"They're",bad:["It's","Its","There"],why:"Where are…? → They're… (wiele rzeczy)."},
+      {lab:"Uzupełnij",q:"Where's the plant? – ___ on the desk.",c:"It's",bad:["They're","Its","There's"],why:"Where's…? (jedna rzecz) → It's…"},
+      {lab:"Uzupełnij",q:"___ the lamp? – It's next to the bed.",c:"Where's",bad:["Where are","What's","Whose"],why:"Jedna rzecz → Where's (Where is)…?"}])]},
+  {id:"this",name:"This, that, these, those",ic:"this · that",tone:"#7048e8",gen:[
+    ()=>{const x=a1R(OT_DEM),far=Math.random()<.5,pl=x[2]>0,w=pl?(far?"Those":"These"):(far?"That":"This");
+      return {lab:far?"Daleko – długa strzałka":"Blisko – krótka strzałka",pic:otArrow(far,x[1],x[2]===2?3:1),q:`___ ${pl?"are":"is"} my ${x[0]}.`,c:w,bad:OT_DEMW.map(d=>d[0]).filter(d=>d!==w),
+        why:`${far?"Daleko":"Blisko"} i ${pl?"wiele (liczba mnoga)":"jedna rzecz"} → ${w}.${x[0]==="sunglasses"||x[0]==="earphones"?` ${x[0]} to zawsze liczba mnoga!`:""}`};},
+    ()=>{const d=a1R(OT_DEMW);return {lab:"Które słowo?",q:d[1],c:d[0].toLowerCase(),bad:OT_DEMW.filter(y=>y!==d).map(y=>y[0].toLowerCase()),why:`${d[1]} → ${d[0].toLowerCase()}.`};},
+    ()=>{const x=a1R(OT_DEM.filter(x=>x[2]>0)),w=a1R(["These","Those"]);return {lab:"is czy are?",q:`${w} ___ my ${x[0]}.`,c:"are",bad:["is","am","be"],why:`${w} (wiele) → are.${x[2]===1?` ${x[0]} to liczba mnoga.`:""}`};},
+    ()=>{const x=a1R(OT_BUILD),be=x[0]==="These"||x[0]==="Those"?"are":"is",c=`${x[0]} ${be} ${OT_POSSA[x[1]]} ${x[2]}.`;
+      return {lab:"Ułóż zdanie",q:`${x[0]} / ${x[1]} / ${x[2]}`,c,bad:[`${x[0]} ${be} ${x[1]} ${x[2]}.`,`${x[0]} ${be==="is"?"are":"is"} ${OT_POSSA[x[1]]} ${x[2]}.`,`${x[0]} ${be} ${x[1]==="I"?"me":x[1]+"'s"} ${x[2]}.`],
+        why:`${x[1]} → ${OT_POSSA[x[1]]}, a ${x[0]} → ${be}.`};},
+    ()=>{const x=a1R(OT_DEMPL);return {lab:"Przetłumacz",q:x[0],c:x[1],bad:shuffle(OT_DEMPL.filter(y=>y!==x).map(y=>y[1])),why:x[1]};}]},
+  {id:"shop",name:"How much is it? – zakupy",ic:"£",tone:"#e8590c",gen:[
+    ()=>{const x=a1R(OT_PRICE);return {lab:"Jak to przeczytać?",q:x[0],c:x[1],bad:shuffle(OT_PRICE.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}. £ = pound (funt), p = pence (pensy), 100p = £1.`};},
+    ()=>{const x=a1R(OT_SHOP),pay=x[1]<1000?1000:2000,ch=pay-x[1],B=[...new Set([ch+50,ch-50,ch+100,ch-100,x[1]])].filter(v=>v>0&&v!==ch).map(otP);
+      return {lab:"Ile reszty?",q:`The ${x[0]} is ${otP(x[1])}. – Here's ${otP(pay)}. – Thank you. That's ___ change.`,c:otP(ch),bad:shuffle(B),why:`${otP(pay)} − ${otP(x[1])} = ${otP(ch)}. change = reszta.`};},
+    ()=>{const [a,b]=shuffle(OT_SHOP.slice()).slice(0,2),t=a[1]+b[1];return {lab:"Ile razem?",q:`Can I have the ${a[0]} (${otP(a[1])}) and the ${b[0]} (${otP(b[1])}), please?`,c:`Sure. That's ${otP(t)}.`,
+      bad:[...new Set([t+100,t-100,t+50,Math.abs(a[1]-b[1])])].filter(v=>v>0&&v!==t).map(v=>`Sure. That's ${otP(v)}.`),why:`${otP(a[1])} + ${otP(b[1])} = ${otP(t)}.`};},
+    ()=>{const x=a1R(OT_REPLY);return {lab:"Co odpowiesz?",q:x[0],c:x[1],bad:shuffle(OT_REPLY.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} → ${x[1]}`};},
+    ()=>{const x=a1R(OT_GAP);return {lab:"Uzupełnij",q:x[0],c:x[1],bad:x[2],why:x[3]};},
+    ()=>{const x=a1R(OT_SHOPPL);return {lab:"Przetłumacz",q:x[0],c:x[1],bad:shuffle(OT_SHOPPL.filter(y=>y!==x).map(y=>y[1])),why:x[1]};}]},
+  {id:"rec",name:"Recycling – recykling",ic:"♻️",tone:"#2b8a3e",gen:[
+    ()=>{const x=a1R(OT_REC);return {lab:"Recycle to save the planet!",q:x[0],c:x[1],bad:x[2],why:x[3]};},
+    ()=>{const x=a1R(OT_GLOSS);return {lab:"Co to znaczy?",q:x[0],c:x[1],bad:shuffle(OT_GLOSS.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}.`};},
+    ()=>{const x=a1R(OT_BIN),c=OT_BINS.find(b=>b.startsWith(x[1]+" "));return {lab:"Do którego pojemnika?",q:`Where does the old ${x[0]} go?`,c,bad:OT_BINS.filter(b=>b!==c),why:`${x[0]} → ${c}.`};},
+    ()=>{const x=a1R(OT_IDEA),c=x[1]?"That's a great idea!":"That isn't a good idea!";return {lab:"Dobry pomysł?",q:x[0],c,bad:[x[1]?"That isn't a good idea!":"That's a great idea!","It's my fault.","What a mess!"],
+      why:x[1]?"To dobra decyzja – dla ludzi i dla planety.":"Tak się nie robi – pomyśl o planecie i o innych."};},
+    ()=>{const x=a1R(OT_ART);return {lab:"The art of recycling",q:x[0],c:x[1],bad:OT_ART.filter(y=>y!==x).map(y=>y[1]),why:x[1]};}]},
+  {id:"whose",name:"Powtórka: my, his, Ana's",ic:"my",tone:"#d6336c",gen:[...WH_BY.poss.gen.slice(0,3),...WH_BY.s.gen.slice(0,3),WH_BY.whose.gen[3]]},
+];
+const OT_BY=Object.fromEntries(OT_TOPICS.map(t=>[t.id,t]));
+function otQs(id,n=id==="mix"?16:12){const T=id==="mix"?OT_TOPICS:[OT_BY[id]],out=[],seen=new Set();
+  for(let k=0;k<400&&out.length<n;k++){const t=a1R(T),x=a1R(t.gen)();if(seen.has(x.q+x.c)) continue;seen.add(x.q+x.c);out.push(a1Q({...x,lab:id==="mix"?t.name:x.lab}));}
+  return out;}
+const otLast=id=>doneStats(loadHist().filter(s=>s.subj==="en"&&s.status==="done"&&s.cfg&&s.cfg.mode==="things"&&s.cfg.topic===id));
+function renderEnR(){
+  const mx=otLast("mix"),ok=lxQuizOk("things");$("enr-mix-s").textContent=!ok?LOCK_TXT:mx?lastTxt(mx):`Wszystkie ${OT_TOPICS.length} tematów na raz · 16 zadań`;$("enr-mix").classList.toggle("lxl",!ok);
+  $("enr-topics").innerHTML=OT_TOPICS.map(t=>{const x=otLast(t.id);
+    return `<button type="button" class="tile mt${ok?"":" lxl"}" data-t="${t.id}" data-new="${OT_NEW}" style="--gc:${t.tone}"><span class="wm" aria-hidden="true">${esc(t.ic)}</span>${statBox(x)}<span class="tt">${esc(t.name)}</span><small>${ok?"12 zadań":LOCK_TXT}</small></button>`;}).join("");
+  newBadges();
+}
+const otStart=id=>enStart(()=>otQs(id),{mode:"things",topic:id,title:"Our things",unit:"zadań"});
+$("en-t-things").addEventListener("click",()=>go("enr"));
+$("enr-mix").addEventListener("click",()=>{if(!lxNeed("things")) otStart("mix");});
+$("enr-topics").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b&&!lxNeed("things")) otStart(b.dataset.t);});
+
+
 /* --- Angielski: Nauka – lekcje wyjaśniające zasady, które sprawdzają quizy (To be i tematy A1) ---
    Lekcja: {id,name,ic,tone,quiz:id tematu A1 albo "tobe",b:[bloki HTML]}; pomocnicze lxT (tabela), lxE (przykłady), lxTip, lxBad.
    Przeczytane lekcje (na tym telefonie) w henriksen-lekcje. */
@@ -4729,6 +4879,44 @@ const LX=[
     lxT(["Czyje?","Skrót – to coś innego!"],[["<b>whose</b> – czyj","<b>who's</b> = who is – kto jest"],["<b>its</b> – jego (zwierzęcia)","<b>it's</b> = it is – to jest"],["<b>their</b> – ich","<b>they're</b> = they are – oni są"],["<b>your</b> – twój","<b>you're</b> = you are – ty jesteś"]]),
     lxH("Przydatne zwroty z lekcji"),
     lxE([["Help me, please!","Pomóż mi, proszę!"],["What's happening?","Co się dzieje?"],["It's my fault.","To moja wina."],["What a great idea!","Świetny pomysł!"],["What a mess!","Co za bałagan!"]])]},
+  {id:"things",name:"Our things – nasze rzeczy",ic:"🎸",tone:"#e8590c",quiz:"things",nw:OT_NEW,b:()=>{
+    const pics=L=>`<div class="lx-clk">${L.map(([p,o,pl])=>`<div>${otPrep(p,o,120)}<b>${p}</b><span>${pl}</span></div>`).join("")}</div>`;
+    const arr=L=>`<div class="lx-clk">${L.map(([far,em,n,t,pl])=>`<div>${otArrow(far,em,n).replace('width="260" height="123"','width="130" height="62"')}<b>${t}</b><span>${pl}</span></div>`).join("")}</div>`;
+    const voc=L=>lxT(["","Angielski","Po polsku"],L.map(x=>[x[2]||"",`<b>${x[0]}</b>`,x[1]]));
+    return [
+    `<p>Rozdział 3 – <b>Our things</b>, czyli <b>nasze rzeczy</b>. Nauczysz się nazw przedmiotów i mebli, powiesz, <b>gdzie coś jest</b>, pokażesz rzeczy blisko i daleko (<b>this, that, these, those</b>), zapytasz o <b>cenę</b> w sklepie i dowiesz się, jak ludzie na świecie robią <b>recykling</b>.</p>`,
+    lxH("Moje rzeczy – Possessions"),voc(OT_POSS),
+    lxTip("<b>sunglasses</b> i <b>earphones</b> to zawsze liczba mnoga (jak po polsku „okulary”, „słuchawki”): These <b>are</b> my sunglasses."),
+    lxH("W domu – Household objects"),voc(OT_HOME),
+    lxTip("Trudne słowa łatwiej zapamiętać z kawałków: <b>cup + board</b> = cupboard, <b>book + case</b> = bookcase, <b>arm + chair</b> = armchair, <b>ward + robe</b> = wardrobe."),
+    lxH("Gdzie to jest? – in, on, under…"),`<p>Mówiąc, gdzie coś jest, używamy <b>przyimków miejsca</b>. Stoją przed rzeczą: <b>on the table</b> – na stole.</p>`,
+    pics([["in","box","w"],["on","box","na"],["under","table","pod"],["behind","box","za"],["in front of","box","przed"],["next to","box","obok"]]),
+    lxE([["The cat is under the table.","Kot jest pod stołem."],["The books are on the shelf.","Książki są na półce."],["My desk is next to the bed.","Moje biurko jest obok łóżka."],["The rug is in front of the wardrobe.","Dywanik jest przed szafą."]]),
+    lxT(["Pytanie","Odpowiedź"],[["<b>Where's</b> the plant? (jedna rzecz)","<b>It's</b> on the desk."],["<b>Where are</b> your earphones? (wiele)","<b>They're</b> on my desk."]]),
+    lxBad("The cat is on front of the box.","The cat is <b>in front of</b> the box."),
+    lxH("This, that, these, those"),`<p>Pokazujemy palcem rzeczy. Liczy się, czy rzecz jest <b>blisko</b>, czy <b>daleko</b>, i czy jest <b>jedna</b>, czy <b>wiele</b>.</p>`,
+    lxT(["","jedna rzecz","wiele rzeczy"],[["<b>blisko</b> (krótka strzałka)","<b>this</b> – ten, ta, to","<b>these</b> – te"],["<b>daleko</b> (długa strzałka)","<b>that</b> – tamten, tamta, tamto","<b>those</b> – tamte"]]),
+    arr([[0,"🛹",1,"This is…","blisko, jedna"],[1,"🪞",1,"That is…","daleko, jedna"],[0,"🪴",3,"These are…","blisko, wiele"],[1,"🪴",3,"Those are…","daleko, wiele"]]),
+    lxE([["This is my tablet and these are my books.","To mój tablet, a to moje książki (blisko)."],["That is my armchair and those are my plants.","Tamto to mój fotel, a tamte to moje rośliny (daleko)."],["This is his hat.","To jest jego kapelusz."]]),
+    lxBad("This are my books.","<b>These are</b> my books."),lxBad("These is my sunglasses.","These <b>are</b> my sunglasses."),
+    lxH("Ile to kosztuje? – How much is it?"),`<p>W Anglii płaci się <b>funtami</b> (£, <b>pound</b>) i <b>pensami</b> (p, <b>pence</b>). <b>100p = £1</b>. Cenę czytamy: najpierw funty, potem pensy.</p>`,
+    lxT(["Cena","Czytamy"],OT_PRICE.slice(0,8).map(x=>[`<b>${x[0]}</b>`,x[1]])),
+    lxE([["Hi! Welcome to my garage sale!","Cześć! Witaj na mojej wyprzedaży garażowej!"],["How much is this skateboard? – It's £6.50.","Ile kosztuje ta deskorolka? – 6,50 funta."],["How much are these earphones? – They're £5.","Ile kosztują te słuchawki? – 5 funtów."],
+      ["Can I have the skateboard and the helmet, please?","Poproszę deskorolkę i kask."],["Sure. That's £9.50.","Jasne. To będzie 9,50 funta."],["Here's £10.","Proszę, 10 funtów."],["Thank you. That's 50p change.","Dziękuję. 50 pensów reszty."],["Anything else? – No, thank you. Bye!","Czy coś jeszcze? – Nie, dziękuję. Cześć!"]]),
+    lxTip("Reszta (<b>change</b>) = ile dałeś − ile kosztuje. Here's £10 za £6.50 → £10 − £6.50 = <b>£3.50 change</b>."),
+    lxBad("How much is the sunglasses?","How much <b>are</b> the sunglasses? (liczba mnoga)"),
+    lxH("Mój pokój – opis"),`<p>Tak można opisać swój pokój:</p>`,
+    lxE([["This is my bedroom. It's small, but it's great.","To mój pokój. Jest mały, ale super."],["My bed is next to the desk.","Moje łóżko jest obok biurka."],["My books are on the shelf.","Moje książki są na półce."],["My favourite thing is my guitar.","Moja ulubiona rzecz to gitara."],["What's your bedroom like? – It's big and it's cool.","Jaki jest twój pokój? – Duży i fajny."]]),
+    lxH("Recycle to save the planet! – recykling"),`<p>Stare rzeczy nie muszą trafić na śmietnik. Tak robią w różnych krajach:</p>`,
+    lxE([["🇺🇸 USA – old phones","W wielu zoo są pojemniki na stare telefony. W telefonach jest metal koltan z Afryki, gdzie żyją goryle – recykling chroni ich środowisko (natural habitat)."],
+      ["🇮🇳 India – notebooks","Uczniowie oddają stare zeszyty organizacji charytatywnej (charity). Z pustych (empty) kartek powstają nowe zeszyty dla innych dzieci – to chroni drzewa."],
+      ["🇳🇴 Norway – plastic bottles","Butelki wrzuca się do maszyny i dostaje bon (voucher) na zakupy. Norwegowie przetwarzają aż 97% plastikowych butelek."]]),
+    lxT(["Pojemnik","Co wrzucamy?"],[["<b>PAPER</b> – papier","notebook, sketchbook"],["<b>PLASTIC</b> – plastik","water bottle, hairbrush"],["<b>E-WASTE</b> – elektrośmieci","phone, charger, laptop, tablet"]]),
+    lxT(["Słowo","Znaczy"],OT_GLOSS.map(x=>[`<b>${x[0]}</b>`,x[1]])),
+    lxTip("<b>recycle</b> – wrzucamy rzecz do pojemnika do recyklingu. <b>upcycle</b> – ze starej rzeczy robimy coś nowego, np. karmnik z plastikowej butelki."),
+    `<p>Artyści też robią sztukę ze starych rzeczy: <b>Robert Bradford</b> (Wielka Brytania) – rzeźby psów, koni i ludzi ze starych plastikowych zabawek, <b>HA Schult</b> (Niemcy) – sztuka ze śmieci, papieru i metalu, <b>Guerra de la Paz</b> (Kuba) – kolorowe drzewa ze starych ubrań, <b>Khalil Chishtee</b> – postacie ludzi z plastikowych torebek.</p>`,
+    lxE([["Let's recycle this old phone. – That's a great idea!","Oddajmy stary telefon do recyklingu. – Świetny pomysł!"],["Let's buy six new skateboards. – That isn't a good idea!","Kupmy sześć nowych deskorolek. – To nie jest dobry pomysł!"]]),
+    lxH("Czyje to? – powtórka"),`<p><b>my, your, his, her, its, our, their</b> i <b>imię + 's</b> (Ana's water bottle) masz dokładnie w lekcji „Czyje to? – Whose…?”. W quizie jest z tego krótka powtórka.</p>`];}},
 ];
 // „Przeczytałem, rozumiem”: quiz otwiera się dopiero po potwierdzeniu lekcji na jej końcu. PREFS.lxOk = klucze en:<lekcja>, his:<opowiastka>, nat:<lekcja>
 // (w PREFS, więc idzie z synchronizacją konta). Rodzic ma wszystko otwarte. Cele od rodzica (exRun) i „Dokończ” nie są blokowane.
@@ -4756,7 +4944,7 @@ $("enl-list").addEventListener("click",e=>{const b=e.target.closest("[data-lx]")
 document.addEventListener("click",e=>{const b=e.target.closest("[data-okk]");if(!b) return;const k=b.dataset.okk,s=k.split(":")[0];okSet(k);sfx("cheer");
   if(s==="en"&&LXC) $("lx-end").innerHTML=lxEnd(LXC);else if(s==="his"&&HISC) $("his-end").innerHTML=hisEnd(HISC);else if(s==="nat"&&NATC) $("nat-end").innerHTML=natEnd(NATC);
   toast(s==="nat"?"Super, lekcja zaliczona ✓":"🔓 Quiz odblokowany!");});
-$("enlv-body").addEventListener("click",e=>{if(!e.target.closest("#lx-quiz")||!LXC) return;if(LXC.quiz==="tobe") go("ent"); else if(LXC.quiz==="slowka"||LXC.quiz==="zdania"){ENM=LXC.quiz;go("enset");} else if(LXC.quiz==="czas") go("enh"); else if(LXC.quiz==="whose") go("enw"); else a1Start(LXC.quiz);});
+$("enlv-body").addEventListener("click",e=>{if(!e.target.closest("#lx-quiz")||!LXC) return;if(LXC.quiz==="tobe") go("ent"); else if(LXC.quiz==="slowka"||LXC.quiz==="zdania"){ENM=LXC.quiz;go("enset");} else if(LXC.quiz==="czas") go("enh"); else if(LXC.quiz==="whose") go("enw"); else if(LXC.quiz==="things") go("enr"); else a1Start(LXC.quiz);});
 // na ekranie każdego quizu: przycisk do lekcji z tymi zasadami
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lxgo]");if(!b) return;lxOpen(b.dataset.lxgo==="enset"?ENM:b.dataset.lxgo);});
 $("en-t-learn").addEventListener("click",()=>go("enl"));
@@ -5992,7 +6180,7 @@ const CUP_CATS=[
   {id:"mat+",subj:"mat",name:"Dodawanie",base:100},{id:"mat−",subj:"mat",name:"Odejmowanie",base:100},
   {id:"pl-slowka",subj:"pl",name:"Słówka: ó/u, rz/ż, ch/h",base:75},{id:"pl-dyktando",subj:"pl",name:"Dyktanda",base:75},
   {id:"pl-znaczenia",subj:"pl",name:"Znaczenie słów",base:100},
-  {id:"en-tobe",subj:"en",name:"To be",base:50},{id:"en-slowka",subj:"en",name:"Słówka angielskie",base:75},{id:"en-zdania",subj:"en",name:"Zdania",base:100},{id:"en-a1",subj:"en",name:"Podstawy A1",base:60},{id:"en-czas",subj:"en",name:"Godziny",base:60},{id:"en-whose",subj:"en",name:"Czyje to?",base:60},
+  {id:"en-tobe",subj:"en",name:"To be",base:50},{id:"en-slowka",subj:"en",name:"Słówka angielskie",base:75},{id:"en-zdania",subj:"en",name:"Zdania",base:100},{id:"en-a1",subj:"en",name:"Podstawy A1",base:60},{id:"en-czas",subj:"en",name:"Godziny",base:60},{id:"en-whose",subj:"en",name:"Czyje to?",base:60},{id:"en-things",subj:"en",name:"Our things",base:60},
   {id:"zd",subj:"zd",name:"Edukacja zdrowotna",base:60},{id:"his",subj:"his",name:"Historia",base:40},{id:"nat",subj:"nat",name:"Przyroda",base:40},
   {id:"sz-nauka",subj:"sz",name:"Samouczek szachowy",base:15},{id:"sz-zadania",subj:"sz",name:"Zadania szachowe",base:40},{id:"sz-gra",subj:"sz",name:"Partie z komputerem",base:20},
   {id:"lg-blockout",subj:"lg",name:"Block Out",base:40},{id:"lg-mosty",subj:"lg",name:"Mosty",base:25},{id:"lg-trojki",subj:"lg",name:"Trójki",base:30},{id:"lg-flow",subj:"lg",name:"Flow",base:40}
@@ -6154,7 +6342,7 @@ function ptsW(s,r){
     const w=WORDS.find(x=>x.full===r.t);return w&&w.desc?3:2;
   }
   if(sj==="en"){
-    if(m==="a1"||m==="czas"||m==="whose") return (r.c||"").split(" ").length>=3?2:1; // całe zdanie 2, wybór formy 1
+    if(m==="a1"||m==="czas"||m==="whose"||m==="things") return (r.c||"").split(" ").length>=3?2:1; // całe zdanie 2, wybór formy 1
     if(m==="slowka"){const x=ENW.find(y=>y.en===r.c&&y.pl===r.t||y.en===r.t&&y.pl===r.c);return (x&&x.lvl==="a2"?2:1)+(x&&r.c===x.en?1:0);}
     if(m==="zdania"){const x=ENS.find(y=>y.en===r.c||y.en===r.t);return (x&&x.lvl==="a2"?5:3)+(x&&r.c===x.en?1:0);}
     return /[?.]$/.test(r.c||"")?2:1; // To be: pytania i krótkie odpowiedzi 2, odmiana i am/is/are 1
@@ -6344,7 +6532,7 @@ const MODS=[
     {k:"mat-muldiv",name:"Mnożenie i dzielenie",sub:"30 działań do 100"},{k:"mat-addsub",name:"Dodawanie i odejmowanie",sub:"do 1000"},
     {k:"mat-tens",name:"Pełne dziesiątki",sub:"np. 40 × 30"},{k:"mat-hard",name:"Poćwicz trudne",sub:"działania z błędami"},{k:"mat-own",name:"Ułóż własne",sub:"własne działania i zakresy"}]},
   {g:"Polski",items:[{k:"pl-slowka",name:"Słówka",sub:"ó/u, rz/ż, ch/h"},{k:"pl-dyktando",name:"Dyktanda",sub:"cały tekst z lukami"},{k:"pl-znaczenia",name:"Znaczenie słów",sub:"quiz i słowo dnia"}]},
-  {g:"Angielski",items:[{k:"en-tobe",name:"To be",sub:"am, is, are"},{k:"en-slowka",name:"Słówka",sub:"A1 i A2 w tematach"},{k:"en-zdania",name:"Zdania",sub:"tłumaczenie całych zdań"},{k:"en-nauka",nw:1,name:"Nauka",sub:"lekcje z wyjaśnieniem zasad"},{k:"en-a1",nw:1,name:"Podstawy A1",sub:"skróty isn't, haven't, can't i inne tematy"},{k:"en-czas",nw:1,name:"Godziny",sub:"What time is it? o'clock, past / to, a.m. i p.m."},{k:"en-whose",nw:1,name:"Czyje to?",sub:"Whose…? my, his, her, their, imię + 's"}]},
+  {g:"Angielski",items:[{k:"en-tobe",name:"To be",sub:"am, is, are"},{k:"en-slowka",name:"Słówka",sub:"A1 i A2 w tematach"},{k:"en-zdania",name:"Zdania",sub:"tłumaczenie całych zdań"},{k:"en-nauka",nw:1,name:"Nauka",sub:"lekcje z wyjaśnieniem zasad"},{k:"en-a1",nw:1,name:"Podstawy A1",sub:"skróty isn't, haven't, can't i inne tematy"},{k:"en-czas",nw:1,name:"Godziny",sub:"What time is it? o'clock, past / to, a.m. i p.m."},{k:"en-whose",nw:1,name:"Czyje to?",sub:"Whose…? my, his, her, their, imię + 's"},{k:"en-things",nw:1,name:"Our things",sub:"rzeczy, meble, in / on / under, this / these, ceny, recykling"}]},
   {g:"Edukacja zdrowotna",items:[{k:"zd-spr",name:"Sprawdzian 29.10",sub:"wszystkie tematy"},{k:"zd-wartosc",name:"Zdrowie jako wartość",sub:"definicja i wymiary zdrowia"},
     {k:"zd-styl",name:"Zdrowy styl życia",sub:"mierniki zdrowia, hartowanie"},{k:"zd-cialo",name:"Moje ciało się zmienia",sub:"dojrzewanie, higiena, żelazo"},
     {k:"zd-zach",name:"Zachowania chroniące i ryzykowne",sub:"środowisko, zdrowe nawyki"}]},
@@ -6373,7 +6561,7 @@ function applyMods(){
   const show=(id,on)=>{const el=$(id);if(el) el.hidden=!on;};
   show("t-math",subjOn("mat"));if(CUR==="mat") renderMat();show("t-pl",subjOn("pl"));show("t-en",subjOn("en"));
   show("pl-t-w",modOn("pl-slowka"));show("pl-t-d",modOn("pl-dyktando"));show("pl-t-z",modOn("pl-znaczenia"));show("pz-day",modOn("pl-znaczenia"));
-  show("en-t-tobe",modOn("en-tobe"));show("en-t-v",modOn("en-slowka"));show("en-t-z",modOn("en-zdania"));show("en-t-a1",modOn("en-a1"));show("en-t-time",modOn("en-czas"));show("en-t-whose",modOn("en-whose"));show("en-t-learn",modOn("en-nauka"));show("mat-t-learn",modOn("mat-nauka"));document.querySelectorAll("#mat .mat-sec").forEach(e=>{e.hidden=!modOn("mat-nauka");});document.querySelectorAll("#en .en-sec").forEach(e=>{e.hidden=!modOn("en-nauka");});
+  show("en-t-tobe",modOn("en-tobe"));show("en-t-v",modOn("en-slowka"));show("en-t-z",modOn("en-zdania"));show("en-t-a1",modOn("en-a1"));show("en-t-time",modOn("en-czas"));show("en-t-whose",modOn("en-whose"));show("en-t-things",modOn("en-things"));show("en-t-learn",modOn("en-nauka"));show("mat-t-learn",modOn("mat-nauka"));document.querySelectorAll("#mat .mat-sec").forEach(e=>{e.hidden=!modOn("mat-nauka");});document.querySelectorAll("#en .en-sec").forEach(e=>{e.hidden=!modOn("en-nauka");});
   show("t-zd",subjOn("zd"));show("zd-spr",modOn("zd-spr"));show("zd-tw",ZD_TOPICS.some(t=>modOn("zd-"+t.id)));if(CUR==="zd") renderZd();
   show("t-sz",subjOn("sz"));show("t-lg",subjOn("lg"));show("games-sep",subjOn("sz")||subjOn("lg"));try{lgGuard();}catch(e){}show("t-his",modOn("his"));show("t-nat",modOn("nat"));szGuard();
   {const g=$("t-math").parentElement;g.querySelectorAll(":scope>[data-soon]").forEach(b=>g.appendChild(b));} // kafle „Wkrótce” zawsze na końcu
@@ -8932,7 +9120,7 @@ function gameBegin(){
 }
 // odtworzenie gry z migawki
 const enMakeFor=(c,n)=>c.subj==="his"?()=>hisQs(c.mode):c.subj==="nat"?()=>natQs(c.mode):c.subj==="zd"?(c.mode==="spr"?zdAll:()=>zdTopic(c.mode))
-  :c.mode==="a1"?()=>a1Qs(c.topic||"mix",n):c.mode==="czas"?()=>timeQs(c.topic||"mix",n):c.mode==="whose"?()=>whQs(c.topic||"mix",n):c.mode==="tobe"?()=>enToBeQs(n,c.types||["form"]):()=>enVocabQs(c.mode,{lvl:c.lvl||"a1",dir:c.dir||"mix",topics:c.topics||[],n});
+  :c.mode==="a1"?()=>a1Qs(c.topic||"mix",n):c.mode==="czas"?()=>timeQs(c.topic||"mix",n):c.mode==="whose"?()=>whQs(c.topic||"mix",n):c.mode==="things"?()=>otQs(c.topic||"mix",n):c.mode==="tobe"?()=>enToBeQs(n,c.types||["form"]):()=>enVocabQs(c.mode,{lvl:c.lvl||"a1",dir:c.dir||"mix",topics:c.topics||[],n});
 function resumeGame(g){
   if(g.type==="pw"){PW={id:g.id,start:g.start,cfg:g.cfg,i:g.i,recs:g.recs,words:g.words.map(f=>WORDS.find(w=>w.full===f)),wrong:[],locked:false,over:false};
     if(PW.words.some(w=>!w)) return false;$("pw-game").hidden=false;$("pw-end").hidden=true;$("pw-end").innerHTML="";go("plw");pwShow();}
