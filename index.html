@@ -1488,7 +1488,7 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
 </div>
 <div class="wrap" id="nat" hidden>
   <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Przyroda</h1></header>
-  <div id="nat-qsec" data-own="2026-11-15"><div class="lbl en-sec">🎯 Quizy</div>
+  <div id="nat-qsec" data-own="2026-11-30"><div class="lbl en-sec">🎯 Quizy</div>
   <p class="abnote">Quiz otwiera się po przeczytaniu lekcji i „Przeczytałem, rozumiem”.</p>
   <div class="tiles2 mat-tiles" id="nat-quizzes"></div></div>
   <div class="lbl en-sec">📘 Lekcje</div>
@@ -5210,25 +5210,133 @@ const NAT=[
    story:["Wszystko, co ma masę i zajmuje miejsce, to <b>materia</b>: kamień, woda w szklance i powietrze w balonie.",
      "<b>Ciała stałe</b> (kamień, kredka, lód) mają swój kształt i swoją objętość. <b>Ciecze</b> (woda, mleko, olej) mają stałą objętość, ale przybierają kształt naczynia, do którego je wlejemy. <b>Gazy</b> (powietrze, para wodna) nie mają ani stałego kształtu, ani objętości – rozchodzą się i wypełniają całe dostępne miejsce.",
      "Ciała stałe mają różne właściwości: <b>sprężyste</b> po zgnieceniu wracają do kształtu (gumka, piłka), <b>plastyczne</b> zostają zgniecione (plastelina), a <b>kruche</b> łatwo pękają (szkło, kreda)."],
-   keep:["Trzy stany: ciało stałe, ciecz, gaz.","Ciecz ma stałą objętość, ale kształt naczynia; gaz wypełnia całe miejsce.","Ciała sprężyste, plastyczne i kruche."]},
+   keep:["Trzy stany: ciało stałe, ciecz, gaz.","Ciecz ma stałą objętość, ale kształt naczynia; gaz wypełnia całe miejsce.","Ciała sprężyste, plastyczne i kruche."],
+   more:["<b>Materia</b> to wszystko, co buduje nasz świat, co można <b>zważyć</b> i co zajmuje określoną ilość miejsca. Materią <b>nie są</b>: dźwięk piosenki, cień, ciepło z grzejnika.",
+     "Przykłady: stan stały – lód, szkło, metale, kamień; stan ciekły – woda, mleko, olej, sok; stan gazowy – para wodna, powietrze.",
+     "Ciała stałe mają określony kształt i są <b>nieściśliwe</b>. Mogą być <b>twarde</b> (drewno, stalowe ogrodzenie), <b>plastyczne</b> (plastelina, ciasto), <b>sprężyste</b> (gumka, guma do ćwiczeń, trampolina) i <b>kruche</b> (cegła, kreda, ciastka).",
+     "Młotek uderzył w cegłę: cegła się rozpadła, bo jest krucha, a młotek się nie zmienił, bo jest twardy.",
+     "Ciecz przelana do innego naczynia przyjmuje jego kształt, a jej ilość się nie zmienia. Gaz wypełnia całą dostępną przestrzeń – ta sama ilość gazu może wypełnić mały balon i cały pokój."],
+   qs:[{q:"Jak nazywamy wszystko, co można zważyć i co zajmuje określoną ilość miejsca?",c:"Materia",bad:["Przyroda","Energia","Temperatura"],why:"Materia to wszystko, co można zważyć i co zajmuje określoną ilość miejsca."},
+     {q:"Który przykład NIE jest materią?",c:"Dźwięk piosenki",bad:["Szkło w szybie","Woda w butelce","Powietrze w dętce roweru"],why:"Dźwięku nie da się zważyć i nie zajmuje miejsca – to nie materia."},
+     {q:"Który przykład NIE jest materią?",c:"Cień człowieka w słoneczny dzień",bad:["Papier, z którego jest zrobiona książka","Powietrze w balonie","Mleko w szklance"],why:"Cień to tylko miejsce, do którego nie dochodzi światło – nie da się go zważyć."},
+     {q:"Ciepło z grzejnika to materia.",c:"Fałsz",pf:1,why:"Ciepła nie da się zważyć ani nie zajmuje miejsca. Materią jest sam grzejnik i woda w nim."},
+     {q:"Powietrze w środku dmuchanej zabawki jest w stanie…",c:"gazowym",bad:["stałym","ciekłym","stałym i ciekłym"],why:"Powietrze to gaz – wypełnia całe wnętrze zabawki."},
+     {q:"Brzeg basenu jest w stanie…",c:"stałym",bad:["ciekłym","gazowym","ciekłym i gazowym"],why:"Brzeg basenu ma swój kształt – to ciało stałe."},
+     {q:"„Ta sama ilość w wysokiej butelce ma kształt wąskiego słupa, a w szerokiej misce – płaskiego krążka.” O czym mowa?",c:"O cieczy",bad:["O ciele stałym","O gazie","O każdym stanie skupienia"],why:"Ciecz przyjmuje kształt naczynia, a jej ilość się nie zmienia."},
+     {q:"„Gdy otworzę szczelnie zamknięty pojemnik, to wydostanie się na zewnątrz i wypełni przestrzeń wokół.” O czym mowa?",c:"O gazie",bad:["O cieczy","O ciele stałym","O cieczy i ciele stałym"],why:"Gaz wypełnia całą dostępną przestrzeń."},
+     {q:"„Zachowuje swój kształt mimo ugniatania, uderzania i ściskania.” O czym mowa?",c:"O ciele stałym (twardym)",bad:["O cieczy","O gazie","O ciele plastycznym"],why:"Ciała stałe mają określony kształt, a twarde nie zmieniają go nawet pod uderzeniem."},
+     {q:"Które z tych ciał jest sprężyste?",c:"Guma oporowa do ćwiczeń",bad:["Ciasto do wałkowania","Ciastka","Stalowe ogrodzenie"],why:"Ciało sprężyste wraca do dawnej postaci, gdy przestajemy je rozciągać albo zgniatać."},
+     {q:"Które z tych ciał jest plastyczne?",c:"Ciasto do wałkowania",bad:["Guma oporowa do ćwiczeń","Ciastka","Stalowe ogrodzenie"],why:"Ciało plastyczne trwale zmienia kształt, gdy je ściskamy – jak ciasto i plastelina."},
+     {q:"Które z tych ciał jest kruche?",c:"Ciastka",bad:["Ciasto do wałkowania","Guma oporowa do ćwiczeń","Stalowe ogrodzenie"],why:"Ciało kruche łatwo rozpada się na kawałki – jak ciastka, cegła i kreda."},
+     {q:"Które z tych ciał jest twarde?",c:"Stalowy fragment ogrodzenia",bad:["Ciasto do wałkowania","Ciastka","Guma oporowa do ćwiczeń"],why:"Ciała twardego nie zmienisz ani rękami, ani uderzeniem – np. stal, drewno, kamień."},
+     {q:"Młotek uderzył w cegłę. Co stało się z cegłą?",c:"Rozpadła się na kawałki, bo jest krucha",bad:["Odbiła młotek i wróciła do kształtu, bo jest sprężysta","Zmieniła kształt i tak została, bo jest plastyczna","Nic, bo jest ściśliwa"],why:"Cegła jest krucha – pod uderzeniem pęka na kawałki."},
+     {q:"Młotek uderzył w cegłę. Co stało się z młotkiem?",c:"Nic, bo jest twardy",bad:["Rozpadł się, bo jest kruchy","Wygiął się na stałe, bo jest plastyczny","Ścisnął się, bo jest ściśliwy"],why:"Młotek jest twardy – uderzenie nie zmienia jego kształtu."},
+     {q:"Co się stanie, gdy przelejesz wodę z dużego naczynia do małego?",c:"Przyjmie kształt małego naczynia, a jej ilość się nie zmieni",bad:["Zachowa kształt dużego naczynia","Zrobi się jej więcej","Wypełni cały pokój"],why:"Ciecze przyjmują kształt naczynia, a ich ilość się nie zmienia."},
+     {q:"Ta sama ilość gazu może wypełnić mały balon i cały pokój.",c:"Prawda",pf:1,why:"Gazy nie mają określonego kształtu i wypełniają całą dostępną przestrzeń."},
+     {q:"Które przykłady to materia w stanie ciekłym?",c:"Woda, mleko, olej, sok",bad:["Lód, szkło, kamień","Para wodna, powietrze","Metal, drewno, cegła"],why:"Woda, mleko, olej i sok to ciecze."}]},
   {id:"drobiny",ch:"III",name:"Materia jest zbudowana z drobin",ic:"⚛️",tone:"#7048e8",
    story:["Wszystko jest zbudowane z maleńkich <b>drobin</b>, tak małych, że nie zobaczysz ich nawet pod zwykłym mikroskopem. Drobiny ciągle się poruszają.",
      "W <b>ciele stałym</b> drobiny są bardzo blisko siebie, ułożone porządnie, i tylko drgają w miejscu – dlatego ciało stałe ma swój kształt.",
      "W <b>cieczy</b> drobiny też są blisko, ale mogą się przesuwać – dlatego ciecz da się przelewać. W <b>gazie</b> drobiny są daleko od siebie i szybko latają we wszystkie strony.",
      "Drobiny różnych substancji same się mieszają – to <b>dyfuzja</b>. Dlatego zapach perfum rozchodzi się po pokoju, a kropla soku barwi całą herbatę. W cieple drobiny poruszają się szybciej, więc dyfuzja też jest szybsza."],
-   keep:["Materia składa się z drobin, które ciągle się poruszają.","W ciele stałym drobiny są najbliżej, w gazie – najdalej.","Dyfuzja = samorzutne mieszanie się drobin; w cieple jest szybsza."]},
+   keep:["Materia składa się z drobin, które ciągle się poruszają.","W ciele stałym drobiny są najbliżej, w gazie – najdalej.","Dyfuzja = samorzutne mieszanie się drobin; w cieple jest szybsza."],
+   more:["Materia jest zbudowana z bardzo małych, niewidocznych gołym okiem ziarenek – <b>drobin</b>. Na rysunkach zwykle rysuje się je jako kuleczki.",
+     "<b>Ciało stałe</b> (np. sól kuchenna): drobiny bardzo blisko siebie, silnie związane, nie przemieszczają się – tylko <b>drgają</b>. <b>Ciecz</b> (np. olej): drobiny blisko siebie, słabo związane, swobodnie się przemieszczają. <b>Gaz</b> (np. gaz ziemny): drobiny daleko od siebie, niezwiązane, swobodnie się przemieszczają.",
+     "Drobiny gazów i cieczy ciągle się poruszają: zapach perfum, ciasta albo kosza na śmieci rozchodzi się, bo jego drobiny mieszają się z drobinami powietrza. Herbata z torebki sama zabarwia wodę w kubku.",
+     "<b>Ściśliwość</b> mówi, czy ciało można ścisnąć. <b>Gaz jest ściśliwy</b> (powietrze w zatkanej strzykawce), bo między drobinami jest dużo wolnego miejsca. <b>Ciecze i ciała stałe są nieściśliwe</b> (woda w strzykawce, kawałek drewna). W napompowanej dętce drobiny powietrza są bliżej siebie niż w powietrzu wokół roweru."],
+   qs:[{q:"Jak nazywamy bardzo małe, niewidoczne gołym okiem ziarenka, z których zbudowana jest materia?",c:"Drobiny",bad:["Kryształki","Ziarenka piasku","Kropelki"],why:"Materia ma budowę drobinową – składa się z drobin."},
+     {q:"Drobiny znajdują się blisko siebie i są silnie ze sobą związane. Która to substancja?",c:"Sól kuchenna",bad:["Olej","Gaz ziemny","Powietrze"],why:"Tak ułożone są drobiny ciała stałego – np. soli kuchennej."},
+     {q:"Drobiny znajdują się daleko od siebie i nie są ze sobą związane. Która to substancja?",c:"Gaz ziemny",bad:["Sól kuchenna","Olej","Lód"],why:"Tak ułożone są drobiny gazu – np. gazu ziemnego."},
+     {q:"Drobiny znajdują się blisko siebie, ale są słabo ze sobą związane. Która to substancja?",c:"Olej",bad:["Sól kuchenna","Gaz ziemny","Kamień"],why:"Tak ułożone są drobiny cieczy – np. oleju."},
+     {q:"Franek: „Drobiny, chociaż są blisko siebie, mogą się swobodnie przemieszczać.” O jakim stanie mówi?",c:"Ciecz",bad:["Ciało stałe","Gaz","Ciało stałe i gaz"],why:"W cieczy drobiny są blisko siebie, ale swobodnie się przemieszczają."},
+     {q:"Zuzia: „Drobiny nie mogą się przemieszczać, jedynie drgają.” O jakim stanie mówi?",c:"Ciało stałe",bad:["Ciecz","Gaz","Ciecz i gaz"],why:"W ciałach stałych drobiny tylko delikatnie drgają w miejscu."},
+     {q:"Janek: „Drobiny znajdują się daleko od siebie i swobodnie się przemieszczają.” O jakim stanie mówi?",c:"Gaz",bad:["Ciecz","Ciało stałe","Ciało stałe i ciecz"],why:"W gazie drobiny są daleko od siebie i swobodnie się poruszają."},
+     {q:"W ciałach stałych drobiny są całkowicie nieruchome.",c:"Fałsz",pf:1,why:"Drobiny ciał stałych nie zmieniają położenia, ale delikatnie drgają."},
+     {q:"Czytasz w pokoju i czujesz zapach ciasta pieczonego w kuchni. Dlaczego?",c:"Drobiny zapachu mieszają się z drobinami powietrza i przemieszczają się coraz dalej",bad:["Drobiny powietrza stoją w miejscu","Zapach to nie materia, tylko ciepło","Drobiny ciasta są w ciele stałym, więc nie mogą się ruszać"],why:"Drobiny gazów są w ciągłym ruchu, więc zapach rozchodzi się po całym mieszkaniu."},
+     {q:"Gdy w pokoju zostawisz otwarte perfumy, po chwili ich zapach poczujesz w całym pomieszczeniu.",c:"Prawda",pf:1,why:"Drobiny perfum odrywają się od cieczy i przemieszczają między drobinami powietrza."},
+     {q:"Torebka herbaty w kubku z wodą: po chwili cała woda ma kolor herbaty. To znak, że drobiny cieczy…",c:"poruszają się swobodnie",bad:["nie poruszają się","tylko drgają, ale się nie przemieszczają","są silnie ze sobą związane"],why:"Drobiny cieczy stale się poruszają, więc herbata sama miesza się z wodą."},
+     {q:"Co to jest ściśliwość?",c:"Cecha, która mówi, czy ciało można ścisnąć",bad:["Cecha, która mówi, czy ciało ma kolor","Zamiana cieczy w gaz","Cecha, która mówi, czy ciało jest ciężkie"],why:"Ściśliwość mówi, czy dane ciało można ścisnąć, czy nie."},
+     {q:"Co łatwo ścisnąć w strzykawce z zatkanym wylotem?",c:"Powietrze",bad:["Wodę","Sok","Olej"],why:"Gaz jest ściśliwy, a ciecze są nieściśliwe."},
+     {q:"Dlaczego gaz można ścisnąć?",c:"Jego drobiny są daleko od siebie i jest między nimi dużo wolnego miejsca",bad:["Jego drobiny są bardzo blisko siebie","Jego drobiny są silnie ze sobą związane","Jego drobiny wcale się nie poruszają"],why:"W gazie między drobinami jest dużo wolnej przestrzeni."},
+     {q:"Woda jest nieściśliwa, ponieważ drobiny cieczy…",c:"są blisko siebie i są w ciągłym ruchu",bad:["są daleko od siebie i są w ciągłym ruchu","są blisko siebie i nie mogą się swobodnie przemieszczać","są daleko od siebie i nie mogą się swobodnie przemieszczać"],why:"W cieczy drobiny są blisko siebie (mało wolnego miejsca), ale stale się ruszają."},
+     {q:"Ciecze i ciała stałe są nieściśliwe.",c:"Prawda",pf:1,why:"Wokół ich drobin jest bardzo mało wolnego miejsca – wody i drewna nie ściśniesz."},
+     {q:"Jak ułożone są drobiny powietrza w napompowanej dętce rowerowej?",c:"Bliżej siebie niż w powietrzu wokół roweru",bad:["Dalej od siebie niż w powietrzu wokół roweru","Tak samo jak w powietrzu wokół roweru","Równymi rzędami jak w ciele stałym"],why:"Gaz jest ściśliwy – pompka wtłacza do dętki dużo powietrza, więc drobiny są ściśnięte."},
+     {q:"Który model drobin pasuje do powietrza w balonie?",c:"Kilka drobin daleko od siebie",bad:["Drobiny bardzo ciasno, równymi rzędami","Drobiny blisko siebie, nieporządnie","Brak drobin – balon jest pusty"],why:"Powietrze to gaz – jego drobiny są daleko od siebie."},
+     {q:"Który model drobin pasuje do gumki do mazania?",c:"Drobiny bardzo ciasno, równymi rzędami",bad:["Kilka drobin daleko od siebie","Drobiny blisko siebie, nieporządnie","Brak drobin"],why:"Gumka to ciało stałe – drobiny są bardzo blisko siebie i silnie związane."}]},
   {id:"woda3",ch:"III",name:"Woda w trzech stanach skupienia",ic:"💧",tone:"#1098ad",
    story:["Woda to jedyna substancja, którą na co dzień widzimy we wszystkich trzech stanach skupienia.",
      "Jako <b>ciało stałe</b> to <b>lód</b> – kostki lodu, sople, śnieg, grad. Jako <b>ciecz</b> płynie w rzece, w kranie i spada jako deszcz. Jako <b>gaz</b> to <b>para wodna</b> – jest w powietrzu wokół nas, ale jest <b>niewidoczna</b>! „Para” nad garnkiem, którą widzisz, to już maleńkie kropelki, które się skropliły.",
      "Czysta woda <b>zamarza w 0°C</b>, a <b>wrze w 100°C</b>. Ciekawostka: lód jest lżejszy od wody, dlatego pływa – zimą jezioro zamarza od góry, a ryby mogą żyć pod lodem."],
-   keep:["Woda: lód (stały), woda (ciekły), para wodna (gaz, niewidoczna).","Woda zamarza w 0°C i wrze w 100°C.","Lód pływa po wodzie, więc jeziora zamarzają od góry."]},
+   keep:["Woda: lód (stały), woda (ciekły), para wodna (gaz, niewidoczna).","Woda zamarza w 0°C i wrze w 100°C.","Lód pływa po wodzie, więc jeziora zamarzają od góry."],
+   more:["Woda to wyjątkowy przykład materii: w naturalnych warunkach występuje w trzech stanach. <b>Lód</b> (stały): śnieg, grad, lód na jeziorze, kostki w zamrażarce. <b>Woda</b> (ciekła): rzeki, kałuże, jeziora, morza, deszcz, kran. <b>Para wodna</b> (gaz): jest w powietrzu, ale jest <b>niewidoczna</b> – widoczna mgiełka to skroplona para.",
+     "Temperaturę mierzymy <b>termometrem</b> i podajemy w <b>stopniach Celsjusza (°C)</b>. Powyżej 0°C temperatura jest <b>dodatnia</b>, poniżej 0°C – <b>ujemna</b> (piszemy znak minus).",
+     "Poniżej 0°C woda jest lodem, powyżej 0°C – cieczą, a w 0°C może być i lodem, i wodą. Para wodna powstaje i w wysokiej, i w niskiej temperaturze – im cieplej, tym więcej pary.",
+     "Woda pitna jest <b>bezbarwna</b> (nie ma koloru), <b>bezwonna</b> (nie ma zapachu) i <b>przejrzysta</b> (bez zmętnień). Woda z akwarium, stawu czy rzeki może być <b>mętna</b>, lekko zielonkawa i mieć zapach.",
+     "Szron na szybie samochodu rano = w nocy temperatura była ujemna. Woda w butelce w lodówce nie zamarza = w lodówce temperatura jest dodatnia."],
+   qs:[{q:"W jakiej postaci woda jest w stanie stałym?",c:"Lód, śnieg, grad",bad:["Para wodna","Deszcz i rosa","Mgiełka nad czajnikiem"],why:"Lód to woda w stanie stałym – ma postać śniegu, gradu, lodu na jeziorze."},
+     {q:"Franek: „W tym stanie woda jest dla nas niewidoczna, choć jest w powietrzu wokół nas. Tworzy się nad kałużą i nad jeziorem.” O jakim stanie mówi?",c:"Gazowym",bad:["Stałym","Ciekłym","Stałym i ciekłym"],why:"Para wodna to woda w stanie gazowym – jest niewidoczna."},
+     {q:"Zuzia: „W tym stanie mogę przelewać wodę, na przykład z butelki do szklanki.” O jakim stanie mówi?",c:"Ciekłym",bad:["Stałym","Gazowym","Stałym i gazowym"],why:"Ciecz da się przelewać."},
+     {q:"Janek: „W tym stanie woda długo występuje na zewnątrz zimą. W domu znajdziesz ją w zamrażarce.” O jakim stanie mówi?",c:"Stałym",bad:["Ciekłym","Gazowym","Ciekłym i gazowym"],why:"Lód to woda w stanie stałym."},
+     {q:"Białe obłoki nad gotującą się wodą to para wodna.",c:"Fałsz",pf:1,why:"Para wodna jest niewidoczna. Mgiełka to malutkie kropelki – skroplona para wodna."},
+     {q:"Czym mierzymy temperaturę?",c:"Termometrem",bad:["Wagą","Linijką","Kompasem"],why:"Do mierzenia temperatury używamy termometru."},
+     {q:"W czym najczęściej podajemy temperaturę?",c:"W stopniach Celsjusza (°C)",bad:["W kilogramach","W metrach","W litrach"],why:"Temperaturę podajemy w stopniach Celsjusza – skrót °C."},
+     {q:"Jaka jest temperatura poniżej 0°C?",c:"Ujemna – piszemy ją ze znakiem minus",bad:["Dodatnia","Zerowa","Wysoka"],why:"Powyżej 0°C temperatura jest dodatnia, poniżej 0°C – ujemna."},
+     {q:"Termometr za oknem pokazuje −3°C. W jakim stanie będzie woda, gdy wystawimy ją na kilka godzin?",c:"Tylko w stanie stałym (lód)",bad:["Tylko w stanie ciekłym","Tylko w stanie gazowym","W stanie ciekłym i gazowym"],why:"Poniżej 0°C woda zamarza – zamienia się w lód."},
+     {q:"W jakich stanach skupienia może być woda w temperaturze 0°C?",c:"W stałym i ciekłym",bad:["Tylko w stałym","Tylko w gazowym","Tylko w ciekłym"],why:"W 0°C woda występuje w dwóch stanach: jako lód i jako woda."},
+     {q:"Para wodna może powstać zarówno w wysokiej, jak i w niskiej temperaturze.",c:"Prawda",pf:1,why:"Para wodna powstaje w każdej temperaturze – im cieplej, tym więcej pary."},
+     {q:"Termometr pokazuje 25°C. Kałuża na chodniku po jakimś czasie wyparuje.",c:"Prawda",pf:1,why:"Woda paruje w każdej temperaturze, a w cieple – szybciej."},
+     {q:"Termometr pokazuje −4°C. Śnieg na dachu się nie roztopi.",c:"Prawda",pf:1,why:"Lód i śnieg topnieją dopiero od 0°C. Przy −4°C zostają."},
+     {q:"Termometr pokazuje −10°C. Woda w butelce na dworze pozostanie ciekła.",c:"Fałsz",pf:1,why:"Poniżej 0°C woda zamarza – zamieni się w lód."},
+     {q:"Krople wody na trawie to woda w stanie…",c:"ciekłym",bad:["stałym","gazowym","stałym i gazowym"],why:"Krople to woda w stanie ciekłym (skroplona para wodna – rosa)."},
+     {q:"Góra lodowa na biegunie to woda w stanie…",c:"stałym",bad:["ciekłym","gazowym","ciekłym i gazowym"],why:"Góra lodowa to lód – woda w stanie stałym."},
+     {q:"Jaka jest woda pitna?",c:"Bezbarwna, bez zapachu i przejrzysta",bad:["Mętna i lekko zielonkawa","Mętna i ma zapach","Lekko zielonkawa, ale bez zapachu"],why:"Woda do picia jest bezbarwna, bezwonna i przejrzysta."},
+     {q:"Jaka może być woda z akwarium?",c:"Mętna, lekko zielonkawa i może mieć zapach",bad:["Bezbarwna, bez zapachu i przejrzysta","Zawsze w stanie stałym","Przejrzysta i bezbarwna"],why:"W wodzie z akwarium czy stawu pływają zanieczyszczenia i glony."},
+     {q:"Co znaczy, że woda jest bezwonna?",c:"Nie ma zapachu",bad:["Nie ma koloru","Nie ma zmętnień","Nie ma smaku"],why:"Bezwonna = bez zapachu. Bezbarwna = bez koloru, przejrzysta = bez zmętnień."},
+     {q:"Rano szyba samochodu jest pokryta szronem i trzeba ją skrobać. Jaka była temperatura w nocy?",c:"Ujemna",bad:["Dodatnia","Ponad 20°C","Dokładnie 100°C"],why:"Woda zamarza poniżej 0°C – szron i lód na szybie to znak ujemnej temperatury."},
+     {q:"W lodówce woda w butelce jest ciekła, nie zamarzła. Jaka jest temperatura w lodówce?",c:"Dodatnia",bad:["Ujemna","Poniżej −10°C","Ponad 100°C"],why:"Woda jest ciekła powyżej 0°C, więc w lodówce temperatura jest dodatnia."},
+     {q:"W którym stanie skupienia drobiny się przemieszczają?",c:"W gazach i cieczach",bad:["Tylko w gazach","Tylko w cieczach","W ciałach stałych"],why:"W ciałach stałych drobiny tylko drgają, a w cieczach i gazach swobodnie się przemieszczają."}]},
   {id:"zmiany",ch:"III",name:"Zmiany stanów skupienia wody",ic:"🔄",tone:"#0b7285",
    story:["Gdy woda się ogrzewa albo oziębia, zmienia stan skupienia. Każda zmiana ma swoją nazwę.",
      "<b>Topnienie</b>: lód → woda (sopel kapie wiosną). <b>Krzepnięcie</b> (zamarzanie): woda → lód (kałuża zimą).",
      "<b>Parowanie</b>: woda → para wodna. Zachodzi w każdej temperaturze, dlatego schnie pranie i znikają kałuże. Szybkie parowanie w całej objętości wody, z bąblami, to <b>wrzenie</b>. <b>Skraplanie</b>: para → kropelki wody – tak powstaje rosa i zaparowana szyba.",
      "Para wodna może też od razu zamienić się w lód – to <b>resublimacja</b> (tak powstaje szron). Odwrotnie, gdy lód zamienia się prosto w parę – <b>sublimacja</b>.",
      "Dzięki tym zmianom woda krąży w przyrodzie: paruje z mórz, skrapla się w chmurach, spada jako deszcz i spływa rzekami z powrotem do morza – to <b>obieg wody</b>."],
-   keep:["Topnienie (lód → woda), krzepnięcie (woda → lód).","Parowanie (woda → para), skraplanie (para → woda); szron to resublimacja.","Obieg wody: parowanie → chmury → opady → rzeki → morze."]},
+   keep:["Topnienie (lód → woda), krzepnięcie (woda → lód).","Parowanie (woda → para), skraplanie (para → woda); szron to resublimacja.","Obieg wody: parowanie → chmury → opady → rzeki → morze."],
+   more:["<b>Parowanie</b> – ciecz w gaz (schnie pranie, znika kałuża). <b>Skraplanie</b> – gaz w ciecz (rosa, krople na pokrywce, zaparowane okulary). <b>Krzepnięcie</b> – ciecz w ciało stałe (lód na jeziorze). <b>Topnienie</b> – ciało stałe w ciecz (kapiące sople).",
+     "Lód topnieje i woda krzepnie w <b>0°C</b>. Gdy lód się topi, temperatura wody z lodem się nie zmienia – wynosi 0°C, aż cały lód się stopi.",
+     "Woda <b>paruje w każdej temperaturze</b>, ale im cieplej, tym szybciej. Parowanie przyspieszają też <b>ruch powietrza</b> (otwarte okno, suszarka) i <b>większa powierzchnia</b> (rozwieszony ręcznik). Woda <b>wrze w 100°C</b> – wtedy paruje bardzo mocno w całym garnku; większy płomień już nie podniesie temperatury.",
+     "Para wodna <b>skrapla się po schłodzeniu</b>: na zimnej butelce z lodówki, na trawie (rosa), na zimnych okularach zimą. W chłodzie widać nasz oddech – wydychamy parę wodną, która się skrapla.",
+     "Podczas gotowania nad garnkiem unosi się para (mgiełka to już skroplone kropelki), na pokrywce widać krople wody, a wody w garnku ubywa.",
+     "<b>Obieg wody</b>: 1. woda paruje (ciepło słońca), 2. para ochładza się wysoko i skrapla – powstają chmury, 3. opady deszczu i śniegu, 4. śnieg topnieje, woda wsiąka w glebę, 5. woda spływa do rzek, mórz i oceanów."],
+   qs:[{q:"Parowanie to zamiana…",c:"cieczy w gaz",bad:["gazu w ciecz","cieczy w ciało stałe","ciała stałego w ciecz"],why:"Parowanie: ciecz → gaz (woda → para wodna)."},
+     {q:"Skraplanie to zamiana…",c:"gazu w ciecz",bad:["cieczy w gaz","cieczy w ciało stałe","ciała stałego w ciecz"],why:"Skraplanie: gaz → ciecz (para wodna → woda)."},
+     {q:"Krzepnięcie to zamiana…",c:"cieczy w ciało stałe",bad:["ciała stałego w ciecz","gazu w ciecz","cieczy w gaz"],why:"Krzepnięcie: ciecz → ciało stałe (woda → lód)."},
+     {q:"Topnienie to zamiana…",c:"ciała stałego w ciecz",bad:["cieczy w ciało stałe","cieczy w gaz","gazu w ciecz"],why:"Topnienie: ciało stałe → ciecz (lód → woda)."},
+     {q:"Franek: „Gdy zrobiło się ciepło, na dole rynny ubyło lodu, a pojawiło się dużo wody.” Jaka to przemiana?",c:"Topnienie",bad:["Krzepnięcie","Parowanie","Skraplanie"],why:"Lód zamienił się w wodę – to topnienie."},
+     {q:"Zuzia: „Wczoraj po tafli jeziora pływały kaczki, a dziś na jeziorze jest lód.” Jaka to przemiana?",c:"Krzepnięcie",bad:["Topnienie","Parowanie","Skraplanie"],why:"Woda zamieniła się w lód – to krzepnięcie."},
+     {q:"Janek: „Gdy przykryjemy suchą pokrywką garnek z gorącą zupą, po chwili na pokrywce pojawiają się krople.” Jaka to przemiana?",c:"Skraplanie",bad:["Parowanie","Topnienie","Krzepnięcie"],why:"Para wodna ochłodziła się na pokrywce i zamieniła w krople – to skraplanie."},
+     {q:"Julka: „Gdy wiał wiatr i świeciło słońce, mokre pranie po kilku godzinach było suche.” Jaka to przemiana?",c:"Parowanie",bad:["Skraplanie","Topnienie","Krzepnięcie"],why:"Woda z prania zamieniła się w parę wodną – to parowanie."},
+     {q:"Rano, choć nie padał deszcz, na trawie są krople wody. Skąd się wzięły?",c:"Para wodna z powietrza skropliła się na zimnej trawie",bad:["Lód na trawie się stopił","Woda wyparowała z trawy","Trawa wypuściła sok"],why:"To rosa – para wodna schłodzona przez zimne podłoże skrapla się."},
+     {q:"Rano Ola widziała na asfalcie kałużę, a po południu kałuży już nie było. Co się stało?",c:"Woda w kałuży wyparowała",bad:["Woda w kałuży zamarzła","Woda w kałuży wsiąkła w asfalt","Woda w kałuży zamieniła się w asfalt"],why:"Woda paruje w każdej temperaturze – zamieniła się w niewidoczną parę wodną."},
+     {q:"W jakiej temperaturze lód topnieje, a woda krzepnie?",c:"0°C",bad:["100°C","10°C","−10°C"],why:"Topnienie lodu i krzepnięcie wody zachodzą w 0°C."},
+     {q:"W jakiej temperaturze woda wrze?",c:"100°C",bad:["0°C","50°C","25°C"],why:"Woda wrze w temperaturze 100°C."},
+     {q:"Kiedy woda paruje?",c:"W każdej temperaturze, ale im cieplej, tym szybciej",bad:["Tylko w 100°C","Tylko latem","Tylko powyżej 50°C"],why:"Woda paruje w każdej temperaturze – tego nie widzimy, bo para jest niewidoczna."},
+     {q:"Który sposób NIE przyspieszy suszenia mokrego ręcznika?",c:"Zwinięcie go ciasno w kłębek",bad:["Rozwieszenie go","Włączenie kaloryfera","Otwarcie na chwilę okna"],why:"Rozwieszenie zwiększa powierzchnię parowania, kaloryfer podnosi temperaturę, okno daje ruch powietrza. Kłębek – odwrotnie."},
+     {q:"Rozwieszając mokry ręcznik, przyspieszasz parowanie, bo…",c:"zwiększasz powierzchnię parowania",bad:["podnosisz temperaturę","zmniejszasz ruch powietrza","schładzasz wodę"],why:"Im większa powierzchnia, tym szybciej woda paruje."},
+     {q:"Podczas topnienia lodu temperatura wody z lodem…",c:"się nie zmienia – wynosi 0°C, aż cały lód się stopi",bad:["znacznie się zwiększa","znacznie się zmniejsza","szybko rośnie do 100°C"],why:"Gdy lód się topi, w naczyniu są lód i woda, a temperatura stoi na 0°C."},
+     {q:"Woda w garnku wrze. Po co zmniejszyć płomień?",c:"Temperatura wrzącej wody już nie wzrośnie, więc potrawa nie ugotuje się szybciej",bad:["Bo inaczej woda zamarznie","Bo większy płomień ochładza wodę","Bo woda przestanie parować"],why:"Wrząca woda ma 100°C – większy płomień nie podniesie jej temperatury."},
+     {q:"Zimą wchodzisz w okularach z mrozu do ciepłego pokoju i okulary zaparowują. Jakie zjawisko zachodzi?",c:"Skraplanie",bad:["Parowanie","Topnienie","Krzepnięcie"],why:"Para wodna z ciepłego powietrza skrapla się na zimnych szkłach."},
+     {q:"W mroźną noc na sadzawce powstała cienka warstwa lodu. Jakie zjawisko zaszło?",c:"Krzepnięcie",bad:["Topnienie","Parowanie","Skraplanie"],why:"Temperatura spadła poniżej 0°C i woda zamieniła się w lód."},
+     {q:"Podczas suszenia włosów suszarką woda z włosów…",c:"paruje – zmienia się z cieczy w gaz",bad:["skrapla się – zmienia się z gazu w ciecz","krzepnie – zmienia się w lód","topnieje"],why:"Ciepłe powietrze i jego ruch przyspieszają parowanie."},
+     {q:"Mgiełka widoczna nad gorącą herbatą to…",c:"malutkie krople wody – skroplona para wodna",bad:["para wodna","dym","drobiny herbaty w stanie stałym"],why:"Para wodna jest niewidoczna. Mgiełka to para, która skropliła się w chłodniejszym powietrzu."},
+     {q:"Gotujemy wodę w garnku przez kilka minut. Co dzieje się z ilością wody?",c:"Zmalała, bo część wyparowała",bad:["Nie zmieniła się","Zwiększyła się","Zamieniła się w lód"],why:"Podczas gotowania woda intensywnie paruje, więc w garnku jej ubywa."},
+     {q:"Zimna butelka z lodówki na stole po chwili jest pokryta kropelkami. Skąd one są?",c:"To skroplona para wodna z powietrza",bad:["Woda przecieka przez butelkę","To lód, który się stopił","Woda z butelki wyparowała"],why:"Para wodna z powietrza schładza się przy zimnej butelce i skrapla."},
+     {q:"Jaka jest kolejność obiegu wody w przyrodzie?",c:"Parowanie → chmury → opady → spływ do rzek i mórz",bad:["Opady → parowanie → spływ do mórz → chmury","Chmury → spływ do mórz → parowanie → opady","Spływ do mórz → opady → chmury → parowanie"],why:"Woda paruje, skrapla się w chmury, spada jako deszcz lub śnieg i spływa do mórz."},
+     {q:"Jak powstają chmury?",c:"Para wodna wysoko się ochładza i skrapla w małe krople (albo kryształki lodu)",bad:["Woda w morzu zamarza","Śnieg topnieje w górach","Woda wsiąka w glebę"],why:"Na pewnej wysokości para wodna się ochładza i skrapla – tak powstają chmury."},
+     {q:"Śnieg spadający z chmur to woda w stanie stałym.",c:"Prawda",pf:1,why:"Opady to deszcz (woda w stanie ciekłym) lub śnieg (stan stały)."},
+     {q:"Jak nazywa się przemiana odwrotna do krzepnięcia?",c:"Topnienie",bad:["Parowanie","Skraplanie","Wrzenie"],why:"Krzepnięcie: woda → lód, topnienie: lód → woda."},
+     {q:"Jak nazywa się przemiana odwrotna do skraplania?",c:"Parowanie",bad:["Topnienie","Krzepnięcie","Zamarzanie"],why:"Skraplanie: para → woda, parowanie: woda → para."},
+     {q:"W mroźny dzień widać nasz oddech jako mgiełkę, bo wydychamy parę wodną, która w zimnym powietrzu się skrapla.",c:"Prawda",pf:1,why:"W wydychanym powietrzu jest dużo pary wodnej – w chłodzie skrapla się w mgiełkę."}]},
   // IV. Obserwuję pogodę
   {id:"pogoda",ch:"IV",name:"Składniki pogody",ic:"🌦️",tone:"#1971c2",
    story:["<b>Pogoda</b> to stan powietrza w danym miejscu i czasie – dziś może być słonecznie, a jutro deszczowo.",
@@ -5377,13 +5485,27 @@ const NAT=[
    keep:["Jezioro – zbiornik wody stojącej w zagłębieniu terenu.","Strefa przybrzeżna (szuwary: trzcina, pałka) i toń wodna (ryby, plankton).","Największe jezioro: Śniardwy; najgłębsze: Hańcza."],
    fun:"Larwa ważki żyje w wodzie nawet kilka lat, zanim wyjdzie na łodygę i zamieni się w latającą ważkę."},
 ];
+// Sprawdzian z rozdziału (id "spr-<rozdział>"): własne zadania jak w „Sprawdź wiedzę i umiejętności” + po kilka losowych pytań z każdej lekcji rozdziału.
+// Otwiera się po „rozumiem” we wszystkich lekcjach rozdziału.
+const NAT_SPR=[{id:"spr-III",ch:"III",name:"Sprawdzian: Obserwuję zjawiska przyrodnicze",ic:"📝",tone:"#5f3dc4",per:3,new:"2026-11-30",
+  qs:[{q:"Hania znalazła w domu: powietrze w piłce, widelec, klocki, wodę mineralną, mleko i parę wodną. Co z tego jest w stanie stałym?",c:"Widelec i klocki",bad:["Woda mineralna i mleko","Powietrze w piłce i para wodna","Widelec i mleko"],why:"Widelec i klocki mają swój kształt – to ciała stałe."},
+    {q:"Hania znalazła w domu: powietrze w piłce, widelec, klocki, wodę mineralną, mleko i parę wodną. Co z tego jest w stanie gazowym?",c:"Powietrze w piłce i para wodna",bad:["Woda mineralna i mleko","Widelec i klocki","Mleko i para wodna"],why:"Powietrze i para wodna to gazy."},
+    {q:"Który model drobin pasuje do soku w szklance?",c:"Drobiny blisko siebie, ułożone nieporządnie",bad:["Drobiny bardzo ciasno, równymi rzędami","Kilka drobin daleko od siebie","Brak drobin"],why:"Sok to ciecz – drobiny są blisko siebie, ale mogą się przesuwać."},
+    {q:"Dopasuj ciała stałe: ciasto, guma oporowa, stalowe ogrodzenie, ciastka. Która odpowiedź jest dobra?",c:"Ciasto – plastyczne, guma – sprężysta, ogrodzenie – twarde, ciastka – kruche",bad:["Ciasto – kruche, guma – twarda, ogrodzenie – sprężyste, ciastka – plastyczne","Ciasto – sprężyste, guma – plastyczna, ogrodzenie – kruche, ciastka – twarde","Ciasto – twarde, guma – kruche, ogrodzenie – plastyczne, ciastka – sprężyste"],why:"Ciasto trwale zmienia kształt, guma wraca do kształtu, stali nie zegniesz, ciastka łatwo się kruszą."},
+    {q:"Na schemacie obiegu wody: 1 – strzałka od morza w górę, 2 – chmury, 3 – woda płynąca po ziemi do morza. Co oznaczają numery?",c:"1 – parowanie, 2 – skraplanie (powstają chmury), 3 – spływ wody do mórz",bad:["1 – opady, 2 – parowanie, 3 – krzepnięcie","1 – skraplanie, 2 – topnienie, 3 – parowanie","1 – spływ do mórz, 2 – opady, 3 – parowanie"],why:"Woda paruje, w górze skrapla się w chmury, a po opadach spływa do mórz."},
+    {q:"Które właściwości ma woda pitna? A. mętna, B. przejrzysta, C. bezbarwna, D. bez zapachu, E. lekko zielonkawa, F. może mieć zapach",c:"B, C, D",bad:["A, E, F","A, C, D","B, E, F"],why:"Woda pitna jest przejrzysta, bezbarwna i bez zapachu."},
+    {q:"Które właściwości ma woda z akwarium? A. mętna, B. przejrzysta, C. bezbarwna, D. bez zapachu, E. lekko zielonkawa, F. może mieć zapach",c:"A, E, F",bad:["B, C, D","A, B, C","C, D, E"],why:"Woda z akwarium bywa mętna, lekko zielonkawa i może mieć zapach."},
+    {q:"Schemat: stan gazowy (para wodna) –skraplanie→ [A] –krzepnięcie→ stan stały (lód). Co to jest A?",c:"Stan ciekły – woda",bad:["Stan gazowy – powietrze","Stan stały – śnieg","Parowanie"],why:"Para wodna skrapla się w wodę, a woda krzepnie w lód."},
+    {q:"Schemat: para wodna ⇄ woda ⇄ lód. Strzałka od wody do pary to B, a od lodu do wody to C. Jak się nazywają?",c:"B – parowanie, C – topnienie",bad:["B – skraplanie, C – krzepnięcie","B – topnienie, C – parowanie","B – krzepnięcie, C – skraplanie"],why:"Woda → para: parowanie. Lód → woda: topnienie."},
+    {q:"Jakie są trzy stany skupienia materii?",c:"Stały, ciekły i gazowy",bad:["Twardy, miękki i kruchy","Zimny, ciepły i gorący","Lód, śnieg i grad"],why:"Materia występuje w stanie stałym, ciekłym i gazowym."}]}];
 const NAT_NEW="2026-11-08";
 const NATK="henriksen-przyroda-czytane";
 const natRead=()=>{try{return JSON.parse(localStorage.getItem(NATK)||"[]");}catch(e){return [];}};
 function renderNat(){const R=natRead(),Q=NAT.filter(t=>t.qs);
   $("nat-qsec").hidden=!Q.length;
-  $("nat-quizzes").innerHTML=Q.map(t=>{const ok=okHas("nat:"+t.id),x=natLast(t.id);
-    return `<button type="button" class="tile mt${ok?"":" lxl"}" data-nq="${t.id}" data-new="2026-11-15" style="--gc:${t.tone}"><span class="wm his-ic" aria-hidden="true">${t.ic}</span>${statBox(x)}<span class="tt">${t.name}</span><small>${ok?`${t.qs.length} pytań`:LOCK_TXT}</small></button>`;}).join("");
+  $("nat-quizzes").innerHTML=NAT_SPR.map(S=>{const lk=natSprLock(S),x=natLast(S.id);
+    return `<button type="button" class="tile mt${lk?" lxl":""}" data-nq="${S.id}" data-new="${S.new}" style="--gc:${S.tone}"><span class="wm his-ic" aria-hidden="true">${S.ic}</span>${statBox(x)}<span class="tt">${S.name}</span><small>${lk?"🔒 Najpierw wszystkie lekcje rozdziału":`${natSprN(S)} pytań · cały rozdział`}</small></button>`;}).join("")+Q.map(t=>{const ok=okHas("nat:"+t.id),x=natLast(t.id);
+    return `<button type="button" class="tile mt${ok?"":" lxl"}" data-nq="${t.id}" data-new="${t.ch==="III"?"2026-11-30":"2026-11-15"}" style="--gc:${t.tone}"><span class="wm his-ic" aria-hidden="true">${t.ic}</span>${statBox(x)}<span class="tt">${t.name}</span><small>${ok?`${t.qs.length} pytań`:LOCK_TXT}</small></button>`;}).join("");
   $("nat-list").innerHTML=NAT_CH.map(([ch,name,soon])=>{const L=NAT.filter(t=>t.ch===ch);
     return `<div class="lbl">${ch}. ${name}</div><div class="tiles2 mat-tiles">`+(L.length?L.map((t,k)=>`<button type="button" class="tile mt" data-n="${t.id}" data-new="${NAT_NEW}" style="--gc:${t.tone}"><span class="wm his-ic" aria-hidden="true">${t.ic}</span>${t.qs&&natLast(t.id)?statBox(natLast(t.id)):okMine("nat:"+t.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':R.includes(t.id)?'<span class="mt-last">Przeczytane</span>':""}<span class="tt">${t.name}</span><small>Lekcja ${k+1}${t.qs?" · quiz":""}</small></button>`).join("")
       :soon.map((n,k)=>`<div class="tile mt nat-soon" aria-disabled="true"><span class="tt">${n}</span><small>Lekcja ${k+1} · wkrótce</small></div>`).join(""))+`</div>`;}).join("");
@@ -5394,7 +5516,11 @@ function natEnd(t){const L=NAT.filter(x=>x.ch===t.ch),nx=L[L.indexOf(t)+1];
   const qb=t.qs?`<button type="button" class="go-btn" id="nat-quiz">Sprawdź się – ${t.qs.length} pytań ▶</button>`:"";
   return okHas("nat:"+t.id)?`<div class="ok-done">✓ Rozumiem${qb?" – quiz odblokowany":""}</div>${qb}${nb}`:`<button type="button" class="go-btn ok-btn" data-okk="nat:${t.id}">✅ Przeczytałem, rozumiem<small>${qb?"odblokuj quiz":"zaliczam lekcję"}</small></button>`;}
 // quiz do lekcji z pytaniami (qs, jak w Historii): sesja subj "nat", mode = id lekcji
-const natQs=id=>{const t=NAT.find(x=>x.id===id);return shuffle(t.qs.map(x=>hisQ(x,t)));};
+const natQs=id=>{const S=NAT_SPR.find(x=>x.id===id);
+  if(S) return shuffle([...S.qs.map(x=>hisQ(x,{name:"Sprawdzian"})),...NAT.filter(t=>t.ch===S.ch&&t.qs).flatMap(t=>shuffle(t.qs.slice()).slice(0,S.per).map(x=>hisQ(x,t)))]);
+  const t=NAT.find(x=>x.id===id);return shuffle(t.qs.map(x=>hisQ(x,t)));};
+const natSprN=S=>S.qs.length+NAT.filter(t=>t.ch===S.ch&&t.qs).length*S.per;
+const natSprLock=S=>NAT.find(t=>t.ch===S.ch&&!okHas("nat:"+t.id));
 const natLast=id=>doneStats(loadHist().filter(s=>s.subj==="nat"&&s.status==="done"&&s.cfg&&s.cfg.mode===id));
 function natOpen(id){const t=NAT.find(x=>x.id===id);if(!t) return;NATC=t;hisStop();
   const R=natRead();if(!R.includes(id)){try{localStorage.setItem(NATK,JSON.stringify([...R,id]));}catch(e){}}
@@ -5416,7 +5542,9 @@ async function natPlay(){const t=NATC,b=$("nat-play");if(!t) return;
   catch(e){done();toast("Ten telefon nie umie czytać na głos.");}}
 $("natv-body").addEventListener("click",e=>{if(e.target.closest("#nat-play")) return natPlay();if(e.target.closest("#nat-quiz")&&NATC){hisStop();const t=NATC;return enStart(()=>natQs(t.id),{subj:"nat",mode:t.id,title:t.name,unit:"pytań"});}const b=e.target.closest("[data-nnext]");if(!b) return;hisStop();if(b.dataset.nnext) natOpen(b.dataset.nnext); else go("nat");});
 $("nat-list").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b) natOpen(b.dataset.n);});
-$("nat-quizzes").addEventListener("click",e=>{const b=e.target.closest("[data-nq]");if(!b) return;const t=NAT.find(x=>x.id===b.dataset.nq);
+$("nat-quizzes").addEventListener("click",e=>{const b=e.target.closest("[data-nq]");if(!b) return;const S=NAT_SPR.find(x=>x.id===b.dataset.nq);
+  if(S){const l=natSprLock(S);if(l){toast("🔒 Najpierw przeczytaj wszystkie lekcje rozdziału");return natOpen(l.id);}return enStart(()=>natQs(S.id),{subj:"nat",mode:S.id,title:S.name,unit:"pytań"});}
+  const t=NAT.find(x=>x.id===b.dataset.nq);
   if(!okHas("nat:"+t.id)){toast("🔒 Najpierw lekcja – na jej końcu odblokujesz quiz");return natOpen(t.id);}enStart(()=>natQs(t.id),{subj:"nat",mode:t.id,title:t.name,unit:"pytań"});});
 $("t-nat").addEventListener("click",()=>go("nat"));
 

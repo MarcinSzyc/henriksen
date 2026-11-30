@@ -248,7 +248,10 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
   Nauka według podręcznika „Odkrywam przyrodę 4” (Nowa Era, nowa podstawa) – rozdziały i tytuły lekcji jak w spisie treści (`NAT_CH`; rozdział bez lekcji pokazuje
   tytuły jako „wkrótce”). Gotowe wszystkie rozdziały I–VIII (40 lekcji `NAT` `{id,ch,name,ic,tone,story,keep,fun?}`; listy „wkrótce” w `NAT_CH` już nieużywane). Lekcja: opis, „📌 Zapamiętaj”,
   „🤩 Ciekawostka”, opcjonalnie `more` („📒 Z zeszytu ćwiczeń”, poza nagraniem), „Następna lekcja”. Lekcja z `qs` (jak w Historii) ma quiz po „rozumiem”
-  (`natQs`, `#nat-quiz`, sesja `subj:"nat"`, `mode` = id lekcji, puchar `nat`) – na razie tylko „Rośliny i zwierzęta w mojej okolicy” (`okolica`).
+  (`natQs`, `#nat-quiz`, sesja `subj:"nat"`, `mode` = id lekcji, puchar `nat`) – „Rośliny i zwierzęta w mojej okolicy” (`okolica`) i wszystkie 4 lekcje rozdziału III
+  (`materia`, `drobiny`, `woda3`, `zmiany`; pytania wzorowane na zeszycie ćwiczeń, fakty z podręcznika w `more`). Sprawdzian z rozdziału: `NAT_SPR`
+  `{id:"spr-<rozdział>",ch,name,per,new,qs}` = własne zadania jak w „Sprawdź wiedzę i umiejętności” + `per` losowych pytań z każdej lekcji rozdziału
+  (`natQs` rozpoznaje id sprawdzianu, `natSprN` liczba pytań); kafel pierwszy w `#nat-quizzes`, otwarty po „rozumiem” we wszystkich lekcjach rozdziału (`natSprLock`).
   Na ekranie Przyrody sekcja „🎯 Quizy” (`#nat-qsec`, `#nat-quizzes`, kafle `[data-nq]` każdej lekcji z `qs`, kłódka do „rozumiem”) nad „📘 Lekcje”; `NEW_TREE["t-nat"]` = `nat-qsec` (`data-own` = data dodania). Czytanie: `nature/audio/<id>.m4a`
   (ElevenLabs, teksty w `tools/przyroda_nagrania.md`) albo lektor telefonu; wspólny odtwarzacz z Historią (`HIS_AUD`, `hisStop`). Przeczytane: `henriksen-przyroda-czytane`.
   Nagrania z ElevenLabs: mp3 z Downloads → sprawdź treść Whisperem (`~/.cache/henriksen-whisper`, przez WAV 16 kHz) → `afconvert -f m4af -d aac -b 64000 -c 1`
