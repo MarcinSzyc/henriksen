@@ -392,7 +392,7 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
   Pochodzenie opisane ostrożnie (np. „japońskie” kreski – nie wiadomo skąd). „✏️ Spróbuj sam” (`mxTry`, odpowiedź po dotknięciu), przeczytane w `henriksen-lekcje-mat`.
 - **Matematyka › Kartkówka 3.12** (kafel `#mat-t-kart` na górze ekranu, widoki `#matk` lista, `#matkv` lekcja; hashe `#kartkowka`, `#kartkowka-lekcja`, moduł `mat-kart`,
   puchar `mat-kart`): 3 tematy `MK_TOPICS` (sys = system dziesiątkowy, por = porównywanie liczb, rach = rachunki pamięciowe na dużych liczbach), każdy z lekcją `b` i generatorami
-  `gen` (jak w A1, plus `w` = punkty 1–3, `three` = znak < = >, `key` = rozróżnienie powtórek). `mkPick` bierze rodzaje zadań po kolei, `mkQs(temat)` = 12 zadań,
+  `gen` (jak w A1, plus `w` = punkty 1–3, `three` = znak < = > (tylko dwie różne liczby cyframi), `o3` = 3 odpowiedzi, np. „30 tysięcy = ▢”, `key` = rozróżnienie powtórek). `mkPick` bierze rodzaje zadań po kolei, `mkQs(temat)` = 12 zadań,
   `mkQs("all")` = po 7 z tematu (21). Blokada `lxOk` = `mat:<temat>`, cała kartkówka po trzech lekcjach. Sesja `subj:"mat"`, `cfg:{mode:"kart",topic}` – odpowiedzi to teksty,
   więc szczegóły rodzica, Top 10 i `allHard` biorą tylko `matCalc(s)`. Pomocnicze: `mkN` (odstępy tysięcy), `mkW` (liczba słownie), `mkBad` (typowe błędne zapisy).
 - **Nowa sesja (`#ask`):** najpierw lista zestawów `SETS` (`{id,name,n,cfg,info?}`, brakujące pola z `CFG0`;
