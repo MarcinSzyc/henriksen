@@ -5129,9 +5129,9 @@ const MK_10=["","","dwadzieścia","trzydzieści","czterdzieści","pięćdziesią
 const MK_100=["","sto","dwieście","trzysta","czterysta","pięćset","sześćset","siedemset","osiemset","dziewięćset"];
 const mk3=n=>[MK_100[Math.floor(n/100)],n%100<20?MK_1[n%100]:MK_10[Math.floor(n%100/10)]+(n%10?" "+MK_1[n%10]:"")].filter(Boolean).join(" ");
 const mkForm=(n,a,b,c)=>n===1?a:n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?b:c;
-// liczba słownie (do 999 999 999)
-const mkW=n=>{const m=Math.floor(n/1e6),t=Math.floor(n/1e3)%1e3,r=n%1e3;
-  return [m?(m===1?"":mk3(m)+" ")+mkForm(m,"milion","miliony","milionów"):"",t?(t===1?"":mk3(t)+" ")+mkForm(t,"tysiąc","tysiące","tysięcy"):"",mk3(r)].filter(Boolean).join(" ")||"zero";};
+// liczba słownie (do 999 miliardów)
+const mkW=n=>{const g=Math.floor(n/1e9),m=Math.floor(n/1e6)%1e3,t=Math.floor(n/1e3)%1e3,r=n%1e3;
+  return [g?(g===1?"":mk3(g)+" ")+mkForm(g,"miliard","miliardy","miliardów"):"",m?(m===1?"":mk3(m)+" ")+mkForm(m,"milion","miliony","milionów"):"",t?(t===1?"":mk3(t)+" ")+mkForm(t,"tysiąc","tysiące","tysięcy"):"",mk3(r)].filter(Boolean).join(" ")||"zero";};
 // błędne zapisy liczby: zamienione sąsiednie cyfry, zgubione albo dopisane zero
 function mkBad(n){const s=String(n),B=new Set();
   for(let k=0;k<s.length-1;k++) if(s[k]!==s[k+1]) B.add(s.slice(0,k)+s[k+1]+s[k]+s.slice(k+2));
@@ -5148,9 +5148,20 @@ const MK_FACT=[["Ile cyfr używamy w systemie dziesiątkowym?","10",["9","11","1
   ["Ile zer ma w zapisie milion?","6",["3","5","9"],"1 000 000 – sześć zer."],["Ile zer ma w zapisie miliard?","9",["6","8","10"],"1 000 000 000 – dziewięć zer. Miliard = tysiąc milionów."],
   ["Jaka jest najmniejsza liczba pięciocyfrowa?","10 000",["11 111","9 999","12 345"],"Pięć cyfr, pierwsza nie może być zerem: 10 000."],
   ["Jaka jest największa liczba czterocyfrowa?","9 999",["10 000","9 000","9 876"],"Same dziewiątki: 9 999. Następna, 10 000, ma już pięć cyfr."],
+  ["Jaka jest największa liczba pięciocyfrowa?","99\u00a0999",["90\u00a0000","100\u00a0000","98\u00a0765"],"Pięć dziewiątek: 99\u00a0999."],
+  ["Jaka jest najmniejsza nieparzysta liczba pięciocyfrowa?","10\u00a0001",["10\u00a0000","11\u00a0111","9\u00a0999"],"10\u00a0000 jest parzysta, więc następna: 10\u00a0001."],
+  ["Jaka jest największa parzysta liczba pięciocyfrowa?","99\u00a0998",["99\u00a0999","99\u00a0990","88\u00a0888"],"99\u00a0999 jest nieparzysta, więc o 1 mniejsza: 99\u00a0998."],
+  ["Jaka jest najmniejsza liczba naturalna?","0",["1","10","Nie ma takiej"],"Liczby naturalne to 0, 1, 2, 3, 4… – zaczynamy od zera."],
+  ["Ile jest liczb trzycyfrowych, w których suma cyfr to 3?","6",["4","5","7"],"102, 111, 120, 201, 210, 300. Zapis 012 to po prostu 12 – nie ma trzech cyfr."],
   ["Ile dziesiątek ma jedna setka?","10",["1","100","1 000"],"10 dziesiątek to setka, tak jak 10 setek to tysiąc."],
   ["Dlaczego nasz system nazywa się pozycyjny?","Wartość cyfry zależy od jej miejsca",["Liczby mają zawsze dziesięć cyfr","Liczby zapisujemy od prawej strony","Cyfry mają zawsze tę samą wartość"],"W liczbie 55 pierwsza piątka znaczy 50, a druga 5."]];
+// oś liczbowa: 11 kresek, podpisane pierwsza, środkowa i ostatnia, litera nad kreską k
+const mkAxis=(a,s,k,L)=>`<svg viewBox="0 0 320 84" width="300" style="max-width:100%;height:auto" role="img" aria-label="Oś liczbowa" font-family="system-ui" font-weight="800" fill="currentColor" stroke="none"><path d="M8 44H310M302 37l10 7-10 7" fill="none" stroke="currentColor" stroke-width="3"/>`+
+  [...Array(11).keys()].map(i=>`<path d="M${30+i*26} ${i%5?38:34}v${i%5?12:20}" stroke="currentColor" stroke-width="2.5"/>`+(i%5?"":`<text x="${30+i*26}" y="74" text-anchor="middle" font-size="15">${mkN(a+i*s)}</text>`)).join("")+
+  `<circle cx="${30+k*26}" cy="44" r="6" fill="#e64980"/><text x="${30+k*26}" y="24" text-anchor="middle" font-size="20" fill="#e64980">${L}</text></svg>`;
 const MK_STORY=[
+  ()=>{const a=mxR(15,39)*100,b=a-mxR(1,9)*50;return [`Komputer kosztował ${mkN(a)} zł, a teraz kosztuje ${mkN(b)} zł. O ile go obniżono?`,a-b,`${mkN(a)} − ${mkN(b)} = ${a-b} zł (od większej odejmij mniejszą)`,[a+b,a-b+100,a-b+50,a-b-50]];},
+  ()=>{const a=mxR(6,120)*50,d=mxR(2,4)*100,up=Math.random()<.5,c=up?a+d:Math.max(a,d+50)-d,n=up?a:c+d;return [`Jaka liczba jest o ${d} ${up?"większa":"mniejsza"} niż ${mkN(n)}?`,c,`${mkN(n)} ${up?"+":"−"} ${d} = ${mkN(c)}`,[up?n-d:n+d,c+100,c+50,c+10]];},
   ()=>{const a=mxR(12,28)*100,b=mxR(3,9)*100;return [`Rower kosztuje ${mkN(a)} zł, a hulajnoga jest o ${b} zł tańsza. Ile kosztuje hulajnoga?`,a-b,`${mkN(a)} − ${b} = ${mkN(a-b)} zł`,[a+b,a-b+100,a-b-100]];},
   ()=>{const a=mxR(4,9),b=mxR(2,9)*1000;return [`Stadion ma ${a} ${mkForm(a,"sektor","sektory","sektorów")} po ${mkN(b)} miejsc. Ile miejsc jest razem?`,a*b,`${a} × ${mkN(b)} = ${mkN(a*b)}`,[a*b*10,a*b/10,a*b+b]];},
   ()=>{const a=mxR(3,9),b=mxR(2,9)*100;return [`${mkN(a*b)} zł podzielono równo na ${a} ${mkForm(a,"klasę","klasy","klas")}. Ile dostała każda?`,b,`${mkN(a*b)} : ${a} = ${mkN(b)} zł`,[b*10,b/10,b+100]];},
@@ -5161,16 +5172,18 @@ const mkNb=(c,B)=>shuffle([...new Set(B)].filter(x=>x>0&&x!==c&&Number.isInteger
 const mkLt=s=>s.replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const MK_TOPICS=[
   {id:"sys",name:"System dziesiątkowy",ic:"10 100",tone:"#4054d6",gen:[
-    ()=>{const n=a1R([mkZero,()=>mxR(1001,9999),()=>mxR(10001,999999),()=>mxR(1,9)*1e6+mxR(1,99)*1000])();return {lab:"Zapisz cyframi",q:mkW(n),c:mkN(n),bad:mkBad(n).map(mkN),why:`${mkW(n)} = <b>${mkN(n)}</b>. Po tysiącach muszą stać jeszcze trzy cyfry – puste miejsca to zera.`,w:2};},
+    ()=>{const n=a1R([mkZero,()=>mxR(1001,9999),()=>mxR(10001,999999),()=>mxR(1,9)*1e6+mxR(1,99)*1000,()=>mxR(1,99)*1e6+mxR(1,9)*1e5+mxR(1,99),()=>mxR(1,9)*1e8+mxR(1,9)*1e4,()=>mxR(1,9)*1e9+mxR(101,909)*1e6+mxR(1,9)*100])();return {lab:"Zapisz cyframi",q:mkW(n),c:mkN(n),bad:mkBad(n).map(mkN),why:`${mkW(n)} = <b>${mkN(n)}</b>. Po tysiącach muszą stać jeszcze trzy cyfry – puste miejsca to zera.`,w:2};},
     ()=>{const n=a1R([mkZero,()=>mxR(1001,9999),()=>mxR(10001,99999)])();return {lab:"Jak to przeczytasz?",q:mkN(n),c:mkW(n),bad:mkBad(n).map(mkW),why:`<b>${mkN(n)}</b> – ${mkW(n)}. Czytaj grupami po trzy cyfry.`,w:2};},
     ()=>{const len=mxR(5,7),n=mkDiff(len),k=mxR(0,len-1),s=String(n),c=s[len-1-k];return {lab:"Znajdź cyfrę",q:`Jaka jest cyfra ${MK_ROW[k][0]} w liczbie ${mkN(n)}?`,c,bad:shuffle([...s].filter(x=>x!==c)),why:`Licz miejsca od prawej: jedności, dziesiątki, setki, tysiące… Cyfra ${MK_ROW[k][0]} to <b>${c}</b>.`,w:2};},
     ()=>{const len=mxR(4,6),n=mkDiff(len),s=String(n),k=a1R([...Array(len).keys()].filter(i=>s[len-1-i]!=="0")),d=+s[len-1-k];
       return {lab:"Ile to warte?",q:`Ile znaczy cyfra ${d} w liczbie ${mkN(n)}?`,c:mkN(d*10**k),bad:shuffle([0,1,2,3,4,5].filter(i=>i!==k)).map(i=>mkN(d*10**i)),why:`${d} to cyfra ${MK_ROW[k][0]}: ${d} × ${mkN(10**k)} = <b>${mkN(d*10**k)}</b>.`,w:2};},
     ()=>{const n=mkZero();return {lab:"Jaka to liczba?",q:mkSum(n),c:mkN(n),bad:mkBad(n).map(mkN),why:`${mkSum(n)} = <b>${mkN(n)}</b>. Gdzie czegoś brakuje, wpisz 0.`,w:2};},
     ()=>{const a=a1R([12,15,17,20,25,30,36,40,45,50,68,70]),r=a1R(MK_ROW.slice(1,4)),c=a*r[1];return {lab:"Zamień na liczbę",q:`${a} ${r[0]} = ▢`,c:mkN(c),o3:true,bad:mkNb(c,[c*10,c/10,c*100]),why:`${a} × ${mkN(r[1])} = <b>${mkN(c)}</b>.`,w:2};},
+    ()=>{const dg=n=>[...String(n)].reduce((a,d)=>a+ +d,0),n=mxR(101,5999),s=dg(n),B=[];while(B.length<3){const v=String(n).length===3?mxR(101,999):mxR(1001,9999);if(dg(v)!==s&&!B.includes(v)) B.push(v);}
+      return {lab:"Suma cyfr",q:`Która liczba ma sumę cyfr ${s}?`,key:String(n),c:mkN(n),bad:B.map(mkN),why:`${[...String(n)].join(" + ")} = <b>${s}</b>.`,w:2};},
     ()=>{const x=a1R(MK_FACT);return {lab:"Co wiesz o liczbach?",q:x[0],c:x[1],bad:x[2],why:x[3],w:1};}],
    b:()=>{const n=mkDiff(7),z=mkZero();return [
-    `<p>Liczby zapisujemy <b>dziesięcioma cyframi</b>: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. System jest <b>dziesiątkowy</b>, bo 10 jedności to dziesiątka, 10 dziesiątek to setka, 10 setek to tysiąc… I <b>pozycyjny</b>, bo wartość cyfry zależy od miejsca, na którym stoi.</p>`,
+    `<p><b>Liczby naturalne</b> to 0, 1, 2, 3, 4, …, 27, …, 195, …, 2\u00a0874… Zapisujemy je <b>dziesięcioma cyframi</b>: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. System jest <b>dziesiątkowy</b>, bo 10 jedności to dziesiątka, 10 dziesiątek to setka, 10 setek to tysiąc… I <b>pozycyjny</b>, bo wartość cyfry zależy od miejsca, na którym stoi.</p>`,
     lxH(`Rzędy w liczbie ${mkN(n)}`),lxT(["Rząd","Cyfra","Ile znaczy"],[...String(n)].map((d,i)=>[MK_ROW[6-i][0],`<b>${d}</b>`,mkN(+d*10**(6-i))])),
     lxTip("Dziel cyfry <b>od prawej po trzy</b>: najpierw grupa jedności, potem tysiące, potem miliony. Czytasz każdą grupę osobno."),
     lxH("Uwaga na zera"),`<div class="mx-big">${mkN(z)}</div><p>Czytamy: <b>${mkW(z)}</b>.</p><p>${mkSum(z)} = ${mkN(z)}</p>`,
@@ -5178,7 +5191,8 @@ const MK_TOPICS=[
     lxH("Duże liczby"),lxT(["Nazwa","Zapis","Ile zer"],[["tysiąc","1 000","3"],["milion = tysiąc tysięcy","1 000 000","6"],["miliard = tysiąc milionów","1 000 000 000","9"]]),
     `<p>Najmniejsza liczba pięciocyfrowa to <b>10 000</b>, a największa czterocyfrowa – <b>9 999</b>.</p>`,
     lxH("Setki, dziesiątki, tysiące"),`<p>45 setek = 45 × 100 = <b>4 500</b>, a 30 tysięcy = <b>30 000</b>.</p>`,
-    mxTry("Zapisz cyframi: dwadzieścia tysięcy czterdzieści","20 040"),mxTry("Ile znaczy cyfra 6 w liczbie 360 152?","60 000 (cyfra dziesiątek tysięcy)")];}},
+    lxH("Suma cyfr"),`<p>Liczby trzycyfrowe o sumie cyfr 3: <b>102, 111, 120, 201, 210, 300</b>. Najłatwiej pisać je po kolei, od najmniejszej.</p>`,lxBad("012 to liczba trzycyfrowa","012 to po prostu 12 – liczba nie zaczyna się od zera"),
+    mxTry("Zapisz cyframi: dziesięć milionów sześćset tysięcy dwadzieścia sześć","10\u00a0600\u00a0026"),mxTry("Zapisz cyframi: dwadzieścia tysięcy czterdzieści","20 040"),mxTry("Ile znaczy cyfra 6 w liczbie 360 152?","60 000 (cyfra dziesiątek tysięcy)")];}},
   {id:"por",name:"Porównywanie liczb",ic:"< >",tone:"#c2255c",gen:[
     ()=>{const x=mkDiff(mxR(4,6)),same=Math.random()<.7,y=a1R(mkBad(x).filter(v=>!same||String(v).length===String(x).length)),c=x<y?"<":">";
       return {lab:"Wstaw znak",q:`${mkN(x)} ▢ ${mkN(y)}`,c,bad:["<",">","="].filter(v=>v!==c),three:true,
@@ -5193,6 +5207,8 @@ const MK_TOPICS=[
       big=S.slice().reverse().join(""),sm=z?`${S[1]}0${S[2]}${S[3]}`:S.join(""),c=mx?big:sm,f=s=>s[0]+" "+s.slice(1),sw=s=>[s.slice(0,2)+s[3]+s[2],s[0]+s[2]+s[1]+s[3]];
       return {lab:"Ułóż liczbę",q:`Z cyfr ${d.join(", ")} (każda raz) ułóż ${mx?"największą":"najmniejszą"} liczbę czterocyfrową.`,c:f(c),bad:(mx?[...sw(big),sm]:[...(z?[S.join("")]:[]),...sw(sm),big]).map(f),
         why:mx?"Ustaw cyfry od największej do najmniejszej.":z?"Od najmniejszej – ale liczba nie może zaczynać się od zera, więc zero idzie na drugie miejsce.":"Ustaw cyfry od najmniejszej do największej.",w:2};},
+    ()=>{const s=a1R([10,50,100,1000]),a=mxR(1,9)*10*s,k=a1R([1,2,3,4,6,7,8,9]),L=a1R(["K","L","M","N"]),c=a+k*s;
+      return {lab:"Oś liczbowa",pic:mkAxis(a,s,k,L),q:`Jaka liczba to ${L}?`,key:c+"/"+s,c:mkN(c),bad:shuffle([...new Set([c+s,c-s,s===10?a+k:a+k*s/10,a+k*s*2])].filter(v=>v!==c)).map(mkN),why:`Od ${mkN(a)} do ${mkN(a+5*s)} jest 5 kroków, więc jeden krok to ${mkN(s)}. ${mkN(a)} + ${k} × ${mkN(s)} = <b>${mkN(c)}</b>.`,w:2};},
     ()=>{const b=mxR(2,90)*a1R([100,1000,1e4]),up=Math.random()<.5,n=up?b-1:b,c=up?b:b-1;return {lab:up?"O 1 większa":"O 1 mniejsza",q:`Jaka liczba jest o 1 ${up?"większa":"mniejsza"} niż ${mkN(n)}?`,c:mkN(c),bad:mkNb(c,up?[b-2,b+1,b+10,b*10]:[b+1,b-10,b-11,b-100]),why:`${mkN(n)} ${up?"+":"−"} 1 = <b>${mkN(c)}</b>.`,w:1};}],
    b:()=>{const s=String(mkDiff(5)),[lo,hi]=[s,s.slice(0,2)+s[3]+s[2]+s[4]].sort();return [
     `<p><b>&lt;</b> znaczy „jest mniejsze niż”, <b>&gt;</b> „jest większe niż”, <b>=</b> „jest równe”. Dziób znaku pokazuje zawsze <b>mniejszą</b> liczbę.</p>`,
@@ -5201,8 +5217,11 @@ const MK_TOPICS=[
     lxBad("999 &gt; 1 000, bo dziewiątki są większe","999 &lt; 1 000, bo 1 000 ma więcej cyfr"),
     lxH("Największa i najmniejsza z cyfr"),`<p>Z cyfr 0, 4, 7, 2: największa to <b>7 420</b> (od największej cyfry), najmniejsza <b>2 047</b>.</p>`,lxTip("Liczba nie może zaczynać się od zera! 0 247 to nie jest liczba czterocyfrowa."),
     lxH("Tuż przed i tuż po"),`<p>O 1 większa niż 39 999 to <b>40 000</b>. O 1 mniejsza niż 50 000 to <b>49 999</b>.</p>`,
+    lxH("Oś liczbowa"),mkAxis(2000,100,2,"K"),`<p>Policz kroki między podpisanymi liczbami: od 2\u00a0000 do 2\u00a0500 jest 5 kroków, więc jeden krok to 500 : 5 = <b>100</b>. K = 2\u00a0000 + 2 × 100 = <b>2\u00a0200</b>.</p>`,
     mxTry("Ustaw od najmniejszej: 5 060, 5 600, 5 006","5 006 &lt; 5 060 &lt; 5 600"),mxTry("Jaka cyfra pasuje: 3 ▢52 &gt; 3 752?","8 albo 9")];}},
   {id:"rach",name:"Rachunki w pamięci",ic:"× 000",tone:"#0b7285",gen:[
+    ()=>{const a=mxR(11,199)*100,b=mxR(2,39)*100,c=a+b;return {lab:"Dodaj w pamięci",q:`${mkN(a)} + ${mkN(b)}`,c:mkN(c),bad:mkNb(c,[c+100,c-100,c+1000,c-1000,a+b/10]),why:`${a/100} setek + ${b/100} setek = ${c/100} setek, czyli <b>${mkN(c)}</b>.`.replace(/(\d+) setek/g,(_,n)=>n+" "+mkForm(+n,"setka","setki","setek")),w:2};},
+    ()=>{const b=mxR(3,17)*50,a=Math.ceil(b/100)*100+mxR(3,28)*100,c=a-b;return {lab:"Odejmij w pamięci",q:`${mkN(a)} − ${b}`,c:mkN(c),bad:mkNb(c,[c+100,c-100,c+50,c-50]),why:b%100&&b>100?`Na raty: ${mkN(a)} − ${b-50} = ${mkN(a-b+50)}, i jeszcze − 50 = <b>${mkN(c)}</b>.`:`${mkN(a)} − ${b} = <b>${mkN(c)}</b>.`,w:3};},
     ()=>{const u=a1R([100,1000,1e4]),a=mxR(12,89),b=mxR(3,39),c=(a+b)*u;return {lab:"Dodaj w pamięci",q:`${mkN(a*u)} + ${mkN(b*u)}`,c:mkN(c),bad:mkNb(c,[c+u,c-u,a*u+b*u/10,c+10*u]),why:`${a} + ${b} = ${a+b}, dopisz ${mkZer(mkZ(u))}: <b>${mkN(c)}</b>.`,w:2};},
     ()=>{const u=a1R([100,1000,1e4]),a=mxR(21,95),b=mxR(3,a-9),c=(a-b)*u;return {lab:"Odejmij w pamięci",q:`${mkN(a*u)} − ${mkN(b*u)}`,c:mkN(c),bad:mkNb(c,[c+u,c-u,a*u-b*u/10,c+10*u]),why:`${a} − ${b} = ${a-b}, dopisz ${mkZer(mkZ(u))}: <b>${mkN(c)}</b>.`,w:2};},
     ()=>{const v=a1R([100,1000]),a=mxR(1,9)*10,b=mxR(1,9),c=(a-b)*v;return {lab:"Odejmij w pamięci",q:`${mkN(a*v)} − ${mkN(b*v)}`,c:mkN(c),bad:mkNb(c,[c+v,c-v,c+10*v,(a+b)*v]),why:`${a} − ${b} = ${a-b}, dopisz ${mkZer(mkZ(v))}: <b>${mkN(c)}</b>.`,w:3};},
@@ -5211,17 +5230,21 @@ const MK_TOPICS=[
     ()=>{const x=mxR(2,9),y=mxR(3,9),p=a1R([1,10,100]),r=a1R([10,100,1000]),c=x*p*y*r;return {lab:"Pomnóż w pamięci",q:`${mkN(x*p)} × ${mkN(y*r)}`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100,(x*y+x)*p*r]),why:`${x} × ${y} = ${x*y}, dopisz ${mkZer(mkZ(p)+mkZ(r))}: <b>${mkN(c)}</b>.`,w:3};},
     ()=>{const x=mxR(2,9),y=mxR(3,9),p=a1R([1,10,100]),c=y*a1R([10,100,1000]),n=x*p*c;return {lab:"Podziel w pamięci",q:`${mkN(n)} : ${mkN(x*p)}`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100,c/y*(y+1)]),
       why:(p>1?`Skreśl po ${mkZer(mkZ(p))} w obu liczbach. `:"")+`${mkN(n/p)} : ${x} = <b>${mkN(c)}</b>, bo ${x} × ${mkN(c)} = ${mkN(n/p)}.`,w:3};},
-    ()=>{const t=a1R([1000,1e4,1e5]),u=t/a1R([10,100]),a=mxR(1,t/u-1)*u,c=t-a;return {lab:"Ile brakuje?",q:`${mkN(a)} + ▢ = ${mkN(t)}`,c:mkN(c),bad:mkNb(c,[c+u,c-u,c+10*u,c/10,c*10]),why:`${mkN(t)} − ${mkN(a)} = <b>${mkN(c)}</b>.`,w:3};},
+    ()=>{const t=a1R([1000,1e4,1e4,1e5]),u=t===1e4?a1R([50,100,10]):t/a1R([10,100]),a=mxR(1,t/u-1)*u,c=t-a;return {lab:"Ile brakuje?",q:`${mkN(a)} + ▢ = ${mkN(t)}`,c:mkN(c),bad:mkNb(c,[c+u,c-u,c+10*u,c/10,c*10]),why:`${mkN(t)} − ${mkN(a)} = <b>${mkN(c)}</b>.`,w:3};},
     ()=>{const [q,c,why,bad]=a1R(MK_STORY)();return {lab:"Zadanie z treścią",q,c:mkN(c),bad:mkNb(c,bad),why:`<b>${why}</b>`,w:3};}],
    b:()=>{const a=mxR(23,68),b=mxR(4,29),x=mxR(3,9),y=mxR(3,9);return [
     `<p>Duże liczby z zerami na końcu liczysz jak małe. Cały sekret to <b>pilnować zer</b>.</p>`,
     lxH("Dodawanie i odejmowanie"),`<p>Policz pełne tysiące (albo setki) jak zwykłe liczby.</p><div class="mx-big">${a} 000 + ${b} 000 = <b>${a+b} 000</b></div><p>${a} tys. + ${b} tys. = ${a+b} tys.</p>`,
     lxBad("6 000 + 300 = 9 000","6 000 + 300 = 6 300 (tysiące do tysięcy, setki do setek)"),
     `<p>Gdy liczby mają różną liczbę zer, zamień je na to samo: 5 000 − 300 to <b>50 setek − 3 setki = 47 setek</b>, czyli 4 700.</p>`,
+    lxH("Odejmowanie na raty"),`<p>1\u00a0500 − 250: najpierw − 200 = 1\u00a0300, potem − 50 = <b>1\u00a0250</b>.</p>`,lxBad("1\u00a0500 − 250 = 1\u00a0350","1\u00a0500 − 250 = 1\u00a0250 (sprawdź: 1\u00a0250 + 250 = 1\u00a0500)"),
+    lxH("Dopełnianie do 10\u00a0000"),`<p>1\u00a0850 + ? = 10\u00a0000. Dojdź do pełnej setki, potem do tysiąca, potem do końca: 50 + 100 + 8\u00a0000 = <b>8\u00a0150</b>.</p>`,lxBad("980 + 9\u00a0200 = 10\u00a0000","800 + 9\u00a0200 = 10\u00a0000 (zawsze dodaj jeszcze raz i sprawdź)"),
+    lxH("O ile więcej, o ile taniej"),`<p>Od <b>większej</b> liczby odejmij mniejszą: 2\u00a0200 zł − 1\u00a0700 zł = 500 zł. Nie odwrotnie!</p>`,
     lxH("Mnożenie i dzielenie przez 10, 100, 1 000"),lxT(["Działanie","Co robisz","Wynik"],[["47 × 100","dopisujesz 2 zera","<b>4 700</b>"],["47 × 1 000","dopisujesz 3 zera","<b>47 000</b>"],["52 000 : 10","skreślasz 1 zero","<b>5 200</b>"],["52 000 : 1 000","skreślasz 3 zera","<b>52</b>"]]),
     lxH("Mnożenie liczb z zerami"),`<div class="mx-big">${x}0 × ${y}00 = <b>${mkN(x*y*1000)}</b></div><ol class="mx-steps"><li>Pomnóż bez zer: ${x} × ${y} = ${x*y}.</li><li>Policz zera: 1 + 2 = 3.</li><li>Dopisz je: ${mkN(x*y*1000)}.</li></ol>`,
     lxTip("5 × 4 = 20 ma już własne zero! 50 × 400 to 20 i jeszcze trzy zera = 20 000."),
     lxH("Dzielenie liczb z zerami"),`<p>Skreśl <b>tyle samo zer</b> w obu liczbach i podziel.</p><div class="mx-big">4 200 : 70 = 420 : 7 = <b>60</b></div><p>Sprawdź mnożeniem: 60 × 70 = 4 200 ✓</p>`,
+    lxTip("Policz zera w działaniu i w wyniku. 36 × 200 to 7\u00a0200, a nie 72 miliony!"),
     mxTry("60 × 700 = ?","42 000 (6 × 7 = 42 i trzy zera)"),mxTry("36 000 : 400 = ?","90 (360 : 4)"),mxTry("10 000 − 600 = ?","9 400 (100 setek − 6 setek)")];}},
 ];
 const MK_BY=Object.fromEntries(MK_TOPICS.map(t=>[t.id,t]));
@@ -5231,13 +5254,13 @@ function mkPick(t,n){const out=[],seen=new Set(),G=[];
   for(let k=0;k<400&&out.length<n;k++){if(!G.length) G.push(...shuffle(t.gen.slice()));const x=G.pop()(),id=x.q+(x.key||"");
     if(seen.has(id)||new Set(x.bad.filter(b=>b!==x.c)).size<(x.three||x.o3?2:3)) continue;seen.add(id);out.push(x);}
   return out;}
-// cała kartkówka: po 7 zadań z każdego tematu
-const mkQs=id=>(id==="all"?shuffle(MK_TOPICS.flatMap(t=>mkPick(t,7))):mkPick(MK_BY[id],12)).map(mkQ);
+// cała kartkówka: po 8 zadań z każdego tematu
+const mkQs=id=>(id==="all"?shuffle(MK_TOPICS.flatMap(t=>mkPick(t,8))):mkPick(MK_BY[id],12)).map(mkQ);
 const mkLast=id=>doneStats(loadHist().filter(s=>s.subj==="mat"&&s.status==="done"&&s.cfg&&s.cfg.mode==="kart"&&s.cfg.topic===id));
 const mkOk=id=>okHas("mat:"+id);
 const mkStart=id=>enStart(()=>mkQs(id),{subj:"mat",mode:"kart",topic:id,title:id==="all"?`Kartkówka ${MK_DATE}`:MK_BY[id].name,unit:"zadań"});
 function renderMk(){const left=MK_TOPICS.filter(t=>!mkOk(t.id)).length,l=mkLast("all");
-  $("matk-all").classList.toggle("lxl",left>0);$("matk-all-s").textContent=left?`🔒 Najpierw wszystkie lekcje (zostało ${left})`:l?lastTxt(l):"Wszystkie 3 tematy · 21 zadań";
+  $("matk-all").classList.toggle("lxl",left>0);$("matk-all-s").textContent=left?`🔒 Najpierw wszystkie lekcje (zostało ${left})`:l?lastTxt(l):"Wszystkie 3 tematy · 24 zadania";
   const tile=(t,at,box,sub,lk)=>`<button type="button" class="tile mt${lk?" lxl":""}" data-${at}="${t.id}" data-new="${MK_NEW}" style="--gc:${t.tone}"><span class="wm" aria-hidden="true">${esc(t.ic)}</span>${box}<span class="tt">${t.name}</span><small>${sub}</small></button>`;
   $("matk-les").innerHTML=MK_TOPICS.map(t=>tile(t,"l",okMine("mat:"+t.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':"",mkOk(t.id)?"Lekcja + quiz":"Przeczytaj i odblokuj quiz")).join("");
   $("matk-quiz").innerHTML=MK_TOPICS.map(t=>tile(t,"t",statBox(mkLast(t.id)),mkOk(t.id)?"12 zadań":LOCK_TXT,!mkOk(t.id))).join("");
