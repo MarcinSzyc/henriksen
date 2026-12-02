@@ -69,6 +69,8 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
   - **Our things** (rozdział 3 podręcznika; kafel `#en-t-things`, widok `#enr`, hash `#angielski-rzeczy`, moduł `en-things`, puchar `en-things`, lekcja `LX` „things”):
     7 tematów `OT_TOPICS` (my things `OT_POSS`, meble `OT_HOME`, przyimki in/on/under/behind/in front of/next to, this/that/these/those, zakupy i ceny w £/p
     z resztą i sumą, recykling z tekstu podręcznika, powtórka z „Czyje to?” – generatory `WH_BY`). `otQs` (mix = 16), sesja `cfg:{mode:"things",topic}`, punkty jak A1.
+    „Lesson 3 – jak to połączyć?” w lekcji: nazwy z dwóch słów `OT_COMP` (water + bottle, cup + board…) i zdanie z klocków (`blk`: The + rzecz + is/are + przyimek + the + mebel);
+    w quizie „Połącz wyrazy” / „Która nazwa jest dobra?” (temat poss) i „Połącz w zdanie” z `OT_BT`/`OT_BF`/`OT_BP` (temat where).
     Pytanie może mieć `pic` (HTML/SVG nad treścią w `#enq-clk`, `a1Q` je przenosi): `otPrep(przyimek, "box"|"table")` – kot i pudełko/stół, `otArrow(daleko, emoji, ile)` – strzałka blisko/daleko.
 - **Szachy** (kafel `#t-sz`, widoki `#sz` (3 kafle), `#szl` lekcje, `#szz` ustawienia zadań, `#szo` przeciwnicy, `#szg` jedna szachownica `#szb`;
   hashe `#szachy…`; przedmiot `subj:"sz"`, moduły `sz-nauka` / `sz-zadania` / `sz-gra`). Pliki w `chess/`: `chess.js` (chess.js 1.4.0 ESM, BSD,

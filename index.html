@@ -552,6 +552,7 @@ h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .lx-t th{text-align:left;background:rgba(127,127,127,.12);padding:8px 10px;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .lx-t td{padding:8px 10px;border-top:1px solid var(--line)}
 .lx-ex{display:flex;flex-direction:column;gap:6px}.lx-ex div{background:var(--card);border-left:5px solid #12b886;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
+.lx-blk{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:6px 0}.lx-blk>div{display:flex;flex-direction:column;align-items:center;gap:2px}.lx-blk b{padding:7px 10px;border-radius:10px;color:#fff;font-size:1rem;white-space:nowrap}.lx-blk small{color:var(--muted);font-size:.72rem;font-weight:700}.lx-plus{font-weight:900;font-size:1.2rem;color:var(--muted);padding-bottom:20px}
 .lx-ex b{font-size:1.05rem}.lx-ex span{color:var(--muted);font-size:.9rem}
 .lx-tip{background:rgba(252,196,25,.15);border:2px solid #fcc419;border-radius:14px;padding:10px 12px}
 .lx-bad{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}.lx-bad span:first-child{color:#e03131}.lx-bad span:last-child{color:#2b8a3e}
@@ -4622,6 +4623,14 @@ const OT_HRID=[["You sleep in it.","bed","łóżko"],["You put your clothes in i
   ["It's a big, soft chair.","armchair","fotel"],["It's on the floor. It's small and soft.","rug","dywanik"],["It's on the wall. It's a big picture of your favourite star.","poster","plakat"],
   ["It's green and it needs water.","plant","roślina"],["It gives light at night.","lamp","lampa"],["You do your homework at it.","desk","biurko"]];
 const OT_ROOM=[["What's your bedroom like?","It's big and it's cool."],["Where is your desk?","It's next to the armchair."],["Where are your earphones?","They're on my desk."],["What is your favourite thing?","My favourite thing is my laptop."],["Whose room is it?","It's my brother's and my bedroom."]];
+// Lesson 3 – łączenie: [słowo 1, słowo 2, po polsku, razem bez spacji?]
+const OT_COMP=[["water","bottle","butelka na wodę"],["board","game","gra planszowa"],["games","console","konsola do gier"],["electric","toothbrush","elektryczna szczoteczka do zębów"],
+  ["cup","board","szafka",1],["book","case","regał na książki",1],["arm","chair","fotel",1],["hair","brush","szczotka do włosów",1],["sun","glasses","okulary przeciwsłoneczne",1]];
+const otCw=x=>x[0]+(x[3]?"":" ")+x[1];
+// klocki zdania: [rzecz, liczba mnoga?, po polsku], [mebel], przyimki pasujące
+const OT_BT=[["lamp",0],["plant",0],["box",0],["guitar",0],["charger",0],["poster",0],["books",1],["earphones",1],["sunglasses",1],["shoes",1]];
+const OT_BF=["bed","desk","sofa","table","shelf","wardrobe","armchair","bookcase","cupboard"];
+const OT_BP=["on","under","next to","behind","in front of"];
 const otScr=w=>{let s=w;for(let k=0;k<20&&s===w;k++) s=shuffle(w.split("")).join("");return s;};
 const otVocab=(L,grp)=>[
   ()=>{const x=a1R(L.filter(x=>x[2]));return {lab:"Co to jest?",q:x[2],c:x[0],bad:shuffle(L.filter(y=>y!==x).map(y=>y[0])),why:`${x[2]} = ${x[0]} – ${x[1]}.`};},
@@ -4687,11 +4696,17 @@ const OT_IDEA=[["Let's recycle this old phone.",1],["Let's buy six new skateboar
 const OT_ART=[["Who makes sculptures of dogs, horses and people from old plastic toys?","Robert Bradford (UK)"],["Who makes art from rubbish – old paper and old metal?","HA Schult (Germany)"],["Who makes beautiful trees from old clothes?","Guerra de la Paz (Cuba)"],["Who makes sculptures of people from old plastic bags?","Khalil Chishtee (Pakistan / USA)"]];
 const OT_TOPICS=[
   {id:"poss",name:"My things – moje rzeczy",ic:"🎸",tone:"#f08c00",gen:[...otVocab(OT_POSS,"p"),
+    ()=>{const x=a1R(OT_COMP.slice(0,4));return {lab:"Połącz wyrazy",q:`${x[0]} + ___ = ${x[2]}`,c:x[1],bad:shuffle(OT_COMP.slice(0,4).filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} ${x[1]} = ${x[2]}. Na końcu stoi sama rzecz.`};},
+    ()=>{const x=a1R(OT_COMP);return {lab:"Która nazwa jest dobra?",q:x[2],c:otCw(x),bad:[x[1]+(x[3]?"":" ")+x[0],x[0]+(x[3]?"":" ")+a1R(OT_COMP.filter(y=>y[1]!==x[1]&&y[0]!==x[1]))[1],a1R(OT_COMP.filter(y=>y[0]!==x[0]&&y[1]!==x[0]))[0]+(x[3]?"":" ")+x[1]],
+      why:`${x[2]} = ${otCw(x)} – najpierw „${x[0]}”, na końcu „${x[1]}”.`};},
     ()=>{const x=a1R(OT_RID);return {lab:"Zgadnij, co to",q:x[0],c:x[1],bad:shuffle(OT_RID.filter(y=>y!==x).map(y=>y[1])),why:`${x[1]} – ${x[2]}.`};}]},
   {id:"home",name:"W domu – meble",ic:"🛋️",tone:"#1c7ed6",gen:[...otVocab(OT_HOME,"h"),
     ()=>{const x=a1R(OT_HRID);return {lab:"Zgadnij, co to",q:x[0],c:x[1],bad:shuffle(OT_HRID.filter(y=>y!==x).map(y=>y[1])),why:`${x[1]} – ${x[2]}.`};},
     ()=>{const x=a1R(OT_ROOM);return {lab:"Dopasuj odpowiedź",q:x[0],c:x[1],bad:shuffle(OT_ROOM.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} → ${x[1]}`};}]},
   {id:"where",name:"Where is it? – in, on, under…",ic:"in · on",tone:"#0ca678",gen:[
+    ()=>{const t=a1R(OT_BT),f=a1R(OT_BF),p=a1R(OT_BP),be=t[1]?"are":"is",nb=t[1]?"is":"are",T=t[0][0].toUpperCase()+t[0].slice(1);
+      return {lab:"Połącz w zdanie",q:`${t[0]} / ${p} / ${f}`,c:`The ${t[0]} ${be} ${p} the ${f}.`,bad:[`The ${t[0]} ${p} the ${f}.`,`The ${t[0]} ${nb} ${p} the ${f}.`,`${T} ${be} ${p} ${f}.`],
+        why:`The + rzecz + ${be} + ${p} + the + mebel.${t[1]?` ${t[0]} to liczba mnoga → are.`:""}`};},
     ()=>{const x=a1R(OT_PREP),o=a1R(x[2].split(","));return {lab:"Gdzie jest kot?",pic:otPrep(x[0],o),q:`The cat is ___ the ${o}.`,c:x[0],bad:shuffle(OT_PREPS.filter(p=>p!==x[0])),why:`${x[0]} = ${x[1]}.`};},
     ()=>{const x=a1R(OT_PREP),o=a1R(x[2].split(","));return {lab:"Popatrz na obrazek",pic:otPrep(x[0],o),q:"Where's the cat?",c:`It's ${x[0]} the ${o}.`,bad:shuffle(OT_PREPS.filter(p=>p!==x[0]).map(p=>`It's ${p} the ${o}.`)),why:`${x[0]} = ${x[1]}.`};},
     ()=>{const x=a1R(OT_WHERE),p=OT_PREPS.find(p=>x[1].includes(" "+p+" ")&&!(p==="in"&&x[1].includes("in front of")));return {lab:"Przetłumacz",q:x[0],c:x[1],bad:shuffle(otSwapPrep(x[1],p)),why:x[1]};},
@@ -4882,6 +4897,7 @@ const LX=[
   {id:"things",name:"Our things – nasze rzeczy",ic:"🎸",tone:"#e8590c",quiz:"things",nw:OT_NEW,b:()=>{
     const pics=L=>`<div class="lx-clk">${L.map(([p,o,pl])=>`<div>${otPrep(p,o,120)}<b>${p}</b><span>${pl}</span></div>`).join("")}</div>`;
     const arr=L=>`<div class="lx-clk">${L.map(([far,em,n,t,pl])=>`<div>${otArrow(far,em,n).replace('width="260" height="123"','width="130" height="62"')}<b>${t}</b><span>${pl}</span></div>`).join("")}</div>`;
+    const blk=L=>`<div class="lx-blk">${L.map(x=>typeof x==="string"?`<span class="lx-plus">${x}</span>`:`<div><b style="background:${x[2]}">${x[0]}</b><small>${x[1]}</small></div>`).join("")}</div>`;
     const voc=L=>lxT(["","Angielski","Po polsku"],L.map(x=>[x[2]||"",`<b>${x[0]}</b>`,x[1]]));
     return [
     `<p>Rozdział 3 – <b>Our things</b>, czyli <b>nasze rzeczy</b>. Nauczysz się nazw przedmiotów i mebli, powiesz, <b>gdzie coś jest</b>, pokażesz rzeczy blisko i daleko (<b>this, that, these, those</b>), zapytasz o <b>cenę</b> w sklepie i dowiesz się, jak ludzie na świecie robią <b>recykling</b>.</p>`,
@@ -4894,6 +4910,20 @@ const LX=[
     lxE([["The cat is under the table.","Kot jest pod stołem."],["The books are on the shelf.","Książki są na półce."],["My desk is next to the bed.","Moje biurko jest obok łóżka."],["The rug is in front of the wardrobe.","Dywanik jest przed szafą."]]),
     lxT(["Pytanie","Odpowiedź"],[["<b>Where's</b> the plant? (jedna rzecz)","<b>It's</b> on the desk."],["<b>Where are</b> your earphones? (wiele)","<b>They're</b> on my desk."]]),
     lxBad("The cat is on front of the box.","The cat is <b>in front of</b> the box."),
+    lxH("Lesson 3 – jak to połączyć?"),
+    `<p><b>1. Dwa słowa = jedna rzecz.</b> Dużo nazw składa się z dwóch słów. Po angielsku <b>najpierw stoi „jaka / do czego”</b>, a <b>na końcu sama rzecz</b> – odwrotnie niż po polsku.</p>`,
+    blk([["water","do czego?","#1c7ed6"],"+",["bottle","rzecz","#e8590c"],"=",["water bottle","butelka na wodę","#2b8a3e"]]),
+    lxT(["Połącz","Po polsku"],OT_COMP.map(x=>[`${x[0]} + ${x[1]} → <b>${otCw(x)}</b>`,x[2]])),
+    lxTip("Szukasz pary? Zapytaj: <b>co to za rzecz?</b> – bottle (butelka), game (gra), console (konsola), toothbrush (szczoteczka). To słowo idzie <b>na koniec</b>. Niektóre pary piszemy razem: cup + board = <b>cupboard</b>."),
+    lxBad("bottle water","<b>water bottle</b> – najpierw „do czego”, na końcu rzecz"),
+    `<p><b>2. Zdanie: gdzie coś jest?</b> Składamy je z klocków zawsze w tej samej kolejności:</p>`,
+    blk([["The lamp","co?","#e8590c"],["is","jest","#7048e8"],["next to","gdzie?","#0ca678"],["the bed.","przy czym?","#1c7ed6"]]),
+    blk([["The books","co? (wiele)","#e8590c"],["are","są","#7048e8"],["on","gdzie?","#0ca678"],["the shelf.","na czym?","#1c7ed6"]]),
+    lxT(["Klocek","Pamiętaj"],[["<b>The</b> + rzecz","przed rzeczą i meblem stoi <b>the</b>: the lamp, the bed"],["<b>is / are</b>","jedna rzecz → <b>is</b>, wiele → <b>are</b> (books, earphones, sunglasses)"],["przyimek","in, on, under, behind, in front of, next to"],["<b>the</b> + mebel","the bed, the desk, the shelf…"]]),
+    lxE([["The plant is on the desk.","Roślina jest na biurku."],["The box is under the bed.","Pudełko jest pod łóżkiem."],["My earphones are in the cupboard.","Moje słuchawki są w szafce."],["Where's the lamp? – It's next to the sofa.","Gdzie jest lampa? – Obok sofy."]]),
+    lxBad("The lamp next to the bed.","The lamp <b>is</b> next to the bed. – bez <b>is</b> nie ma zdania"),
+    lxBad("Lamp is next to bed.","<b>The</b> lamp is next to <b>the</b> bed."),
+    lxBad("The books is on the shelf.","The books <b>are</b> on the shelf."),
     lxH("This, that, these, those"),`<p>Pokazujemy palcem rzeczy. Liczy się, czy rzecz jest <b>blisko</b>, czy <b>daleko</b>, i czy jest <b>jedna</b>, czy <b>wiele</b>.</p>`,
     lxT(["","jedna rzecz","wiele rzeczy"],[["<b>blisko</b> (krótka strzałka)","<b>this</b> – ten, ta, to","<b>these</b> – te"],["<b>daleko</b> (długa strzałka)","<b>that</b> – tamten, tamta, tamto","<b>those</b> – tamte"]]),
     arr([[0,"🛹",1,"This is…","blisko, jedna"],[1,"🪞",1,"That is…","daleko, jedna"],[0,"🪴",3,"These are…","blisko, wiele"],[1,"🪴",3,"Those are…","daleko, wiele"]]),
