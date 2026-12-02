@@ -560,6 +560,7 @@ h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .lx-clk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.lx-clk>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.82rem}.lx-clk span{color:var(--muted);font-weight:700}
 #ena-mix .wm,#enh-mix .wm,#en-t-learn .wm{font-size:2.9rem}
 .en-clk{display:flex;justify-content:center;margin:2px 0 6px}.en-clk[hidden]{display:none}
+.tile.mk-t{background:linear-gradient(135deg,#e64980,#5f3dc4)}
 .tile.en-t2{background:linear-gradient(135deg,#15aabf,#0b5563)}.tile.en-t3{background:linear-gradient(135deg,#40c057,#2b6b2f)}
 #en .tile .wm{font-size:2.6rem;top:14px}
 .en-dir{display:flex;flex-direction:column;gap:8px}
@@ -1488,6 +1489,18 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Lekcja</h1></header>
   <div class="lx" id="matlv-body"></div>
 </div>
+<div class="wrap" id="matk" hidden>
+  <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Kartkówka 3.12</h1></header>
+  <button type="button" class="tile math pl-t mk-t" id="matk-all"><span class="wm" aria-hidden="true">3.12</span><span class="tt">Cała kartkówka</span><small id="matk-all-s"></small></button>
+  <div class="lbl en-sec">📘 Lekcje</div>
+  <div class="tiles2 mat-tiles" id="matk-les"></div>
+  <div class="lbl en-sec">🎯 Ćwicz temat</div>
+  <div class="tiles2 mat-tiles" id="matk-quiz"></div>
+</div>
+<div class="wrap" id="matkv" hidden>
+  <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Lekcja</h1></header>
+  <div class="lx" id="matkv-body"></div>
+</div>
 <div class="wrap" id="nat" hidden>
   <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Przyroda</h1></header>
   <div id="nat-qsec" data-own="2026-11-30"><div class="lbl en-sec">🎯 Quizy</div>
@@ -1725,6 +1738,7 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <header><button type="button" class="menu-btn" data-back aria-label="Wróć do startu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Matematyka</h1><div class="right"><button type="button" class="menu-btn" data-menu aria-label="Ustawienia" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></header>
   <div class="cont-row" id="mat-cont-row" hidden><button type="button" class="sbar" id="mat-cont"><span class="si matsi" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="st"><b>Dokończ działania</b><small id="mat-cont-s"></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--muted)"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" class="cont-x" id="mat-drop" aria-label="Nie kończ – porzuć te działania"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button type="button" class="tile math pl-t mk-t" id="mat-t-kart" data-new="2026-12-02"><span class="wm" aria-hidden="true">3.12</span><span class="tt">Kartkówka 3.12</span><small>System dziesiątkowy, porównywanie liczb, rachunki na dużych liczbach</small></button>
   <div class="lbl en-sec mat-sec">📘 Nauka</div>
   <button type="button" class="tile math pl-t" id="mat-t-learn" data-new="2026-11-08"><span class="wm" aria-hidden="true">╳ ▦ ½</span><span class="tt">Sposoby z całego świata</span><small>Mnożenie kreskami, w kratkę, egipskie, na palcach – i dzielenie</small></button>
   <div class="lbl en-sec mat-sec">🎯 Ćwiczenia</div>
@@ -2603,7 +2617,7 @@ function doneStats(list){if(!list.length) return null;const l=list[list.length-1
 const lastTxt=st=>`Ostatni: ocena ${grade(st.last).n} (${st.last}%) · średnia ${st.avg}% · ${st.n}× · ${agoTxt(st.when)}`;
 const statBox=st=>st?`<span class="mt-last mt-st"><b>Ostatni: ${grade(st.last).n} (${st.last}%)</b><span>Średnia: ${st.avg}%</span><span>${st.n}× · ${agoTxt(st.when)}</span></span>`:"";
 function setLast(id){return doneStats(loadHist().filter(s=>s.status==="done"&&subjOf(s)==="mat"&&s.cfg&&s.cfg.set===id));}
-function allHard(){let recs=[];loadHist().filter(s=>subjOf(s)==="mat").forEach(s=>recs.push(...s.recs));
+function allHard(){let recs=[];loadHist().filter(matCalc).forEach(s=>recs.push(...s.recs));
   if(ACTIVE&&i>0&&i<N&&!loadHist().some(s=>s.id===SID)) recs.push(...recsOf(i));return topHard(recs);}
 const PRE={}; // gotowe zestawy na ekranach ustawień: {klucz:{sig,v}} – po „Start” gra dostaje dokładnie ten, którego punkty były widać
 function pre(key,sig,make){if(!PRE[key]||PRE[key].sig!==sig) PRE[key]={sig,v:make()};return PRE[key].v;}
@@ -2926,12 +2940,12 @@ const isWrong=(x,t)=>Math.abs(+String(x).replace(",",".")-answer(t))>1e-9;
 const sec=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
 
 /* Nawigacja: start (kafle) / gra / statystyki; przycisk "wstecz" telefonu wraca na start */
-const HASH={home:"",nat:"#przyroda",natv:"#przyroda-lekcja",his:"#historia",hisv:"#historia-opowiastka",matl:"#matematyka-nauka",matlv:"#matematyka-lekcja",enl:"#angielski-nauka",enlv:"#angielski-lekcja",ena:"#angielski-a1",enh:"#angielski-godziny",enw:"#angielski-czyje",enr:"#angielski-rzeczy",lgf:"#flow",lgfg:"#flow-gra",lgt:"#trojki",lgm:"#mosty",lgs:"#mosty-gra",lg:"#lamiglowki",lgb:"#block-out",lgg:"#block-out-gra",szw:"#szachy-wyglad",szrules:"#szachy-zasady",sz:"#szachy",sz3:"#szachy-3d",szl:"#szachy-nauka",szop:"#szachy-otwarcia",szcf:"#szachy-ciekawostki",szz:"#szachy-zadania",szo:"#szachy-gra-wybor",szg:"#szachy-plansza",play:"#gra",stats:"#statystyki",pl:"#polski",plws:"#slowka",plw:"#slowka-gra",pld:"#dyktanda",pldt:"#dyktando",plzs:"#znaczenia",plz:"#znaczenia-gra",plzk:"#slownik",mat:"#matematyka",cups:"#puchary",lig:"#ligi",help:"#pomoc",kidcfg:"#co-widzi-dziecko",ptask:"#zadania",zd:"#zdrowie",reqs:"#prosby",admin:"#administracja",en:"#angielski",ent:"#to-be",enset:"#angielski-cwicz",enq:"#angielski-gra"};
-const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl",matlv:"matlv",enl:"enl",enlv:"enlv",ena:"ena",enh:"enh",enw:"enw",enr:"enr",lgf:"lgf",lgfg:"lgfg",lgt:"lgt",lgm:"lgm",lgs:"lgs",lg:"lg",lgb:"lgb",lgg:"lgg",szw:"szw",szrules:"szrules",sz:"sz",sz3:"sz3",szl:"szl",szop:"szop",szcf:"szcf",szz:"szz",szo:"szo",szg:"szg",play:"play",stats:"stats-v",pl:"pl",plws:"plws",plw:"plw",pld:"pld",pldt:"pldt",plzs:"plzs",plz:"plz",plzk:"plzk",mat:"mat",cups:"cups",lig:"lig",help:"help",kidcfg:"kidcfg",ptask:"ptask",zd:"zd",reqs:"reqs",admin:"admin",en:"en",ent:"ent",enset:"enset",enq:"enq"};
+const HASH={home:"",nat:"#przyroda",natv:"#przyroda-lekcja",his:"#historia",hisv:"#historia-opowiastka",matl:"#matematyka-nauka",matlv:"#matematyka-lekcja",matk:"#kartkowka",matkv:"#kartkowka-lekcja",enl:"#angielski-nauka",enlv:"#angielski-lekcja",ena:"#angielski-a1",enh:"#angielski-godziny",enw:"#angielski-czyje",enr:"#angielski-rzeczy",lgf:"#flow",lgfg:"#flow-gra",lgt:"#trojki",lgm:"#mosty",lgs:"#mosty-gra",lg:"#lamiglowki",lgb:"#block-out",lgg:"#block-out-gra",szw:"#szachy-wyglad",szrules:"#szachy-zasady",sz:"#szachy",sz3:"#szachy-3d",szl:"#szachy-nauka",szop:"#szachy-otwarcia",szcf:"#szachy-ciekawostki",szz:"#szachy-zadania",szo:"#szachy-gra-wybor",szg:"#szachy-plansza",play:"#gra",stats:"#statystyki",pl:"#polski",plws:"#slowka",plw:"#slowka-gra",pld:"#dyktanda",pldt:"#dyktando",plzs:"#znaczenia",plz:"#znaczenia-gra",plzk:"#slownik",mat:"#matematyka",cups:"#puchary",lig:"#ligi",help:"#pomoc",kidcfg:"#co-widzi-dziecko",ptask:"#zadania",zd:"#zdrowie",reqs:"#prosby",admin:"#administracja",en:"#angielski",ent:"#to-be",enset:"#angielski-cwicz",enq:"#angielski-gra"};
+const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl",matlv:"matlv",matk:"matk",matkv:"matkv",enl:"enl",enlv:"enlv",ena:"ena",enh:"enh",enw:"enw",enr:"enr",lgf:"lgf",lgfg:"lgfg",lgt:"lgt",lgm:"lgm",lgs:"lgs",lg:"lg",lgb:"lgb",lgg:"lgg",szw:"szw",szrules:"szrules",sz:"sz",sz3:"sz3",szl:"szl",szop:"szop",szcf:"szcf",szz:"szz",szo:"szo",szg:"szg",play:"play",stats:"stats-v",pl:"pl",plws:"plws",plw:"plw",pld:"pld",pldt:"pldt",plzs:"plzs",plz:"plz",plzk:"plzk",mat:"mat",cups:"cups",lig:"lig",help:"help",kidcfg:"kidcfg",ptask:"ptask",zd:"zd",reqs:"reqs",admin:"admin",en:"en",ent:"ent",enset:"enset",enq:"enq"};
 let CUR="home";
 // znaczek „nowe” po skosie w rogu kafla: przez 7 dni od data-new="rrrr-mm-dd" (dodawaj przy każdej nowej sekcji)
 // kafel nadrzędny dziedziczy najnowszą datę z kafli w środku (aż do ekranu startowego); ukryte (wyłączone przez rodzica) się nie liczą
-const NEW_TREE={"t-math":["mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"]};
+const NEW_TREE={"t-math":["mat-t-kart","mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"]};
 function newDate(id){const el=$(id);if(!el||el.hidden) return "";const own=el.dataset.own??(el.dataset.own=el.dataset.new||"");
   return [own,...(NEW_TREE[id]||[]).map(newDate)].reduce((a,b)=>b>a?b:a,"");}
 function newBadges(){const now=Date.now();Object.keys(NEW_TREE).forEach(id=>{const el=$(id);if(!el) return;const d=newDate(id);if(d) el.dataset.new=d; else delete el.dataset.new;
@@ -2955,7 +2969,7 @@ function go(v){
   showView(v);
 }
 addEventListener("popstate",()=>{const v=Object.keys(HASH).find(k=>HASH[k]&&HASH[k]===location.hash)||"home";
-  showView(v==="play"&&!ACTIVE?"home":v==="plw"&&!PW?"plws":v==="pldt"&&!PD?"pld":v==="plz"&&!PZ?"plzs":v==="enq"&&!EN?"en":v==="enset"&&!ENM?"en":v==="szg"&&!SZ?"sz":v==="lgg"&&!BO?"lgb":v==="lgs"&&!BR?"lgm":v==="lgt"&&!TH?"lg":v==="lgfg"&&!FL?"lgf":v==="enlv"&&!LXC?"enl":v==="matlv"&&!MXC?"matl":v==="hisv"&&!HISC?"his":v==="natv"&&!NATC?"nat":v);});
+  showView(v==="play"&&!ACTIVE?"home":v==="plw"&&!PW?"plws":v==="pldt"&&!PD?"pld":v==="plz"&&!PZ?"plzs":v==="enq"&&!EN?"en":v==="enset"&&!ENM?"en":v==="szg"&&!SZ?"sz":v==="lgg"&&!BO?"lgb":v==="lgs"&&!BR?"lgm":v==="lgt"&&!TH?"lg":v==="lgfg"&&!FL?"lgf":v==="enlv"&&!LXC?"enl":v==="matlv"&&!MXC?"matl":v==="matkv"&&!MKC?"matk":v==="hisv"&&!HISC?"his":v==="natv"&&!NATC?"nat":v);});
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{if(location.hash) history.back(); else showView("home");}));
 // logo aplikacji obok „wstecz” w nagłówku każdego ekranu: od razu na stronę główną (rozpoczęte gry zostają do dokończenia)
 document.querySelectorAll("header [data-back]").forEach(b=>{const h=document.createElement("button");h.type="button";h.className="home-btn";h.setAttribute("aria-label","Strona główna");
@@ -3028,6 +3042,7 @@ let HARD=[];
 let SUBJ="all",parOpen=false;
 const SUBJ_SOON={};
 const subjOf=s=>s.subj||"mat"; // starsze sesje są z matematyki
+const matCalc=s=>subjOf(s)==="mat"&&!(s.cfg&&s.cfg.mode==="kart"); // same działania (kartkówka ma odpowiedzi tekstowe)
 const dayKey=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();};
 const addDays=(k,n)=>{const d=new Date(k);d.setDate(d.getDate()+n);return d.getTime();};
 const zadan=n=>n===1?"zadanie":n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?"zadania":"zadań";
@@ -3077,7 +3092,7 @@ $("subj").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 $("par-btn").addEventListener("click",()=>{parOpen=!parOpen;renderKid();});
 function renderStats(){
   renderKid();
-  const H=loadHist().filter(s=>subjOf(s)==="mat").sort((a,b)=>a.start-b.start),S=H.filter(s=>SF==="all"||s.cfg.ops.includes(SF));
+  const H=loadHist().filter(matCalc).sort((a,b)=>a.start-b.start),S=H.filter(s=>SF==="all"||s.cfg.ops.includes(SF));
   const done=S.filter(s=>s.status==="done").slice(-30);
   lineChart($("ch-pct"),done.map(s=>({t:s.start,v:s.pct,s})),{min:0,max:100,ticks:[0,50,100],dash:[50],tick:v=>v+"%",
     bands:[[98,"6"],[86,"5"],[70,"4"],[51,"3"],[31,"2"]],label:"Procent dobrych odpowiedzi za pierwszym razem w kolejnych sesjach",
@@ -3316,7 +3331,7 @@ function plLiveNow(){
 }
 function plShow(v){
   if(v==="pl") renderPl();
-  if(v==="szw") renderSzw();if(v==="szrules"){SZR={kid:SZR.kid,prefs:null,sec:SZR.sec};renderSzRules();}document.querySelectorAll("[data-lgr]").forEach(b=>{b.hidden=!(ME&&ME.role==="parent");});if(v==="ena") renderEnA1();if(v==="enh") renderEnH();if(v==="enw") renderEnW();if(v==="enr") renderEnR();if(v==="enl") renderEnl();if(v==="matl") renderMatl();if(v==="his") renderHis();if(v==="nat") renderNat();if(v!=="hisv"&&v!=="natv"){try{hisStop();}catch(e){}}if(v==="lg") renderLg();if(v==="lgb") renderLgb();if(v==="lgm") renderLgm();if(v==="lgf") renderLgf();try{if(v!=="lgs"&&BR&&BR.S) brStop();}catch(e){} /* zawsze świeże cele i ustawienia dziecka (np. po dodaniu celu) */if(v!=="szg") szHush();else szFace();if(v==="sz"){SZ3D=false;renderSz();}if(v==="sz3"){SZ3D=true;renderSz();}if(v==="szl") renderSzl();if(v==="szop") renderSzop();if(v==="szcf") renderSzcf();
+  if(v==="szw") renderSzw();if(v==="szrules"){SZR={kid:SZR.kid,prefs:null,sec:SZR.sec};renderSzRules();}document.querySelectorAll("[data-lgr]").forEach(b=>{b.hidden=!(ME&&ME.role==="parent");});if(v==="ena") renderEnA1();if(v==="enh") renderEnH();if(v==="enw") renderEnW();if(v==="enr") renderEnR();if(v==="enl") renderEnl();if(v==="matl") renderMatl();if(v==="matk") renderMk();if(v==="his") renderHis();if(v==="nat") renderNat();if(v!=="hisv"&&v!=="natv"){try{hisStop();}catch(e){}}if(v==="lg") renderLg();if(v==="lgb") renderLgb();if(v==="lgm") renderLgm();if(v==="lgf") renderLgf();try{if(v!=="lgs"&&BR&&BR.S) brStop();}catch(e){} /* zawsze świeże cele i ustawienia dziecka (np. po dodaniu celu) */if(v!=="szg") szHush();else szFace();if(v==="sz"){SZ3D=false;renderSz();}if(v==="sz3"){SZ3D=true;renderSz();}if(v==="szl") renderSzl();if(v==="szop") renderSzop();if(v==="szcf") renderSzcf();
   if(window.S3&&v!=="szg") S3.pause();if(v==="szz") renderSzz();if(v==="szo") renderSzo();
   if(v==="plws") renderPws();
   if(v==="pld") renderPd();
@@ -4261,7 +4276,7 @@ function enStart(make,cfg){
   const qs=make();
   EN={id:Date.now(),start:Date.now(),cfg,make,qs,i:0,locked:false,over:false};
   $("enq-title").textContent=cfg.title||(cfg.mode==="tobe"?"To be":EN_MODES[cfg.mode].title);
-  EN.recs=qs.map(q=>({t:q.q,c:q.c,w:ptsW({subj:cfg.subj||"en",cfg},{t:q.q,c:q.c}),ok:true,tries:[],ms:0,done:false}));
+  EN.recs=qs.map(q=>({t:q.q,c:q.c,w:q.w||ptsW({subj:cfg.subj||"en",cfg},{t:q.q,c:q.c}),ok:true,tries:[],ms:0,done:false}));
   $("enq-game").hidden=false;$("enq-end").hidden=true;$("enq-end").innerHTML="";
   if(CUR==="enq"){enShow();scrollTo(0,0);} else {go("enq");enShow();}
 }
@@ -4972,7 +4987,7 @@ function lxOpen(id){const l=LX.find(x=>x.id===id);if(!l) return;LXC=l;
   go("enlv");}
 $("enl-list").addEventListener("click",e=>{const b=e.target.closest("[data-lx]");if(b) lxOpen(b.dataset.lx);});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-okk]");if(!b) return;const k=b.dataset.okk,s=k.split(":")[0];okSet(k);sfx("cheer");
-  if(s==="en"&&LXC) $("lx-end").innerHTML=lxEnd(LXC);else if(s==="his"&&HISC) $("his-end").innerHTML=hisEnd(HISC);else if(s==="nat"&&NATC) $("nat-end").innerHTML=natEnd(NATC);
+  if(s==="en"&&LXC) $("lx-end").innerHTML=lxEnd(LXC);else if(s==="his"&&HISC) $("his-end").innerHTML=hisEnd(HISC);else if(s==="mat"&&MKC) $("mk-end").innerHTML=mkEnd(MKC);else if(s==="nat"&&NATC) $("nat-end").innerHTML=natEnd(NATC);
   toast(s==="nat"?"Super, lekcja zaliczona ✓":"🔓 Quiz odblokowany!");});
 $("enlv-body").addEventListener("click",e=>{if(!e.target.closest("#lx-quiz")||!LXC) return;if(LXC.quiz==="tobe") go("ent"); else if(LXC.quiz==="slowka"||LXC.quiz==="zdania"){ENM=LXC.quiz;go("enset");} else if(LXC.quiz==="czas") go("enh"); else if(LXC.quiz==="whose") go("enw"); else if(LXC.quiz==="things") go("enr"); else a1Start(LXC.quiz);});
 // na ekranie każdego quizu: przycisk do lekcji z tymi zasadami
@@ -5102,6 +5117,143 @@ function mxOpen(id){const l=MX.find(x=>x.id===id);if(!l) return;MXC=l;const R=mx
 $("matl-list").addEventListener("click",e=>{const b=e.target.closest("[data-mx]");if(b) mxOpen(b.dataset.mx);});
 $("matlv-body").addEventListener("click",e=>{if(e.target.closest("#mx-again")){mxDraw();return;}if(e.target.closest("#mx-practice")) go("mat");});
 $("mat-t-learn").addEventListener("click",()=>go("matl"));
+
+/* --- Matematyka: Kartkówka (system dziesiątkowy, porównywanie liczb, rachunki pamięciowe na dużych liczbach) ---
+   Temat MK_TOPICS: {id,name,ic,tone,gen:[() => {lab,q,c,bad,why,w,three?,key?}],b:() => [bloki lekcji]}. Quiz enStart, sesja subj:"mat",
+   cfg:{mode:"kart",topic} – odpowiedzi to teksty, więc statystyki działań (matCalc) jej nie biorą. Punkty w pytaniu (w).
+   Quiz tematu otwiera się po „rozumiem” (PREFS.lxOk: mat:<temat>), cała kartkówka po wszystkich trzech. */
+const MK_DATE="3.12",MK_NEW="2026-12-02";
+const mkN=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ");
+const MK_1=["","jeden","dwa","trzy","cztery","pięć","sześć","siedem","osiem","dziewięć","dziesięć","jedenaście","dwanaście","trzynaście","czternaście","piętnaście","szesnaście","siedemnaście","osiemnaście","dziewiętnaście"];
+const MK_10=["","","dwadzieścia","trzydzieści","czterdzieści","pięćdziesiąt","sześćdziesiąt","siedemdziesiąt","osiemdziesiąt","dziewięćdziesiąt"];
+const MK_100=["","sto","dwieście","trzysta","czterysta","pięćset","sześćset","siedemset","osiemset","dziewięćset"];
+const mk3=n=>[MK_100[Math.floor(n/100)],n%100<20?MK_1[n%100]:MK_10[Math.floor(n%100/10)]+(n%10?" "+MK_1[n%10]:"")].filter(Boolean).join(" ");
+const mkForm=(n,a,b,c)=>n===1?a:n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?b:c;
+// liczba słownie (do 999 999 999)
+const mkW=n=>{const m=Math.floor(n/1e6),t=Math.floor(n/1e3)%1e3,r=n%1e3;
+  return [m?(m===1?"":mk3(m)+" ")+mkForm(m,"milion","miliony","milionów"):"",t?(t===1?"":mk3(t)+" ")+mkForm(t,"tysiąc","tysiące","tysięcy"):"",mk3(r)].filter(Boolean).join(" ")||"zero";};
+// błędne zapisy liczby: zamienione sąsiednie cyfry, zgubione albo dopisane zero
+function mkBad(n){const s=String(n),B=new Set();
+  for(let k=0;k<s.length-1;k++) if(s[k]!==s[k+1]) B.add(s.slice(0,k)+s[k+1]+s[k]+s.slice(k+2));
+  for(let k=1;k<s.length;k++){if(s[k]==="0") B.add(s.slice(0,k)+s.slice(k+1));B.add(s.slice(0,k)+"0"+s.slice(k));}
+  return shuffle([...B].filter(x=>x[0]!=="0"&&+x!==n).map(Number));}
+// liczba z samych różnych cyfr, bez zera na początku
+const mkDiff=len=>{let d;do d=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,len);while(!d[0]);return +d.join("");};
+const MK_ROW=[["jedności",1],["dziesiątek",10],["setek",100],["tysięcy",1000],["dziesiątek tysięcy",1e4],["setek tysięcy",1e5],["milionów",1e6]];
+// liczba z zerami w środku, np. 40 305
+const mkZero=()=>{const k=mxR(3,5),p=shuffle([...Array(k).keys()]).slice(0,2);return mxR(1,9)*10**k+p.reduce((a,e)=>a+mxR(1,9)*10**e,0);};
+const mkSum=n=>{const s=String(n);return [...s].map((d,i)=>+d?`${d} × ${mkN(10**(s.length-1-i))}`:"").filter(Boolean).join(" + ");};
+const MK_FACT=[["Ile cyfr używamy w systemie dziesiątkowym?","10",["9","11","100"],"Cyfry to 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 – jest ich dziesięć."],
+  ["Ile tysięcy ma milion?","1 000",["10","100","10 000"],"Milion = tysiąc tysięcy = 1 000 000."],
+  ["Ile zer ma w zapisie milion?","6",["3","5","9"],"1 000 000 – sześć zer."],["Ile zer ma w zapisie miliard?","9",["6","8","10"],"1 000 000 000 – dziewięć zer. Miliard = tysiąc milionów."],
+  ["Jaka jest najmniejsza liczba pięciocyfrowa?","10 000",["11 111","9 999","12 345"],"Pięć cyfr, pierwsza nie może być zerem: 10 000."],
+  ["Jaka jest największa liczba czterocyfrowa?","9 999",["10 000","9 000","9 876"],"Same dziewiątki: 9 999. Następna, 10 000, ma już pięć cyfr."],
+  ["Ile dziesiątek ma jedna setka?","10",["1","100","1 000"],"10 dziesiątek to setka, tak jak 10 setek to tysiąc."],
+  ["Dlaczego nasz system nazywa się pozycyjny?","Wartość cyfry zależy od jej miejsca",["Liczby mają zawsze dziesięć cyfr","Liczby zapisujemy od prawej strony","Cyfry mają zawsze tę samą wartość"],"W liczbie 55 pierwsza piątka znaczy 50, a druga 5."]];
+const MK_STORY=[
+  ()=>{const a=mxR(12,28)*100,b=mxR(3,9)*100;return [`Rower kosztuje ${mkN(a)} zł, a hulajnoga jest o ${b} zł tańsza. Ile kosztuje hulajnoga?`,a-b,`${mkN(a)} − ${b} = ${mkN(a-b)} zł`,[a+b,a-b+100,a-b-100]];},
+  ()=>{const a=mxR(4,9),b=mxR(2,9)*1000;return [`Stadion ma ${a} ${mkForm(a,"sektor","sektory","sektorów")} po ${mkN(b)} miejsc. Ile miejsc jest razem?`,a*b,`${a} × ${mkN(b)} = ${mkN(a*b)}`,[a*b*10,a*b/10,a*b+b]];},
+  ()=>{const a=mxR(3,9),b=mxR(2,9)*100;return [`${mkN(a*b)} zł podzielono równo na ${a} ${mkForm(a,"klasę","klasy","klas")}. Ile dostała każda?`,b,`${mkN(a*b)} : ${a} = ${mkN(b)} zł`,[b*10,b/10,b+100]];},
+  ()=>{const a=mxR(21,48)*1000,b=mxR(4,9)*1000;return [`Na mecz przyszło ${mkN(a)} kibiców, a na następny o ${mkN(b)} więcej. Ilu przyszło na ten drugi?`,a+b,`${mkN(a)} + ${mkN(b)} = ${mkN(a+b)}`,[a-b,a+b/10,a+b+1000]];}];
+const mkZ=n=>{let z=0;while(n%10===0){n/=10;z++;}return z;};
+const mkZer=z=>`${z} ${mkForm(z,"zero","zera","zer")}`;
+const mkNb=(c,B)=>shuffle([...new Set(B)].filter(x=>x>0&&x!==c&&Number.isInteger(x))).map(mkN);
+const mkLt=s=>s.replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const MK_TOPICS=[
+  {id:"sys",name:"System dziesiątkowy",ic:"10 100",tone:"#4054d6",gen:[
+    ()=>{const n=a1R([mkZero,()=>mxR(1001,9999),()=>mxR(10001,999999),()=>mxR(1,9)*1e6+mxR(1,99)*1000])();return {lab:"Zapisz cyframi",q:mkW(n),c:mkN(n),bad:mkBad(n).map(mkN),why:`${mkW(n)} = <b>${mkN(n)}</b>. Po tysiącach muszą stać jeszcze trzy cyfry – puste miejsca to zera.`,w:2};},
+    ()=>{const n=a1R([mkZero,()=>mxR(1001,9999),()=>mxR(10001,99999)])();return {lab:"Jak to przeczytasz?",q:mkN(n),c:mkW(n),bad:mkBad(n).map(mkW),why:`<b>${mkN(n)}</b> – ${mkW(n)}. Czytaj grupami po trzy cyfry.`,w:2};},
+    ()=>{const len=mxR(5,7),n=mkDiff(len),k=mxR(0,len-1),s=String(n),c=s[len-1-k];return {lab:"Znajdź cyfrę",q:`Jaka jest cyfra ${MK_ROW[k][0]} w liczbie ${mkN(n)}?`,c,bad:shuffle([...s].filter(x=>x!==c)),why:`Licz miejsca od prawej: jedności, dziesiątki, setki, tysiące… Cyfra ${MK_ROW[k][0]} to <b>${c}</b>.`,w:2};},
+    ()=>{const len=mxR(4,6),n=mkDiff(len),s=String(n),k=a1R([...Array(len).keys()].filter(i=>s[len-1-i]!=="0")),d=+s[len-1-k];
+      return {lab:"Ile to warte?",q:`Ile znaczy cyfra ${d} w liczbie ${mkN(n)}?`,c:mkN(d*10**k),bad:shuffle([0,1,2,3,4,5].filter(i=>i!==k)).map(i=>mkN(d*10**i)),why:`${d} to cyfra ${MK_ROW[k][0]}: ${d} × ${mkN(10**k)} = <b>${mkN(d*10**k)}</b>.`,w:2};},
+    ()=>{const n=mkZero();return {lab:"Jaka to liczba?",q:mkSum(n),c:mkN(n),bad:mkBad(n).map(mkN),why:`${mkSum(n)} = <b>${mkN(n)}</b>. Gdzie czegoś brakuje, wpisz 0.`,w:2};},
+    ()=>{const a=a1R([12,15,17,20,25,30,36,40,45,50,68,70]),r=a1R(MK_ROW.slice(1,4)),c=a*r[1];return {lab:"Zamień na liczbę",q:`${a} ${r[0]} to ile?`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100,c+r[1]]),why:`${a} × ${mkN(r[1])} = <b>${mkN(c)}</b>.`,w:2};},
+    ()=>{const x=a1R(MK_FACT);return {lab:"Co wiesz o liczbach?",q:x[0],c:x[1],bad:x[2],why:x[3],w:1};}],
+   b:()=>{const n=mkDiff(7),z=mkZero();return [
+    `<p>Liczby zapisujemy <b>dziesięcioma cyframi</b>: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. System jest <b>dziesiątkowy</b>, bo 10 jedności to dziesiątka, 10 dziesiątek to setka, 10 setek to tysiąc… I <b>pozycyjny</b>, bo wartość cyfry zależy od miejsca, na którym stoi.</p>`,
+    lxH(`Rzędy w liczbie ${mkN(n)}`),lxT(["Rząd","Cyfra","Ile znaczy"],[...String(n)].map((d,i)=>[MK_ROW[6-i][0],`<b>${d}</b>`,mkN(+d*10**(6-i))])),
+    lxTip("Dziel cyfry <b>od prawej po trzy</b>: najpierw grupa jedności, potem tysiące, potem miliony. Czytasz każdą grupę osobno."),
+    lxH("Uwaga na zera"),`<div class="mx-big">${mkN(z)}</div><p>Czytamy: <b>${mkW(z)}</b>.</p><p>${mkSum(z)} = ${mkN(z)}</p>`,
+    lxBad("pięć tysięcy siedem = 5 07","pięć tysięcy siedem = 5 007 (po tysiącach zawsze trzy cyfry)"),
+    lxH("Duże liczby"),lxT(["Nazwa","Zapis","Ile zer"],[["tysiąc","1 000","3"],["milion = tysiąc tysięcy","1 000 000","6"],["miliard = tysiąc milionów","1 000 000 000","9"]]),
+    `<p>Najmniejsza liczba pięciocyfrowa to <b>10 000</b>, a największa czterocyfrowa – <b>9 999</b>.</p>`,
+    lxH("Setki, dziesiątki, tysiące"),`<p>45 setek = 45 × 100 = <b>4 500</b>, a 30 tysięcy = <b>30 000</b>.</p>`,
+    mxTry("Zapisz cyframi: dwadzieścia tysięcy czterdzieści","20 040"),mxTry("Ile znaczy cyfra 6 w liczbie 360 152?","60 000 (cyfra dziesiątek tysięcy)")];}},
+  {id:"por",name:"Porównywanie liczb",ic:"< >",tone:"#c2255c",gen:[
+    ()=>{const t=mxR(0,2);let x,y,A;
+      if(t===0){const r=a1R(MK_ROW.slice(1,4)),k=a1R([12,25,30,45,70]);x=k*r[1];y=a1R([x,x,x*10,x/10]);A=`${k} ${r[0]}`;}
+      else{x=mkDiff(mxR(4,6));y=a1R(mkBad(x).filter(v=>t===1||String(v).length===String(x).length));A=mkN(x);}
+      const c=x<y?"<":x>y?">":"=";return {lab:"Wstaw znak",q:`${A} ▢ ${mkN(y)}`,c,bad:["<",">","="].filter(v=>v!==c),three:true,
+        why:`${t?"":`${A} = ${mkN(x)}. `}${mkN(x)} ${mkLt(c)} ${mkN(y)}. ${c==="="?"To ta sama liczba.":String(x).length!==String(y).length?"Większa jest ta, która ma więcej cyfr.":"Tyle samo cyfr – porównuj od lewej, aż trafisz na różne."}`,w:1};},
+    ()=>{const a=mkDiff(mxR(4,6)),L=[a,...mkBad(a).slice(0,3)].sort((x,y)=>x-y),mx=Math.random()<.5,c=mx?L[3]:L[0];return {lab:"Porównaj liczby",q:mx?"Która liczba jest największa?":"Która liczba jest najmniejsza?",c:mkN(c),key:mkN(c),bad:L.filter(x=>x!==c).map(mkN),why:`Po kolei: ${L.map(mkN).join(" &lt; ")}.`,w:2};},
+    ()=>{const a=mkDiff(4),L=[a,...mkBad(a).slice(0,2)].sort((x,y)=>x-y),up=Math.random()<.5;if(!up) L.reverse();const j=o=>o.map(i=>mkN(L[i])).join(", "),c=j([0,1,2]);
+      return {lab:"Ustaw liczby",q:up?"Od najmniejszej do największej:":"Od największej do najmniejszej:",c,key:c,bad:shuffle([[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]).map(j),why:`Najpierw policz cyfry, potem porównuj od lewej: ${L.map(mkN).join(up?" &lt; ":" &gt; ")}.`,w:2};},
+    ()=>{const b=mxR(2,98)*1000,lo=b-mxR(1,9)*10,hi=b+mxR(1,9)*10,c=b+a1R([-1,1])*mxR(1,9);return {lab:"Co pasuje między?",q:`${mkN(lo)} < ▢ < ${mkN(hi)}`,c:mkN(c),bad:shuffle([lo-mxR(1,9),hi+mxR(1,9),lo-100,hi+100,hi*10]).map(mkN),why:`Szukasz liczby większej niż ${mkN(lo)} i mniejszej niż ${mkN(hi)}: pasuje <b>${mkN(c)}</b>.`,w:2};},
+    ()=>{const g=Math.random()<.5,d=g?mxR(3,8):mxR(1,6),h=mxR(1,9),r=mxR(10,99),A=[0,1,2,3,4,5,6,7,8,9],ok=A.filter(x=>g?x>d:x<d),no=A.filter(x=>!ok.includes(x));
+      return {lab:"Jaka cyfra pasuje?",q:`${h} ▢${r} ${g?">":"<"} ${h} ${d}${r}`,c:String(a1R(ok)),bad:shuffle(no).map(String),why:`Reszta cyfr jest taka sama, więc w miejsce setek pasuje cyfra ${g?"większa":"mniejsza"} od ${d}: ${ok.join(", ")}.`,w:2};},
+    ()=>{const z=Math.random()<.6,d=shuffle([...(z?[0]:[]),...shuffle([1,2,3,4,5,6,7,8,9]).slice(0,z?3:4)]),S=d.slice().sort((x,y)=>x-y),mx=Math.random()<.5,
+      big=S.slice().reverse().join(""),sm=z?`${S[1]}0${S[2]}${S[3]}`:S.join(""),c=mx?big:sm,f=s=>s[0]+" "+s.slice(1),sw=s=>[s.slice(0,2)+s[3]+s[2],s[0]+s[2]+s[1]+s[3]];
+      return {lab:"Ułóż liczbę",q:`Z cyfr ${d.join(", ")} (każda raz) ułóż ${mx?"największą":"najmniejszą"} liczbę czterocyfrową.`,c:f(c),bad:(mx?[...sw(big),sm]:[...(z?[S.join("")]:[]),...sw(sm),big]).map(f),
+        why:mx?"Ustaw cyfry od największej do najmniejszej.":z?"Od najmniejszej – ale liczba nie może zaczynać się od zera, więc zero idzie na drugie miejsce.":"Ustaw cyfry od najmniejszej do największej.",w:2};},
+    ()=>{const b=mxR(2,90)*a1R([100,1000,1e4]),up=Math.random()<.5,n=up?b-1:b,c=up?b:b-1;return {lab:up?"O 1 większa":"O 1 mniejsza",q:`Jaka liczba jest o 1 ${up?"większa":"mniejsza"} niż ${mkN(n)}?`,c:mkN(c),bad:mkNb(c,up?[b-2,b+1,b+10,b*10]:[b+1,b-10,b-11,b-100]),why:`${mkN(n)} ${up?"+":"−"} 1 = <b>${mkN(c)}</b>.`,w:1};}],
+   b:()=>{const s=String(mkDiff(5)),[lo,hi]=[s,s.slice(0,2)+s[3]+s[2]+s[4]].sort();return [
+    `<p><b>&lt;</b> znaczy „jest mniejsze niż”, <b>&gt;</b> „jest większe niż”, <b>=</b> „jest równe”. Dziób znaku pokazuje zawsze <b>mniejszą</b> liczbę.</p>`,
+    lxH("Krok 1: policz cyfry"),`<p>Większa jest liczba, która ma <b>więcej cyfr</b>.</p><div class="mx-big">10 002 &gt; 9 998</div>`,
+    lxH("Krok 2: tyle samo cyfr? Porównuj od lewej"),`<p>Idź od lewej, aż trafisz na pierwszą różną cyfrę. Ona decyduje – dalszych już nie sprawdzasz.</p><div class="mx-big">${mkN(lo)} &lt; ${mkN(hi)}</div><p>Pierwsze dwie cyfry są takie same, więc decydują setki: <b>${lo[2]} &lt; ${hi[2]}</b>.</p>`,
+    lxBad("999 &gt; 1 000, bo dziewiątki są większe","999 &lt; 1 000, bo 1 000 ma więcej cyfr"),
+    lxH("Największa i najmniejsza z cyfr"),`<p>Z cyfr 0, 4, 7, 2: największa to <b>7 420</b> (od największej cyfry), najmniejsza <b>2 047</b>.</p>`,lxTip("Liczba nie może zaczynać się od zera! 0 247 to nie jest liczba czterocyfrowa."),
+    lxH("Tuż przed i tuż po"),`<p>O 1 większa niż 39 999 to <b>40 000</b>. O 1 mniejsza niż 50 000 to <b>49 999</b>.</p>`,
+    mxTry("Ustaw od najmniejszej: 5 060, 5 600, 5 006","5 006 &lt; 5 060 &lt; 5 600"),mxTry("Jaka cyfra pasuje: 3 ▢52 &gt; 3 752?","8 albo 9")];}},
+  {id:"rach",name:"Rachunki w pamięci",ic:"× 000",tone:"#0b7285",gen:[
+    ()=>{const u=a1R([100,1000,1e4]),a=mxR(12,89),b=mxR(3,39),c=(a+b)*u;return {lab:"Dodaj w pamięci",q:`${mkN(a*u)} + ${mkN(b*u)}`,c:mkN(c),bad:mkNb(c,[c+u,c-u,a*u+b*u/10,c+10*u]),why:`${a} + ${b} = ${a+b}, dopisz ${mkZer(mkZ(u))}: <b>${mkN(c)}</b>.`,w:2};},
+    ()=>{const u=a1R([100,1000,1e4]),a=mxR(21,95),b=mxR(3,a-9),c=(a-b)*u;return {lab:"Odejmij w pamięci",q:`${mkN(a*u)} − ${mkN(b*u)}`,c:mkN(c),bad:mkNb(c,[c+u,c-u,a*u-b*u/10,c+10*u]),why:`${a} − ${b} = ${a-b}, dopisz ${mkZer(mkZ(u))}: <b>${mkN(c)}</b>.`,w:2};},
+    ()=>{const v=a1R([100,1000]),a=mxR(1,9)*10,b=mxR(1,9),c=(a-b)*v;return {lab:"Odejmij w pamięci",q:`${mkN(a*v)} − ${mkN(b*v)}`,c:mkN(c),bad:mkNb(c,[c+v,c-v,c+10*v,(a+b)*v]),why:`${a} − ${b} = ${a-b}, dopisz ${mkZer(mkZ(v))}: <b>${mkN(c)}</b>.`,w:3};},
+    ()=>{const a=mxR(12,980),u=a1R([10,100,1000]),c=a*u;return {lab:"Pomnóż w pamięci",q:`${a} × ${mkN(u)}`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100,c+u]),why:`Mnożysz przez ${mkN(u)} → dopisz ${mkZer(mkZ(u))}: <b>${mkN(c)}</b>.`,w:2};},
+    ()=>{const c=mxR(2,98)*a1R([1,10,100]),u=a1R([10,100,1000]);return {lab:"Podziel w pamięci",q:`${mkN(c*u)} : ${mkN(u)}`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100,c+1,c+10]),why:`Dzielisz przez ${mkN(u)} → skreśl ${mkZer(mkZ(u))}: <b>${mkN(c)}</b>.`,w:2};},
+    ()=>{const x=mxR(2,9),y=mxR(3,9),p=a1R([1,10,100]),r=a1R([10,100,1000]),c=x*p*y*r;return {lab:"Pomnóż w pamięci",q:`${mkN(x*p)} × ${mkN(y*r)}`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100,(x*y+x)*p*r]),why:`${x} × ${y} = ${x*y}, dopisz ${mkZer(mkZ(p)+mkZ(r))}: <b>${mkN(c)}</b>.`,w:3};},
+    ()=>{const x=mxR(2,9),y=mxR(3,9),p=a1R([1,10,100]),c=y*a1R([10,100,1000]),n=x*p*c;return {lab:"Podziel w pamięci",q:`${mkN(n)} : ${mkN(x*p)}`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100,c/y*(y+1)]),
+      why:(p>1?`Skreśl po ${mkZer(mkZ(p))} w obu liczbach. `:"")+`${mkN(n/p)} : ${x} = <b>${mkN(c)}</b>, bo ${x} × ${mkN(c)} = ${mkN(n/p)}.`,w:3};},
+    ()=>{const t=a1R([1000,1e4,1e5]),u=t/a1R([10,100]),a=mxR(1,t/u-1)*u,c=t-a;return {lab:"Ile brakuje?",q:`${mkN(a)} + ▢ = ${mkN(t)}`,c:mkN(c),bad:mkNb(c,[c+u,c-u,c+10*u,c/10,c*10]),why:`${mkN(t)} − ${mkN(a)} = <b>${mkN(c)}</b>.`,w:3};},
+    ()=>{const [q,c,why,bad]=a1R(MK_STORY)();return {lab:"Zadanie z treścią",q,c:mkN(c),bad:mkNb(c,bad),why:`<b>${why}</b>`,w:3};}],
+   b:()=>{const a=mxR(23,68),b=mxR(4,29),x=mxR(3,9),y=mxR(3,9);return [
+    `<p>Duże liczby z zerami na końcu liczysz jak małe. Cały sekret to <b>pilnować zer</b>.</p>`,
+    lxH("Dodawanie i odejmowanie"),`<p>Policz pełne tysiące (albo setki) jak zwykłe liczby.</p><div class="mx-big">${a} 000 + ${b} 000 = <b>${a+b} 000</b></div><p>${a} tys. + ${b} tys. = ${a+b} tys.</p>`,
+    lxBad("6 000 + 300 = 9 000","6 000 + 300 = 6 300 (tysiące do tysięcy, setki do setek)"),
+    `<p>Gdy liczby mają różną liczbę zer, zamień je na to samo: 5 000 − 300 to <b>50 setek − 3 setki = 47 setek</b>, czyli 4 700.</p>`,
+    lxH("Mnożenie i dzielenie przez 10, 100, 1 000"),lxT(["Działanie","Co robisz","Wynik"],[["47 × 100","dopisujesz 2 zera","<b>4 700</b>"],["47 × 1 000","dopisujesz 3 zera","<b>47 000</b>"],["52 000 : 10","skreślasz 1 zero","<b>5 200</b>"],["52 000 : 1 000","skreślasz 3 zera","<b>52</b>"]]),
+    lxH("Mnożenie liczb z zerami"),`<div class="mx-big">${x}0 × ${y}00 = <b>${mkN(x*y*1000)}</b></div><ol class="mx-steps"><li>Pomnóż bez zer: ${x} × ${y} = ${x*y}.</li><li>Policz zera: 1 + 2 = 3.</li><li>Dopisz je: ${mkN(x*y*1000)}.</li></ol>`,
+    lxTip("5 × 4 = 20 ma już własne zero! 50 × 400 to 20 i jeszcze trzy zera = 20 000."),
+    lxH("Dzielenie liczb z zerami"),`<p>Skreśl <b>tyle samo zer</b> w obu liczbach i podziel.</p><div class="mx-big">4 200 : 70 = 420 : 7 = <b>60</b></div><p>Sprawdź mnożeniem: 60 × 70 = 4 200 ✓</p>`,
+    mxTry("60 × 700 = ?","42 000 (6 × 7 = 42 i trzy zera)"),mxTry("36 000 : 400 = ?","90 (360 : 4)"),mxTry("10 000 − 600 = ?","9 400 (100 setek − 6 setek)")];}},
+];
+const MK_BY=Object.fromEntries(MK_TOPICS.map(t=>[t.id,t]));
+const mkQ=x=>{const q=a1Q(x);if(x.three) q.opts=["<","=",">"];return {...q,w:x.w,three:!!x.three,long:!x.three&&(q.long||x.q.length>26)};};
+// n zadań z tematu: rodzaje zadań idą po kolei (w losowej kolejności), więc w zestawie jest każdy
+function mkPick(t,n){const out=[],seen=new Set(),G=[];
+  for(let k=0;k<400&&out.length<n;k++){if(!G.length) G.push(...shuffle(t.gen.slice()));const x=G.pop()(),id=x.q+(x.key||"");
+    if(seen.has(id)||new Set(x.bad.filter(b=>b!==x.c)).size<(x.three?2:3)) continue;seen.add(id);out.push(x);}
+  return out;}
+// cała kartkówka: po 7 zadań z każdego tematu
+const mkQs=id=>(id==="all"?shuffle(MK_TOPICS.flatMap(t=>mkPick(t,7))):mkPick(MK_BY[id],12)).map(mkQ);
+const mkLast=id=>doneStats(loadHist().filter(s=>s.subj==="mat"&&s.status==="done"&&s.cfg&&s.cfg.mode==="kart"&&s.cfg.topic===id));
+const mkOk=id=>okHas("mat:"+id);
+const mkStart=id=>enStart(()=>mkQs(id),{subj:"mat",mode:"kart",topic:id,title:id==="all"?`Kartkówka ${MK_DATE}`:MK_BY[id].name,unit:"zadań"});
+function renderMk(){const left=MK_TOPICS.filter(t=>!mkOk(t.id)).length,l=mkLast("all");
+  $("matk-all").classList.toggle("lxl",left>0);$("matk-all-s").textContent=left?`🔒 Najpierw wszystkie lekcje (zostało ${left})`:l?lastTxt(l):"Wszystkie 3 tematy · 21 zadań";
+  const tile=(t,at,box,sub,lk)=>`<button type="button" class="tile mt${lk?" lxl":""}" data-${at}="${t.id}" data-new="${MK_NEW}" style="--gc:${t.tone}"><span class="wm" aria-hidden="true">${esc(t.ic)}</span>${box}<span class="tt">${t.name}</span><small>${sub}</small></button>`;
+  $("matk-les").innerHTML=MK_TOPICS.map(t=>tile(t,"l",okMine("mat:"+t.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':"",mkOk(t.id)?"Lekcja + quiz":"Przeczytaj i odblokuj quiz")).join("");
+  $("matk-quiz").innerHTML=MK_TOPICS.map(t=>tile(t,"t",statBox(mkLast(t.id)),mkOk(t.id)?"12 zadań":LOCK_TXT,!mkOk(t.id))).join("");
+  newBadges();}
+let MKC=null;
+const mkEnd=t=>okEnd("mat:"+t.id,mkOk(t.id),'<button type="button" class="go-btn" id="mk-quiz">Sprawdź się – 12 zadań ▶</button>',"quiz");
+function mkOpen(t){MKC=t;$("matkv").querySelector("h1").textContent=t.name;
+  $("matkv-body").innerHTML=t.b().join("")+`<div class="lx-end" id="mk-end">${mkEnd(t)}</div>`;go("matkv");}
+const mkNeed=t=>{if(!t||mkOk(t.id)) return false;toast("🔒 Najpierw lekcja – na jej końcu odblokujesz quiz");mkOpen(t);return true;};
+$("mat-t-kart").addEventListener("click",()=>go("matk"));
+$("matk-les").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b) mkOpen(MK_BY[b.dataset.l]);});
+$("matk-quiz").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&!mkNeed(MK_BY[b.dataset.t])) mkStart(b.dataset.t);});
+$("matk-all").addEventListener("click",()=>{if(!mkNeed(MK_TOPICS.find(t=>!mkOk(t.id)))) mkStart("all");});
+$("matkv-body").addEventListener("click",e=>{if(e.target.closest("#mk-quiz")&&MKC) mkStart(MKC.id);});
 
 /* ===== Edukacja zdrowotna: pytania z lekcji (karta „Zdrowie jako wartość” i zeszyt), quiz z angielskiego (enStart) =====
    Pytanie: {q, c, bad:[złe], why} – why to zdanie z notatki. Prawda/fałsz: c "Prawda"/"Fałsz", bez bad.
@@ -6207,7 +6359,7 @@ if(syncOn()) syncSoon(2500);
 const CUP_SUBJ={mat:"Matematyka",pl:"Polski",en:"Angielski",zd:"Edukacja zdrowotna",his:"Historia",nat:"Przyroda",sz:"Szachy",lg:"Łamigłówki"};
 const CUP_CATS=[
   {id:"mat×",subj:"mat",name:"Mnożenie",base:150},{id:"mat:",subj:"mat",name:"Dzielenie",base:150},
-  {id:"mat+",subj:"mat",name:"Dodawanie",base:100},{id:"mat−",subj:"mat",name:"Odejmowanie",base:100},
+  {id:"mat+",subj:"mat",name:"Dodawanie",base:100},{id:"mat−",subj:"mat",name:"Odejmowanie",base:100},{id:"mat-kart",subj:"mat",name:"Kartkówka: duże liczby",base:80},
   {id:"pl-slowka",subj:"pl",name:"Słówka: ó/u, rz/ż, ch/h",base:75},{id:"pl-dyktando",subj:"pl",name:"Dyktanda",base:75},
   {id:"pl-znaczenia",subj:"pl",name:"Znaczenie słów",base:100},
   {id:"en-tobe",subj:"en",name:"To be",base:50},{id:"en-slowka",subj:"en",name:"Słówka angielskie",base:75},{id:"en-zdania",subj:"en",name:"Zdania",base:100},{id:"en-a1",subj:"en",name:"Podstawy A1",base:60},{id:"en-czas",subj:"en",name:"Godziny",base:60},{id:"en-whose",subj:"en",name:"Czyje to?",base:60},{id:"en-things",subj:"en",name:"Our things",base:60},
@@ -6219,7 +6371,7 @@ const CUP_LV=[{k:"b",name:"Brąz",to:"brązu",x:1,c:"#cd7f32"},{k:"s",name:"Sreb
   {k:"g",name:"Złoto",to:"złota",x:8,c:"#f2c230"},{k:"d",name:"Diament",to:"diamentu",x:20,c:"#4dd4ff"}];
 const CUP_STEPS=[20,30,50,75,100,150,200,300,400,500,750,1000,1500,2000,3000,4000,5000,7500,10000];
 const PARENT_KEYS=["cups","cupRewards","mods","tasks","szLimit","szRules","lgLimit","lgRules","boLimit","boRules","brLimit","brRules","thLimit","thRules","flLimit","flRules"]; // ustawia rodzic – przy konflikcie wygrywa wersja z bazy
-const cupCat=(s,r)=>{const sj=s.subj||"mat";if(sj==="zd"||sj==="his"||sj==="nat") return sj;return sj==="mat"?"mat"+(Array.isArray(r.t)?r.t[1]:""):sj+"-"+((s.cfg&&s.cfg.mode)||(sj==="en"?"tobe":"slowka"));};
+const cupCat=(s,r)=>{const sj=s.subj||"mat";if(sj==="zd"||sj==="his"||sj==="nat") return sj;if(sj==="mat"&&s.cfg&&s.cfg.mode==="kart") return "mat-kart";return sj==="mat"?"mat"+(Array.isArray(r.t)?r.t[1]:""):sj+"-"+((s.cfg&&s.cfg.mode)||(sj==="en"?"tobe":"slowka"));};
 function cupCounts(H){const c={};for(const s of H) for(const r of s.recs||[]) if(r.ok){const k=cupCat(s,r);c[k]=(c[k]||0)+recW(s,r);}return c;} // punkty, nie liczba zadań
 const cupBase=(P,id)=>(P&&P.cups&&+P.cups[id])||CUP_CATS.find(x=>x.id===id).base;
 const cupLevel=(n,base)=>CUP_LV.reduce((l,L,k)=>n>=base*L.x?k:l,-1);
@@ -6393,7 +6545,7 @@ const PTS_INFO=[
     ["+ − czterocyfrowe bez / z przeniesieniem","2300+1200 / 4567+2789","6 / 7"],
     ["× przez 1, 2 albo 10","7×2, 10×4",1],["× tabliczka","4×7",2],["× trudna tabliczka (6–9 × 6–9)","7×8",3],["× pełne dziesiątki","40×30, 23×10",3],
     ["× dwucyfrowa przez jednocyfrową","23×7",4],["× dwucyfrowa przez dwucyfrową","23×17",6],
-    [": odwrotność tabliczki","56:7","jak mnożenie + 1"],[": dowolne","390:5",4],[": z ułamkiem w wyniku","7:2 = 3,5",6]]],
+    [": odwrotność tabliczki","56:7","jak mnożenie + 1"],[": dowolne","390:5",4],[": z ułamkiem w wyniku","7:2 = 3,5",6],["Kartkówka – wstaw znak, fakty, o 1 większa","4 500 ▢ 5 400",1],["Kartkówka – zapis i porównywanie, łatwiejsze rachunki","47 × 100",2],["Kartkówka – trudniejsze rachunki, zadania z treścią","30 × 400",3]]],
   ["Polski",[["Słówka ó/u, rz/ż, ch/h","g_ra",2],["Słówka – trudne słowo","_ierarchia",3],["Dyktando – każda luka","mo_e",2],
     ["Znaczenie słów – łatwe / średnie / trudne","ponury / skrupulatny / lakoniczny","2 / 3 / 5"],["…za synonim, przeciwieństwo albo zdanie z luką","","+1"]]],
   ["Angielski",[["To be – odmiana i am / is / are","On jest → He is",1],["To be – pytania i Who / What","Is he red?",2],["To be – krótkie odpowiedzi","Yes, she is.",2],
@@ -6558,7 +6710,7 @@ $("t-help").addEventListener("click",()=>openHelp());
    mods[k]===false = ukryte; brak klucza = widoczne. Przedmiot znika, gdy wszystkie jego moduły są wyłączone.
    Podsumowanie do lig niesie listę przedmiotów (subj._on), więc w rankingu przedmiotu nie ma dzieci bez dostępu do niego. */
 const MODS=[
-  {g:"Matematyka",items:[{k:"mat-nauka",nw:1,name:"Nauka: sposoby z całego świata",sub:"kreski, kratka, palce, egipskie"},{k:"mat-tab",name:"Tabliczka mnożenia",sub:"20 działań do 100"},{k:"mat-div",name:"Dzielenie z tabliczki",sub:"np. 56 : 7"},
+  {g:"Matematyka",items:[{k:"mat-kart",nw:1,name:"Kartkówka 3.12",sub:"system dziesiątkowy, porównywanie, duże liczby"},{k:"mat-nauka",nw:1,name:"Nauka: sposoby z całego świata",sub:"kreski, kratka, palce, egipskie"},{k:"mat-tab",name:"Tabliczka mnożenia",sub:"20 działań do 100"},{k:"mat-div",name:"Dzielenie z tabliczki",sub:"np. 56 : 7"},
     {k:"mat-muldiv",name:"Mnożenie i dzielenie",sub:"30 działań do 100"},{k:"mat-addsub",name:"Dodawanie i odejmowanie",sub:"do 1000"},
     {k:"mat-tens",name:"Pełne dziesiątki",sub:"np. 40 × 30"},{k:"mat-hard",name:"Poćwicz trudne",sub:"działania z błędami"},{k:"mat-own",name:"Ułóż własne",sub:"własne działania i zakresy"}]},
   {g:"Polski",items:[{k:"pl-slowka",name:"Słówka",sub:"ó/u, rz/ż, ch/h"},{k:"pl-dyktando",name:"Dyktanda",sub:"cały tekst z lukami"},{k:"pl-znaczenia",name:"Znaczenie słów",sub:"quiz i słowo dnia"}]},
@@ -6591,7 +6743,7 @@ function applyMods(){
   const show=(id,on)=>{const el=$(id);if(el) el.hidden=!on;};
   show("t-math",subjOn("mat"));if(CUR==="mat") renderMat();show("t-pl",subjOn("pl"));show("t-en",subjOn("en"));
   show("pl-t-w",modOn("pl-slowka"));show("pl-t-d",modOn("pl-dyktando"));show("pl-t-z",modOn("pl-znaczenia"));show("pz-day",modOn("pl-znaczenia"));
-  show("en-t-tobe",modOn("en-tobe"));show("en-t-v",modOn("en-slowka"));show("en-t-z",modOn("en-zdania"));show("en-t-a1",modOn("en-a1"));show("en-t-time",modOn("en-czas"));show("en-t-whose",modOn("en-whose"));show("en-t-things",modOn("en-things"));show("en-t-learn",modOn("en-nauka"));show("mat-t-learn",modOn("mat-nauka"));document.querySelectorAll("#mat .mat-sec").forEach(e=>{e.hidden=!modOn("mat-nauka");});document.querySelectorAll("#en .en-sec").forEach(e=>{e.hidden=!modOn("en-nauka");});
+  show("en-t-tobe",modOn("en-tobe"));show("en-t-v",modOn("en-slowka"));show("en-t-z",modOn("en-zdania"));show("en-t-a1",modOn("en-a1"));show("en-t-time",modOn("en-czas"));show("en-t-whose",modOn("en-whose"));show("en-t-things",modOn("en-things"));show("en-t-learn",modOn("en-nauka"));show("mat-t-learn",modOn("mat-nauka"));show("mat-t-kart",modOn("mat-kart"));document.querySelectorAll("#mat .mat-sec").forEach(e=>{e.hidden=!modOn("mat-nauka");});document.querySelectorAll("#en .en-sec").forEach(e=>{e.hidden=!modOn("en-nauka");});
   show("t-zd",subjOn("zd"));show("zd-spr",modOn("zd-spr"));show("zd-tw",ZD_TOPICS.some(t=>modOn("zd-"+t.id)));if(CUR==="zd") renderZd();
   show("t-sz",subjOn("sz"));show("t-lg",subjOn("lg"));show("games-sep",subjOn("sz")||subjOn("lg"));try{lgGuard();}catch(e){}show("t-his",modOn("his"));show("t-nat",modOn("nat"));szGuard();
   {const g=$("t-math").parentElement;g.querySelectorAll(":scope>[data-soon]").forEach(b=>g.appendChild(b));} // kafle „Wkrótce” zawsze na końcu
@@ -9149,7 +9301,7 @@ function gameBegin(){
   PW=PD=PZ=EN=null;
 }
 // odtworzenie gry z migawki
-const enMakeFor=(c,n)=>c.subj==="his"?()=>hisQs(c.mode):c.subj==="nat"?()=>natQs(c.mode):c.subj==="zd"?(c.mode==="spr"?zdAll:()=>zdTopic(c.mode))
+const enMakeFor=(c,n)=>c.subj==="mat"?()=>mkQs(c.topic||"all"):c.subj==="his"?()=>hisQs(c.mode):c.subj==="nat"?()=>natQs(c.mode):c.subj==="zd"?(c.mode==="spr"?zdAll:()=>zdTopic(c.mode))
   :c.mode==="a1"?()=>a1Qs(c.topic||"mix",n):c.mode==="czas"?()=>timeQs(c.topic||"mix",n):c.mode==="whose"?()=>whQs(c.topic||"mix",n):c.mode==="things"?()=>otQs(c.topic||"mix",n):c.mode==="tobe"?()=>enToBeQs(n,c.types||["form"]):()=>enVocabQs(c.mode,{lvl:c.lvl||"a1",dir:c.dir||"mix",topics:c.topics||[],n});
 function resumeGame(g){
   if(g.type==="pw"){PW={id:g.id,start:g.start,cfg:g.cfg,i:g.i,recs:g.recs,words:g.words.map(f=>WORDS.find(w=>w.full===f)),wrong:[],locked:false,over:false};
