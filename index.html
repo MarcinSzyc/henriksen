@@ -5119,7 +5119,7 @@ $("matlv-body").addEventListener("click",e=>{if(e.target.closest("#mx-again")){m
 $("mat-t-learn").addEventListener("click",()=>go("matl"));
 
 /* --- Matematyka: Kartkówka (system dziesiątkowy, porównywanie liczb, rachunki pamięciowe na dużych liczbach) ---
-   Temat MK_TOPICS: {id,name,ic,tone,gen:[() => {lab,q,c,bad,why,w,three? (znaki < = >),o3? (3 odpowiedzi),key?}],b:() => [bloki lekcji]}. Quiz enStart, sesja subj:"mat",
+   Temat MK_TOPICS: {id,name,ic,tone,gen:[() => {lab,q,c,bad,why,w,three? (znaki < = >),o3? / o2? (3 albo 2 odpowiedzi),key?}],b:() => [bloki lekcji]}. Quiz enStart, sesja subj:"mat",
    cfg:{mode:"kart",topic} – odpowiedzi to teksty, więc statystyki działań (matCalc) jej nie biorą. Punkty w pytaniu (w).
    Quiz tematu otwiera się po „rozumiem” (PREFS.lxOk: mat:<temat>), cała kartkówka po wszystkich trzech. */
 const MK_DATE="3.12",MK_NEW="2026-12-02";
@@ -5170,6 +5170,12 @@ const mkZ=n=>{let z=0;while(n%10===0){n/=10;z++;}return z;};
 const mkZer=z=>`${z} ${mkForm(z,"zero","zera","zer")}`;
 const mkNb=(c,B)=>shuffle([...new Set(B)].filter(x=>x>0&&x!==c&&Number.isInteger(x))).map(mkN);
 const mkLt=s=>s.replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// zmyłka: n dużych liczb (6–9 cyfr) z tym samym początkiem, inna jest tylko kolejność trzech ostatnich cyfr
+const mkTail=n=>{const k=mxR(3,6),p=mxR(10**(k-1),10**k-1),[a,b,c]=shuffle([0,1,2,3,4,5,6,7,8,9]);return shuffle([[a,b,c],[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]]).slice(0,n).map(t=>p*1000+ +t.join(""));};
+// „Która większa?”: dwie odpowiedzi [napis, wartość]
+const mkTwo=(A,B,big=Math.random()<.5)=>{const [lo,hi]=A[1]<B[1]?[A,B]:[B,A],c=big?hi:lo,d=big?lo:hi;
+  return {lab:big?"Wybierz większą":"Wybierz mniejszą",q:big?"Która liczba jest większa?":"Która liczba jest mniejsza?",key:lo[0]+"/"+hi[0],c:c[0],bad:[d[0]],o2:true,why:`${[lo,hi].filter(x=>x[0]!==mkN(x[1])).map(x=>`${x[0]} = ${mkN(x[1])}. `).join("")}${mkN(lo[1])} &lt; ${mkN(hi[1])}. ${String(lo[1]).length!==String(hi[1]).length?"Większa ma więcej cyfr.":"Tyle samo cyfr – decyduje pierwsza różna cyfra od lewej."}`,w:1};};
+const mkWhich=big=>()=>{if(Math.random()<.75){const [x,y]=mkTail(2);return mkTwo([mkN(x),x],[mkN(y),y],big);}const x=mkDiff(mxR(4,7)),same=Math.random()<.7,y=a1R(mkBad(x).filter(v=>!same||String(v).length===String(x).length));return mkTwo([mkN(x),x],[mkN(y),y],big);};
 const MK_TOPICS=[
   {id:"sys",name:"System dziesiątkowy",ic:"10 100",tone:"#4054d6",gen:[
     ()=>{const n=a1R([mkZero,()=>mxR(1001,9999),()=>mxR(10001,999999),()=>mxR(1,9)*1e6+mxR(1,99)*1000,()=>mxR(1,99)*1e6+mxR(1,9)*1e5+mxR(1,99),()=>mxR(1,9)*1e8+mxR(1,9)*1e4,()=>mxR(1,9)*1e9+mxR(101,909)*1e6+mxR(1,9)*100])();return {lab:"Zapisz cyframi",q:mkW(n),c:mkN(n),bad:mkBad(n).map(mkN),why:`${mkW(n)} = <b>${mkN(n)}</b>. Po tysiącach muszą stać jeszcze trzy cyfry – puste miejsca to zera.`,w:2};},
@@ -5194,10 +5200,12 @@ const MK_TOPICS=[
     lxH("Suma cyfr"),`<p>Liczby trzycyfrowe o sumie cyfr 3: <b>102, 111, 120, 201, 210, 300</b>. Najłatwiej pisać je po kolei, od najmniejszej.</p>`,lxBad("012 to liczba trzycyfrowa","012 to po prostu 12 – liczba nie zaczyna się od zera"),
     mxTry("Zapisz cyframi: dziesięć milionów sześćset tysięcy dwadzieścia sześć","10\u00a0600\u00a0026"),mxTry("Zapisz cyframi: dwadzieścia tysięcy czterdzieści","20 040"),mxTry("Ile znaczy cyfra 6 w liczbie 360 152?","60 000 (cyfra dziesiątek tysięcy)")];}},
   {id:"por",name:"Porównywanie liczb",ic:"< >",tone:"#c2255c",gen:[
-    ()=>{const x=mkDiff(mxR(4,6)),same=Math.random()<.7,y=a1R(mkBad(x).filter(v=>!same||String(v).length===String(x).length)),c=x<y?"<":">";
+    mkWhich(true),mkWhich(false),
+    ()=>{const a=mxR(12,89),r=a1R(MK_ROW.slice(2,4)),x=a*r[1],y=a1R([x*10,x/10,x+r[1]/10*mxR(1,9),x-r[1]/10*mxR(1,9)]);return mkTwo([`${a} ${mkForm(a,r[0],r[0]==="setek"?"setki":"tysiące",r[0])}`,x],[mkN(y),y]);},
+    ()=>{let [x,y]=mkTail(2);if(Math.random()<.4){x=mkDiff(mxR(4,6));y=a1R(mkBad(x));}const c=x<y?"<":">";
       return {lab:"Wstaw znak",q:`${mkN(x)} ▢ ${mkN(y)}`,c,bad:["<",">","="].filter(v=>v!==c),three:true,
         why:`${mkN(x)} ${mkLt(c)} ${mkN(y)}. ${String(x).length!==String(y).length?"Większa jest ta, która ma więcej cyfr.":"Tyle samo cyfr – porównuj od lewej, aż trafisz na różne."}`,w:1};},
-    ()=>{const a=mkDiff(mxR(4,6)),L=[a,...mkBad(a).slice(0,3)].sort((x,y)=>x-y),mx=Math.random()<.5,c=mx?L[3]:L[0];return {lab:"Porównaj liczby",q:mx?"Która liczba jest największa?":"Która liczba jest najmniejsza?",c:mkN(c),key:mkN(c),bad:L.filter(x=>x!==c).map(mkN),why:`Po kolei: ${L.map(mkN).join(" &lt; ")}.`,w:2};},
+    ()=>{const a=mkDiff(mxR(4,6)),L=(Math.random()<.5?mkTail(4):[a,...mkBad(a).slice(0,3)]).sort((x,y)=>x-y),mx=Math.random()<.5,c=mx?L[3]:L[0];return {lab:"Porównaj liczby",q:mx?"Która liczba jest największa?":"Która liczba jest najmniejsza?",c:mkN(c),key:mkN(c),bad:L.filter(x=>x!==c).map(mkN),why:`Po kolei: ${L.map(mkN).join(" &lt; ")}.`,w:2};},
     ()=>{const a=mkDiff(4),L=[a,...mkBad(a).slice(0,2)].sort((x,y)=>x-y),up=Math.random()<.5;if(!up) L.reverse();const j=o=>o.map(i=>mkN(L[i])).join(", "),c=j([0,1,2]);
       return {lab:"Ustaw liczby",q:up?"Od najmniejszej do największej:":"Od największej do najmniejszej:",c,key:c,bad:shuffle([[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]).map(j),why:`Najpierw policz cyfry, potem porównuj od lewej: ${L.map(mkN).join(up?" &lt; ":" &gt; ")}.`,w:2};},
     ()=>{const b=mxR(2,98)*1000,lo=b-mxR(1,9)*10,hi=b+mxR(1,9)*10,c=b+a1R([-1,1])*mxR(1,9);return {lab:"Co pasuje między?",q:`${mkN(lo)} < ▢ < ${mkN(hi)}`,c:mkN(c),bad:shuffle([lo-mxR(1,9),hi+mxR(1,9),lo-100,hi+100,hi*10]).map(mkN),why:`Szukasz liczby większej niż ${mkN(lo)} i mniejszej niż ${mkN(hi)}: pasuje <b>${mkN(c)}</b>.`,w:2};},
@@ -5214,6 +5222,7 @@ const MK_TOPICS=[
     `<p><b>&lt;</b> znaczy „jest mniejsze niż”, <b>&gt;</b> „jest większe niż”, <b>=</b> „jest równe”. Dziób znaku pokazuje zawsze <b>mniejszą</b> liczbę.</p>`,
     lxH("Krok 1: policz cyfry"),`<p>Większa jest liczba, która ma <b>więcej cyfr</b>.</p><div class="mx-big">10 002 &gt; 9 998</div>`,
     lxH("Krok 2: tyle samo cyfr? Porównuj od lewej"),`<p>Idź od lewej, aż trafisz na pierwszą różną cyfrę. Ona decyduje – dalszych już nie sprawdzasz.</p><div class="mx-big">${mkN(lo)} &lt; ${mkN(hi)}</div><p>Pierwsze dwie cyfry są takie same, więc decydują setki: <b>${lo[2]} &lt; ${hi[2]}</b>.</p>`,
+    lxTip("Zmyłka: długie liczby mogą różnić się <b>tylko końcówką</b>, np. 48\u00a0305\u00a0627 &lt; 48\u00a0305\u00a0672. Nie zgaduj – sprawdź cyfry do samego końca."),
     lxBad("999 &gt; 1 000, bo dziewiątki są większe","999 &lt; 1 000, bo 1 000 ma więcej cyfr"),
     lxH("Największa i najmniejsza z cyfr"),`<p>Z cyfr 0, 4, 7, 2: największa to <b>7 420</b> (od największej cyfry), najmniejsza <b>2 047</b>.</p>`,lxTip("Liczba nie może zaczynać się od zera! 0 247 to nie jest liczba czterocyfrowa."),
     lxH("Tuż przed i tuż po"),`<p>O 1 większa niż 39 999 to <b>40 000</b>. O 1 mniejsza niż 50 000 to <b>49 999</b>.</p>`,
@@ -5248,19 +5257,19 @@ const MK_TOPICS=[
     mxTry("60 × 700 = ?","42 000 (6 × 7 = 42 i trzy zera)"),mxTry("36 000 : 400 = ?","90 (360 : 4)"),mxTry("10 000 − 600 = ?","9 400 (100 setek − 6 setek)")];}},
 ];
 const MK_BY=Object.fromEntries(MK_TOPICS.map(t=>[t.id,t]));
-const mkQ=x=>{const q=a1Q(x.o3?{...x,bad:x.bad.slice(0,2)}:x);if(x.three) q.opts=["<","=",">"];return {...q,w:x.w,three:!!x.three,long:!x.three&&(q.long||x.q.length>26)};};
+const mkQ=x=>{const q=a1Q(x.o3?{...x,bad:x.bad.slice(0,2)}:x);if(x.three) q.opts=["<","=",">"];return {...q,w:x.w,three:!!x.three,long:!x.three&&!x.o2&&(q.long||x.q.length>26)};};
 // n zadań z tematu: rodzaje zadań idą po kolei (w losowej kolejności), więc w zestawie jest każdy
 function mkPick(t,n){const out=[],seen=new Set(),G=[];
   for(let k=0;k<400&&out.length<n;k++){if(!G.length) G.push(...shuffle(t.gen.slice()));const x=G.pop()(),id=x.q+(x.key||"");
-    if(seen.has(id)||new Set(x.bad.filter(b=>b!==x.c)).size<(x.three||x.o3?2:3)) continue;seen.add(id);out.push(x);}
+    if(seen.has(id)||new Set(x.bad.filter(b=>b!==x.c)).size<(x.o2?1:x.three||x.o3?2:3)) continue;seen.add(id);out.push(x);}
   return out;}
-// cała kartkówka: po 8 zadań z każdego tematu
-const mkQs=id=>(id==="all"?shuffle(MK_TOPICS.flatMap(t=>mkPick(t,8))):mkPick(MK_BY[id],12)).map(mkQ);
+// cała kartkówka: po 8 zadań z tematu, z porównywania 11 (każdy rodzaj raz, „która większa” i „która mniejsza” zawsze)
+const mkQs=id=>(id==="all"?shuffle(MK_TOPICS.flatMap(t=>mkPick(t,t.id==="por"?11:8))):mkPick(MK_BY[id],12)).map(mkQ);
 const mkLast=id=>doneStats(loadHist().filter(s=>s.subj==="mat"&&s.status==="done"&&s.cfg&&s.cfg.mode==="kart"&&s.cfg.topic===id));
 const mkOk=id=>okHas("mat:"+id);
 const mkStart=id=>enStart(()=>mkQs(id),{subj:"mat",mode:"kart",topic:id,title:id==="all"?`Kartkówka ${MK_DATE}`:MK_BY[id].name,unit:"zadań"});
 function renderMk(){const left=MK_TOPICS.filter(t=>!mkOk(t.id)).length,l=mkLast("all");
-  $("matk-all").classList.toggle("lxl",left>0);$("matk-all-s").textContent=left?`🔒 Najpierw wszystkie lekcje (zostało ${left})`:l?lastTxt(l):"Wszystkie 3 tematy · 24 zadania";
+  $("matk-all").classList.toggle("lxl",left>0);$("matk-all-s").textContent=left?`🔒 Najpierw wszystkie lekcje (zostało ${left})`:l?lastTxt(l):"Wszystkie 3 tematy · 27 zadań";
   const tile=(t,at,box,sub,lk)=>`<button type="button" class="tile mt${lk?" lxl":""}" data-${at}="${t.id}" data-new="${MK_NEW}" style="--gc:${t.tone}"><span class="wm" aria-hidden="true">${esc(t.ic)}</span>${box}<span class="tt">${t.name}</span><small>${sub}</small></button>`;
   $("matk-les").innerHTML=MK_TOPICS.map(t=>tile(t,"l",okMine("mat:"+t.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':"",mkOk(t.id)?"Lekcja + quiz":"Przeczytaj i odblokuj quiz")).join("");
   $("matk-quiz").innerHTML=MK_TOPICS.map(t=>tile(t,"t",statBox(mkLast(t.id)),mkOk(t.id)?"12 zadań":LOCK_TXT,!mkOk(t.id))).join("");
