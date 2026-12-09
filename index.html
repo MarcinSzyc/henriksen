@@ -5419,7 +5419,7 @@ const HIS=[
      {q:"Co świętujemy 11 listopada?",c:"Odzyskanie niepodległości",bad:["Chrzest Polski","Konstytucję 3 maja","Koronację Chrobrego"],why:"11 listopada 1918 r. Polska odzyskała niepodległość."},
      {q:"Jak nazywa się miejsce, z którym czujesz się najbardziej związany?",c:"Mała ojczyzna",bad:["Stolica","Kontynent","Państwo"],why:"Mała ojczyzna to twoja miejscowość, okolica."},
      {q:"Która to stolica Polski?",c:"Warszawa",bad:["Kraków","Gniezno","Poznań"],why:"Stolicą Polski jest Warszawa."}]},
-  {id:"polska",ch:"ch1",name:"Duża ojczyzna – Polska",ic:"🇵🇱",tone:"#c92a2a",new:"2026-12-09",
+  {id:"polska",ch:"ch1",name:"Duża ojczyzna – Polska",ic:"🇵🇱",tone:"#c92a2a",new:"2026-12-09",aud:false,
    story:["Polacy mówią tym samym językiem, od wieków mieszkają na tym samym terytorium, mają wspólne pochodzenie, przeszłość i kulturę. Taka wielka wspólnota to <b>naród</b>. A <b>państwo</b> to zorganizowana społeczność, która mieszka na określonym terytorium i ma swoje <b>władze i prawa</b>.",
      "Jak powstały państwa? W czasach prehistorycznych człowiek w pojedynkę nie przetrwałby – mógł paść ofiarą groźnych zwierząt albo innych ludzi. Dlatego rodziny i <b>rody</b> mieszkały razem i sobie pomagały. Z czasem rody łączyły się w <b>plemiona</b>, a najsilniejsze plemiona podbijały inne i tworzyły <b>państwa</b>. Tak powstała też Polska: w X wieku Polanie pod wodzą <b>Mieszka I</b> podbili plemiona między Odrą a Bugiem, a w <b>966</b> roku Mieszko przyjął chrzest.",
      "Dziś mieszkamy w państwie, które oficjalnie nazywa się <b>Rzeczpospolita Polska</b>. Jest <b>niepodległe</b> – czyli nikomu nie podlega i samo o sobie decyduje. Mieszka w nim około <b>38 milionów</b> ludzi. Większość to Polacy, ale mieszkają tu też inne narodowości, np. Ukraińcy, Białorusini i Niemcy. Stolica to <b>Warszawa</b>, język urzędowy – <b>polski</b>, a waluta – <b>złoty</b>. Polska należy do <b>Unii Europejskiej</b> – związku 27 państw (od 2004 roku).",
@@ -5550,7 +5550,7 @@ function hisStop(){try{HIS_AUD.pause();}catch(e){}try{speechSynthesis.cancel();}
 async function hisPlay(){const t=HISC,b=$("his-play");if(!t) return;
   if(!HIS_AUD.paused||HIS_TTS){hisStop();return;}
   b.textContent="⏸ Zatrzymaj";
-  try{const r=await fetch(hisAudio(t.id),{method:"HEAD"});if(r.ok){HIS_AUD.src=hisAudio(t.id);HIS_AUD.onended=hisStop;await HIS_AUD.play();return;}}catch(e){}
+  if(t.aud!==false) try{const r=await fetch(hisAudio(t.id),{method:"HEAD"});if(r.ok){HIS_AUD.src=hisAudio(t.id);HIS_AUD.onended=hisStop;await HIS_AUD.play();return;}}catch(e){}
   try{const txt=(t.name+". "+t.story.join(" ")).replace(/<[^>]+>/g,"");const u=new SpeechSynthesisUtterance(txt);u.lang="pl-PL";u.rate=.95;
     const v=speechSynthesis.getVoices().find(x=>/^pl/i.test(x.lang));if(v) u.voice=v;u.onend=hisStop;HIS_TTS=true;speechSynthesis.speak(u);}
   catch(e){hisStop();toast("Ten telefon nie umie czytać na głos.");}}

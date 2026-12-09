@@ -103,25 +103,3 @@ W roku 1000 do grobu świętego Wojciecha przyjechał sam cesarz Otton III. To s
 
 Bolesław marzył o koronie. Udało mu się dopiero pod koniec życia: w roku 1025 został koronowany i stał się pierwszym królem Polski.
 
-
-## 9. Duża ojczyzna – Polska  (plik: polska)
-
-Duża ojczyzna – Polska.
-
-Polacy mówią tym samym językiem, od wieków mieszkają na tym samym terytorium, mają wspólne pochodzenie, przeszłość i kulturę. Taka wielka wspólnota to naród. A państwo to zorganizowana społeczność, która mieszka na określonym terytorium i ma swoje władze i prawa.
-
-Jak powstały państwa? W czasach prehistorycznych człowiek w pojedynkę nie przetrwałby – mógł paść ofiarą groźnych zwierząt albo innych ludzi. Dlatego rodziny i rody mieszkały razem i sobie pomagały. Z czasem rody łączyły się w plemiona, a najsilniejsze plemiona podbijały inne i tworzyły państwa. Tak powstała też Polska: w X wieku Polanie pod wodzą Mieszka I podbili plemiona między Odrą a Bugiem, a w 966 roku Mieszko przyjął chrzest.
-
-Dziś mieszkamy w państwie, które oficjalnie nazywa się Rzeczpospolita Polska. Jest niepodległe – czyli nikomu nie podlega i samo o sobie decyduje. Mieszka w nim około 38 milionów ludzi. Większość to Polacy, ale mieszkają tu też inne narodowości, np. Ukraińcy, Białorusini i Niemcy. Stolica to Warszawa, język urzędowy – polski, a waluta – złoty. Polska należy do Unii Europejskiej – związku 27 państw (od 2004 roku).
-
-Polska ma 7 sąsiadów: na zachodzie Niemcy, na południu Czechy i Słowację, na wschodzie Ukrainę i Białoruś, a na północnym wschodzie Litwę i Rosję (obwód królewiecki). Na północy jest Morze Bałtyckie.
-
-Symbole państwa polskiego to: godło – Orzeł Biały w koronie na czerwonym polu tarczy (książęta piastowscy używali go już od ok. XII wieku); barwy – biel i czerwień: flaga ma dwa poziome pasy, biały u góry i czerwony na dole (barwy ustanowił sejm w 1831 roku, w czasie powstania listopadowego); i hymn – „Mazurek Dąbrowskiego”. Jest hymnem od 1927 roku, wcześniej nazywał się „Pieśń Legionów Polskich we Włoszech”, a słowa napisał Józef Wybicki. Symbolom trzeba okazywać szacunek – hymnu słuchamy na stojąco.
-
-Po co nam symbole? Jednoczą Polaków w ważnych chwilach, wyrażają szacunek i przywiązanie do ojczyzny, przekazują wartości kolejnym pokoleniom i pokazują odrębność naszego narodu i państwa. Widać je na przykład na meczach reprezentacji, na zawodach sportowych, przy przejściu granicy i w czasie świąt.
-
-Święta państwowe przypominają ważne wydarzenia: 3 maja – Święto Narodowe Trzeciego Maja, rocznica uchwalenia Konstytucji 3 maja w 1791 roku, która miała uczynić Polskę silniejszą i lepiej rządzoną; 15 sierpnia – Święto Wojska Polskiego, rocznica zwycięstwa nad armią rosyjską w bitwie pod Warszawą w 1920 roku; 11 listopada – Narodowe Święto Niepodległości, bo w 1918 roku Polska odzyskała niepodległość. A 1 sierpnia o 17.00 miasta zamierają w bezruchu na pamiątkę wybuchu powstania warszawskiego w 1944 roku.
-
-Patriotyzm to miłość, szacunek i przywiązanie do ojczyzny oraz chęć działania dla jej dobra i gotowość do jej obrony. Patriotą jesteś, gdy bierzesz udział w świętach i śpiewasz hymn, dbasz o wspólne dobro (np. nie śmiecisz, pomagasz innym), mówisz poprawnie po polsku, poznajesz historię Polski, szanujesz innych nawet w sporze i stawiasz dobro ojczyzny ponad własne interesy. Ludzie mają różne poglądy – ważne, żeby dyskutować z szacunkiem.
-
-Historię przypominają nam też zabytki – zamki, pałace, świątynie – oraz miejsca pamięci narodowej: cmentarze wojenne, pomniki i tablice pamiątkowe. W muzeach są dokumenty, obrazy, monety, sztandary i dawna broń. Na przykład Zamek Królewski w Warszawie był siedzibą królów, a dziś jest muzeum z obrazami Jana Matejki. Grób Nieznanego Żołnierza w Warszawie odsłonięto w 1925 roku ku czci żołnierzy, którzy zginęli za Polskę.

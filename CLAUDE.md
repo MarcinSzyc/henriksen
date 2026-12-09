@@ -248,7 +248,7 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
   moduł `his` (cała Historia), puchar `his`, ligi `LIG_CATS.his`). Klasa 4, semestr 1 („Wczoraj i dziś”, Nowa Era): rozdział 1 „Z historią na Ty” (źródła,
   czas i wieki, mapa i plan, rodzina, mała i wielka ojczyzna z symbolami) i rozdział 2 „Pierwsi Piastowie” (legenda o Lechu, Mieszko I i 966, Bolesław Chrobry, 1000, 1025).
   „Duża ojczyzna – Polska” (`polska`, rozdział 1; podręcznik 2.4, odpowiedź ustna 10.12): naród i państwo, sąsiedzi, symbole, hymn (cały tekst), święta, patriotyzm,
-  miejsca pamięci; 30 pytań (też z zeszytu ćwiczeń). Opowiastka może mieć `new` (data znaczka „nowe”, inaczej `HIS_NEW`) i `boxes:[{t,html?,ul?}]` – dodatkowe ramki pod „Zapamiętaj”.
+  miejsca pamięci; 30 pytań (też z zeszytu ćwiczeń). Bez nagrania (`aud:false` – „Posłuchaj” od razu czyta lektor telefonu, bez sprawdzania pliku, więc iPhone nie gubi dotknięcia). Opowiastka może mieć `new` (data znaczka „nowe”, inaczej `HIS_NEW`) i `boxes:[{t,html?,ul?}]` – dodatkowe ramki pod „Zapamiętaj”.
   Opowiastki `HIS` `{id,ch,name,ic,tone,story:[akapity HTML],keep:[zapamiętaj],qs}` – fakty sprawdzone, nowe dopisuj tylko pewne. Pod opowiastką „Sprawdź się”
   (quiz `enStart` z `cfg.subj:"his", mode:id`), na dole „Sprawdzian z historii” (`mode:"spr"`, wszystkie pytania). „🎧 Posłuchaj”: najpierw nagranie
   `history/audio/<id>.m4a` (ElevenLabs – teksty w `tools/historia_nagrania.md`), bez niego lektor telefonu (`speechSynthesis`, pl-PL). Przeczytane: `henriksen-historia-czytane`.
