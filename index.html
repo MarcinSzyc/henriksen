@@ -556,7 +556,7 @@ h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .lx-ex b{font-size:1.05rem}.lx-ex span{color:var(--muted);font-size:.9rem}
 .lx-tip{background:rgba(252,196,25,.15);border:2px solid #fcc419;border-radius:14px;padding:10px 12px}
 .lx-bad{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}.lx-bad span:first-child{color:#e03131}.lx-bad span:last-child{color:#2b8a3e}
-.tile.en-t4{background:linear-gradient(135deg,#f76707,#9c36b5)}.tile.en-t6{background:linear-gradient(135deg,#1c7ed6,#c2255c)}.tile.en-t7{background:linear-gradient(135deg,#7048e8,#0ca678)}.tile.en-t8{background:linear-gradient(135deg,#e8590c,#2b8a3e)}
+.tile.en-t4{background:linear-gradient(135deg,#f76707,#9c36b5)}.tile.en-t6{background:linear-gradient(135deg,#1c7ed6,#c2255c)}.tile.en-t7{background:linear-gradient(135deg,#7048e8,#0ca678)}.tile.en-t8{background:linear-gradient(135deg,#e8590c,#2b8a3e)}.tile.en-t9{background:linear-gradient(135deg,#1c7ed6,#f08c00)}
 .lx-clk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.lx-clk>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.82rem}.lx-clk span{color:var(--muted);font-weight:700}
 #ena-mix .wm,#enh-mix .wm,#en-t-learn .wm{font-size:2.9rem}
 .en-clk{display:flex;justify-content:center;margin:2px 0 6px}.en-clk[hidden]{display:none}
@@ -1478,6 +1478,7 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <button type="button" class="tile en pl-t en-t6" id="en-t-time" data-new="2026-11-10"><span class="wm" aria-hidden="true">3:15</span><span class="tt">Godziny</span><small>What time is it? o'clock, half past, a.m. i p.m.</small></button>
   <button type="button" class="tile en pl-t en-t7" id="en-t-whose" data-new="2026-11-15"><span class="wm" aria-hidden="true">Whose?</span><span class="tt">Czyje to?</span><small>Whose…? my, his, her, their i Bartek's book</small></button>
   <button type="button" class="tile en pl-t en-t8" id="en-t-things" data-new="2026-11-30"><span class="wm" aria-hidden="true">🎸 £</span><span class="tt">Our things</span><small>Rozdział 3: rzeczy i meble, in / on / under, this · these, How much is it?, recykling</small></button>
+  <button type="button" class="tile en pl-t en-t9" id="en-t-family" data-new="2026-12-21"><span class="wm" aria-hidden="true">👨‍👩‍👧</span><span class="tt">Family and friends</span><small>Rozdział 4: twarz i włosy, rodzina, have got / has got, Have you got…?, witanie gości</small></button>
 </div>
 
 <div class="wrap" id="matl" hidden>
@@ -1564,6 +1565,14 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <button type="button" class="tile en pl-t en-t8" id="enr-mix"><span class="wm" aria-hidden="true">🎸 £</span><span class="tt">Wszystko na raz</span><small id="enr-mix-s"></small></button>
   <div class="lbl" style="margin-top:12px">Tematy</div>
   <div class="tiles2 mat-tiles" id="enr-topics"></div>
+</div>
+
+<div class="wrap" id="enf" hidden>
+  <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Family and friends</h1></header>
+  <button type="button" class="more pmore lx-go" data-lxgo="family"><span><b>📘 Lekcja: Family and friends</b><small>twarz i włosy, rodzina, have got / has got, pytania, witanie gości</small></span></button>
+  <button type="button" class="tile en pl-t en-t9" id="enf-mix"><span class="wm" aria-hidden="true">👨‍👩‍👧</span><span class="tt">Wszystko na raz</span><small id="enf-mix-s"></small></button>
+  <div class="lbl" style="margin-top:12px">Tematy</div>
+  <div class="tiles2 mat-tiles" id="enf-topics"></div>
 </div>
 
 <div class="wrap" id="ent" hidden>
@@ -2940,12 +2949,12 @@ const isWrong=(x,t)=>Math.abs(+String(x).replace(",",".")-answer(t))>1e-9;
 const sec=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
 
 /* Nawigacja: start (kafle) / gra / statystyki; przycisk "wstecz" telefonu wraca na start */
-const HASH={home:"",nat:"#przyroda",natv:"#przyroda-lekcja",his:"#historia",hisv:"#historia-opowiastka",matl:"#matematyka-nauka",matlv:"#matematyka-lekcja",matk:"#kartkowka",matkv:"#kartkowka-lekcja",enl:"#angielski-nauka",enlv:"#angielski-lekcja",ena:"#angielski-a1",enh:"#angielski-godziny",enw:"#angielski-czyje",enr:"#angielski-rzeczy",lgf:"#flow",lgfg:"#flow-gra",lgt:"#trojki",lgm:"#mosty",lgs:"#mosty-gra",lg:"#lamiglowki",lgb:"#block-out",lgg:"#block-out-gra",szw:"#szachy-wyglad",szrules:"#szachy-zasady",sz:"#szachy",sz3:"#szachy-3d",szl:"#szachy-nauka",szop:"#szachy-otwarcia",szcf:"#szachy-ciekawostki",szz:"#szachy-zadania",szo:"#szachy-gra-wybor",szg:"#szachy-plansza",play:"#gra",stats:"#statystyki",pl:"#polski",plws:"#slowka",plw:"#slowka-gra",pld:"#dyktanda",pldt:"#dyktando",plzs:"#znaczenia",plz:"#znaczenia-gra",plzk:"#slownik",mat:"#matematyka",cups:"#puchary",lig:"#ligi",help:"#pomoc",kidcfg:"#co-widzi-dziecko",ptask:"#zadania",zd:"#zdrowie",reqs:"#prosby",admin:"#administracja",en:"#angielski",ent:"#to-be",enset:"#angielski-cwicz",enq:"#angielski-gra"};
-const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl",matlv:"matlv",matk:"matk",matkv:"matkv",enl:"enl",enlv:"enlv",ena:"ena",enh:"enh",enw:"enw",enr:"enr",lgf:"lgf",lgfg:"lgfg",lgt:"lgt",lgm:"lgm",lgs:"lgs",lg:"lg",lgb:"lgb",lgg:"lgg",szw:"szw",szrules:"szrules",sz:"sz",sz3:"sz3",szl:"szl",szop:"szop",szcf:"szcf",szz:"szz",szo:"szo",szg:"szg",play:"play",stats:"stats-v",pl:"pl",plws:"plws",plw:"plw",pld:"pld",pldt:"pldt",plzs:"plzs",plz:"plz",plzk:"plzk",mat:"mat",cups:"cups",lig:"lig",help:"help",kidcfg:"kidcfg",ptask:"ptask",zd:"zd",reqs:"reqs",admin:"admin",en:"en",ent:"ent",enset:"enset",enq:"enq"};
+const HASH={home:"",nat:"#przyroda",natv:"#przyroda-lekcja",his:"#historia",hisv:"#historia-opowiastka",matl:"#matematyka-nauka",matlv:"#matematyka-lekcja",matk:"#kartkowka",matkv:"#kartkowka-lekcja",enl:"#angielski-nauka",enlv:"#angielski-lekcja",ena:"#angielski-a1",enh:"#angielski-godziny",enw:"#angielski-czyje",enr:"#angielski-rzeczy",enf:"#angielski-rodzina",lgf:"#flow",lgfg:"#flow-gra",lgt:"#trojki",lgm:"#mosty",lgs:"#mosty-gra",lg:"#lamiglowki",lgb:"#block-out",lgg:"#block-out-gra",szw:"#szachy-wyglad",szrules:"#szachy-zasady",sz:"#szachy",sz3:"#szachy-3d",szl:"#szachy-nauka",szop:"#szachy-otwarcia",szcf:"#szachy-ciekawostki",szz:"#szachy-zadania",szo:"#szachy-gra-wybor",szg:"#szachy-plansza",play:"#gra",stats:"#statystyki",pl:"#polski",plws:"#slowka",plw:"#slowka-gra",pld:"#dyktanda",pldt:"#dyktando",plzs:"#znaczenia",plz:"#znaczenia-gra",plzk:"#slownik",mat:"#matematyka",cups:"#puchary",lig:"#ligi",help:"#pomoc",kidcfg:"#co-widzi-dziecko",ptask:"#zadania",zd:"#zdrowie",reqs:"#prosby",admin:"#administracja",en:"#angielski",ent:"#to-be",enset:"#angielski-cwicz",enq:"#angielski-gra"};
+const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl",matlv:"matlv",matk:"matk",matkv:"matkv",enl:"enl",enlv:"enlv",ena:"ena",enh:"enh",enw:"enw",enr:"enr",enf:"enf",lgf:"lgf",lgfg:"lgfg",lgt:"lgt",lgm:"lgm",lgs:"lgs",lg:"lg",lgb:"lgb",lgg:"lgg",szw:"szw",szrules:"szrules",sz:"sz",sz3:"sz3",szl:"szl",szop:"szop",szcf:"szcf",szz:"szz",szo:"szo",szg:"szg",play:"play",stats:"stats-v",pl:"pl",plws:"plws",plw:"plw",pld:"pld",pldt:"pldt",plzs:"plzs",plz:"plz",plzk:"plzk",mat:"mat",cups:"cups",lig:"lig",help:"help",kidcfg:"kidcfg",ptask:"ptask",zd:"zd",reqs:"reqs",admin:"admin",en:"en",ent:"ent",enset:"enset",enq:"enq"};
 let CUR="home";
 // znaczek „nowe” po skosie w rogu kafla: przez 7 dni od data-new="rrrr-mm-dd" (dodawaj przy każdej nowej sekcji)
 // kafel nadrzędny dziedziczy najnowszą datę z kafli w środku (aż do ekranu startowego); ukryte (wyłączone przez rodzica) się nie liczą
-const NEW_TREE={"t-math":["mat-t-kart","mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"]};
+const NEW_TREE={"t-math":["mat-t-kart","mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things","en-t-family"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"]};
 function newDate(id){const el=$(id);if(!el||el.hidden) return "";const own=el.dataset.own??(el.dataset.own=el.dataset.new||"");
   return [own,...(NEW_TREE[id]||[]).map(newDate)].reduce((a,b)=>b>a?b:a,"");}
 function newBadges(){const now=Date.now();Object.keys(NEW_TREE).forEach(id=>{const el=$(id);if(!el) return;const d=newDate(id);if(d) el.dataset.new=d; else delete el.dataset.new;
@@ -3331,7 +3340,7 @@ function plLiveNow(){
 }
 function plShow(v){
   if(v==="pl") renderPl();
-  if(v==="szw") renderSzw();if(v==="szrules"){SZR={kid:SZR.kid,prefs:null,sec:SZR.sec};renderSzRules();}document.querySelectorAll("[data-lgr]").forEach(b=>{b.hidden=!(ME&&ME.role==="parent");});if(v==="ena") renderEnA1();if(v==="enh") renderEnH();if(v==="enw") renderEnW();if(v==="enr") renderEnR();if(v==="enl") renderEnl();if(v==="matl") renderMatl();if(v==="matk") renderMk();if(v==="his") renderHis();if(v==="nat") renderNat();if(v!=="hisv"&&v!=="natv"){try{hisStop();}catch(e){}}if(v==="lg") renderLg();if(v==="lgb") renderLgb();if(v==="lgm") renderLgm();if(v==="lgf") renderLgf();try{if(v!=="lgs"&&BR&&BR.S) brStop();}catch(e){} /* zawsze świeże cele i ustawienia dziecka (np. po dodaniu celu) */if(v!=="szg") szHush();else szFace();if(v==="sz"){SZ3D=false;renderSz();}if(v==="sz3"){SZ3D=true;renderSz();}if(v==="szl") renderSzl();if(v==="szop") renderSzop();if(v==="szcf") renderSzcf();
+  if(v==="szw") renderSzw();if(v==="szrules"){SZR={kid:SZR.kid,prefs:null,sec:SZR.sec};renderSzRules();}document.querySelectorAll("[data-lgr]").forEach(b=>{b.hidden=!(ME&&ME.role==="parent");});if(v==="ena") renderEnA1();if(v==="enh") renderEnH();if(v==="enw") renderEnW();if(v==="enr") renderEnR();if(v==="enf") renderEnF();if(v==="enl") renderEnl();if(v==="matl") renderMatl();if(v==="matk") renderMk();if(v==="his") renderHis();if(v==="nat") renderNat();if(v!=="hisv"&&v!=="natv"){try{hisStop();}catch(e){}}if(v==="lg") renderLg();if(v==="lgb") renderLgb();if(v==="lgm") renderLgm();if(v==="lgf") renderLgf();try{if(v!=="lgs"&&BR&&BR.S) brStop();}catch(e){} /* zawsze świeże cele i ustawienia dziecka (np. po dodaniu celu) */if(v!=="szg") szHush();else szFace();if(v==="sz"){SZ3D=false;renderSz();}if(v==="sz3"){SZ3D=true;renderSz();}if(v==="szl") renderSzl();if(v==="szop") renderSzop();if(v==="szcf") renderSzcf();
   if(window.S3&&v!=="szg") S3.pause();if(v==="szz") renderSzz();if(v==="szo") renderSzo();
   if(v==="plws") renderPws();
   if(v==="pld") renderPd();
@@ -4774,6 +4783,149 @@ $("en-t-things").addEventListener("click",()=>go("enr"));
 $("enr-mix").addEventListener("click",()=>{if(!lxNeed("things")) otStart("mix");});
 $("enr-topics").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b&&!lxNeed("things")) otStart(b.dataset.t);});
 
+/* --- Angielski: Family and friends (rozdział 4 podręcznika: twarz i włosy, rodzina, have got / has got, pytania i krótkie odpowiedzi,
+   witanie i przedstawianie gości, czytanki z rozdziału) ---
+   Tematy jak w „Our things” (generatory {lab,q,c,bad,why}, a1Q), sesja cfg:{mode:"family",topic}, punkty jak A1. Lekcja LX "family". */
+const FF_NEW="2026-12-21";
+// [angielski, polski, emoji]
+const FF_FACE=[["ears","uszy","👂"],["eyes","oczy","👀"],["mouth","usta","👄"],["nose","nos","👃"],["teeth","zęby","🦷"]];
+// włosy: [słowo, polski, grupa: l = długość, c = kolor, t = rodzaj]
+const FF_HAIR=[["blonde","blond","c"],["curly","kręcone","t"],["dark","ciemne","c"],["long","długie","l"],["red","rude","c"],["short","krótkie","l"],["spiky","sterczące","t"],["straight","proste","t"],["wavy","falowane","t"]];
+const FF_HG={l:"Hair length – długość",c:"Hair colour – kolor",t:"Type of hair – rodzaj"};
+const FF_FAM=[["aunt","ciocia"],["brother","brat"],["cousin","kuzyn, kuzynka"],["father / dad","ojciec / tata"],["grandfather / grandad","dziadek"],["grandmother / granny","babcia"],
+  ["mother / mum","matka / mama"],["only child","jedynak"],["parents","rodzice"],["sister","siostra"],["uncle","wujek"]];
+const FF_FAMW=["aunt","brother","cousin","father","grandfather","grandmother","mother","only child","parents","sister","uncle"];
+const FF_REL=[["My father's mother is my ___.","grandmother"],["My mother's sister is my ___.","aunt"],["My father's brother is my ___.","uncle"],["My uncle's child is my ___.","cousin"],
+  ["My mum and my dad are my ___.","parents"],["My mother's father is my ___.","grandfather"],["My aunt's daughter is my ___.","cousin"],["My dad's sister is my ___.","aunt"],
+  ["My granny's son is my dad or my ___.","uncle"],["I haven't got a brother or a sister. I'm an ___.","only child"],["My parents' daughter is me or my ___.","sister"],["My mum's brother is my ___.","uncle"]];
+const FF_SHORT=[["father","dad"],["mother","mum"],["grandfather","grandad"],["grandmother","granny"]];
+const FF_PAIR=[["brother","sister"],["aunt","uncle"],["mother","father"],["grandad","granny"]];
+const FF_RID=[["We are big or small, we open and close, we're on your face, very near your nose!","eyes"],["You've got two. You listen with them.","ears"],["You eat and talk with it.","mouth"],
+  ["You brush them in the morning and in the evening.","teeth"],["It's in the middle of your face. You smell with it.","nose"]];
+// osoby do zdań z have got: [podmiot, has?]
+const FF_S=[["I",0],["You",0],["We",0],["They",0],["He",1],["She",1],["Ana",1],["Robbie",1],["My parents",0],["The children",0],["My granny",1],["Mrs Brown",1],["My cousins",0],["Alex",1]];
+const FF_O=["green eyes","blue eyes","curly hair","long red hair","short spiky hair","big ears","a skateboard","a present","a tablet","a cat","a parrot","a sister","two brothers","a smartwatch","a good idea"];
+const ffHave=(h,neg)=>neg?(h?"hasn't got":"haven't got"):(h?"has got":"have got");
+const FF_CONTR=[["I have got","I've got"],["You have got","You've got"],["She has got","She's got"],["He has got","He's got"],["We have got","We've got"],["They have got","They've got"],
+  ["I have not got","I haven't got"],["He has not got","He hasn't got"],["She has not got","She hasn't got"],["We have not got","We haven't got"],["They have not got","They haven't got"]];
+const FF_PL=[["Mam zielone oczy.","I've got green eyes."],["Ona ma długie, kręcone włosy.","She's got long curly hair."],["On nie ma deskorolki.","He hasn't got a skateboard."],["Nie mam siostry.","I haven't got a sister."],
+  ["Mamy dużo pracy domowej.","We've got lots of homework."],["Oni nie mają kota.","They haven't got a cat."],["Robbie ma długie, zielone włosy.","Robbie's got long green hair."],["Mam pomysł!","I've got an idea!"],
+  ["Moi rodzice mają szkołę tańca.","My parents have got a dance school."],["Ona nie ma szarych oczu.","She hasn't got grey eyes."]];
+// pytania: [podmiot, has?, zaimek w odpowiedzi]
+const FF_Q=[["you",0,"I"],["he",1,"he"],["she",1,"she"],["they",0,"they"],["Anna",1,"she"],["Damian",1,"he"],["your parents",0,"they"],["your granny",1,"she"],["Robbie",1,"he"],["your friends",0,"they"],["your brother",1,"he"],["Damian and Anna",0,"they"]];
+const FF_QO=["an avatar","a mobile phone","a robot at home","a hobby","a blog","a pet","a skateboard","a favourite book","a good computer game","a Harry Potter book","curly hair","blue eyes"];
+const ffQ=(s,o)=>`${s[1]?"Has":"Have"} ${s[0]} got ${o}?`,ffQu=s=>s[0][0].toUpperCase()+s[0].slice(1);
+const ffAns=(s,yes)=>yes?`Yes, ${s[2]} ${s[2]==="I"?"have":s[1]?"has":"have"}.`:`No, ${s[2]} ${s[2]==="I"?"haven't":s[1]?"hasn't":"haven't"}.`;
+const FF_WHAT=[["What have you got?","I've got a skateboard."],["What has she got?","She's got a new laptop."],["What have they got?","They've got a dance school."],["What has he got?","He's got a parrot."]];
+// witanie gości (Lesson 5)
+const FF_MEET=[["Welcome to my party!","Witaj na mojej imprezie!"],["Thanks for inviting me.","Dziękuję za zaproszenie."],["This is my…","To mój… / To moja…"],["It's nice to meet you.","Miło cię poznać."],
+  ["It's nice to meet you, too.","Ciebie również miło poznać."],["Come and meet…","Chodź poznać…"],["OK, that sounds good.","Dobrze, brzmi świetnie."],["What's wrong?","Co się stało?"],["No way!","No coś ty!"]];
+const FF_REPLY=[["Hi Harry. Welcome to my party.","Thanks for inviting me, Alice."],["Harry, this is my dad.","Hello Mr Green. It's nice to meet you."],["Hello Harry. It's nice to meet you.","Hello. It's nice to meet you, too."],
+  ["Come and meet my brother.","OK, that sounds good."],["Robbie, you look sad. What's wrong?","It's my birthday and I haven't got a present."],["Happy birthday! This is for you – a skateboard!","No way! Thank you!"],
+  ["Welcome to our home.","Thanks for inviting me."],["Have you got a pet?","Yes, I have. It's a cat."]];
+const FF_GAP=[["___ to my party!","Welcome",["Thanks","Hello","Come"],"Welcome to my party! = Witaj na mojej imprezie!"],["Thanks for ___ me.","inviting",["invite","invites","meet"],"Thanks for inviting me. – po „for” słowo z -ing."],
+  ["It's nice ___ you.","to meet",["meet","meeting","to meeting"],"It's nice to meet you. = Miło cię poznać."],["It's nice to meet you, ___.","too",["to","two","also"],"…, too. = …również."],
+  ["Come and ___ my sister.","meet",["meeting","to meet","meets"],"Come and meet… = Chodź poznać…"],["OK, that ___ good.","sounds",["sound","is sound","looks"],"That sounds good. = Brzmi świetnie."],
+  ["___ is my father.","This",["These","Those","It"],"Przedstawiamy jedną osobę: This is my father."],["Welcome ___ my party.","to",["at","in","for"],"Welcome to… = Witaj na / w…"],
+  ["What's ___? – My phone's screen is blue!","wrong",["right","happening","idea"],"What's wrong? = Co się stało?"],["No ___! It's a new phone.","way",["wrong","problem","thanks"],"No way! = No coś ty! / Niemożliwe!"],
+  ["How ___ is this comic? – It's £2.50.","much",["old","many","big"],"How much…? = Ile kosztuje…?"],["Here ___. – Thank you!","you are",["are you","is you","you is"],"Here you are. = Proszę (podając coś)."]];
+const FF_MEETPL=[["Witaj na mojej imprezie!","Welcome to my party!"],["Mamo, to jest Harry.","Mum, this is Harry."],["Miło cię poznać.","It's nice to meet you."],["Chodź poznać moją siostrę.","Come and meet my sister."],
+  ["Dziękuję za zaproszenie.","Thanks for inviting me."],["Co się stało?","What's wrong?"]];
+// czytanki z rozdziału (fakty z podręcznika)
+const FF_READ=[["Who's got two brothers and a sister?","Bruce",["Luke","Eliza","Nela"],"Bruce: I've got two brothers and a sister."],
+  ["Who's got parents with a dance school?","Eliza",["Bruce","Luke","Robbie"],"Eliza: My parents have got a dance school."],
+  ["Which city isn't a capital?","Sydney",["London","Washington D.C.","Canberra"],"The capital of Australia isn't Sydney. It's Canberra!"],
+  ["What's the capital of Australia?","Canberra",["Sydney","London","Washington D.C."],"Stolicą Australii jest Canberra, nie Sydney."],
+  ["Who's got a grandfather from Poland?","Luke",["Bruce","Eliza","Jasper"],"Luke: My grandfather is from Poland and he's an opera singer."],
+  ["Which city is great for fans of musicals?","London",["Sydney","Washington D.C.","Canberra"],"London is famous for its musicals. London's West End has got 39 theatres!"],
+  ["Where's the White House?","in Washington D.C.",["in London","in Sydney","in Canberra"],"The White House is the house of the President of the USA. It's in Washington D.C."],
+  ["Luke's grandfather is an ___.","opera singer",["actor","dance teacher","teacher"],"opera singer = śpiewak operowy."],
+  ["Bruce's family are fans of ___.","comic books",["musicals","rugby","opera"],"We've all got blonde hair and we are fans of comic books!"],
+  ["The Fantastic-Ns: who's got long blue hair?","Nova – the mother",["Nick – the father","Neo – the brother","Nela"],"My mother is Nova. She's got long blue hair."],
+  ["The Fantastic-Ns: who's got spiky red hair and a lot of birds?","Neo",["Nick","Nela","Nova"],"Neo is six. He's got spiky red hair and he's got a lot of birds."],
+  ["The Fantastic-Ns: who's got green hair and is very strong?","Nick – the father",["Neo – the brother","Nova – the mother","Nela"],"My father is tall and he's got green hair. He's very strong."],
+  ["Nela is fourteen. What hair has she got?","wavy blonde hair",["spiky red hair","long blue hair","short green hair"],"I've got wavy blonde hair and I'm very clever."],
+  ["Why is Robbie sad?","It's his birthday and he hasn't got a present.",["He hasn't got a phone.","He's got curly hair.","He's got lots of homework."],"It's my birthday and I haven't got a present."],
+  ["What's Robbie's present?","a skateboard",["a phone","a cake","a film"],"A skateboard! Thank you!"],
+  ["Identical twins have got the same ___.","hair, eye colour and face",["clothes","favourite food","school"],"Identical twins: the same hair, eye colour and face."],
+  ["When they're children, 40% of twins ___.","speak a special language",["wear glasses","like pizza","live in the USA"],"40% of twins speak a special language when they are together."]];
+const FF_GLOSS=[["be famous for","słynąć z"],["capital","stolica"],["opera singer","śpiewak operowy"],["twins","bliźniaki"],["identical","identyczne"],["present","prezent"],["birthday","urodziny"],["clever","mądry"],["strong","silny"],["kind","miły"]];
+const FF_TOPICS=[
+  {id:"face",name:"Face and hair – twarz i włosy",ic:"👀",tone:"#f08c00",gen:[...otVocab(FF_FACE).slice(0,4),
+    ()=>{const x=a1R(FF_HAIR);return {lab:"Po polsku",q:`${x[0]} hair`,c:`${x[1]} włosy`,bad:shuffle(FF_HAIR.filter(y=>y!==x).map(y=>`${y[1]} włosy`)),why:`${x[0]} = ${x[1]}.`};},
+    ()=>{const x=a1R(FF_HAIR);return {lab:"Po angielsku",q:`${x[1]} włosy`,c:x[0],bad:shuffle(FF_HAIR.filter(y=>y!==x).map(y=>y[0])),why:`${x[1]} = ${x[0]}.`};},
+    ()=>{const g=a1R(["l","c","t"]),x=a1R(FF_HAIR.filter(y=>y[2]===g));return {lab:"Które słowo pasuje?",q:`${FF_HG[g]}: ${FF_HAIR.filter(y=>y[2]===g&&y!==x).slice(0,2).map(y=>y[0]).join(", ")}, ___`,c:x[0],bad:shuffle(FF_HAIR.filter(y=>y[2]!==g).map(y=>y[0])),why:`${x[0]} to ${FF_HG[g].split("– ")[1]} włosów.`};},
+    ()=>{const l=a1R(FF_HAIR.filter(y=>y[2]==="l"))[0],t=a1R(FF_HAIR.filter(y=>y[2]==="t"))[0],c=a1R(FF_HAIR.filter(y=>y[2]==="c"))[0];
+      return {lab:"Dobra kolejność",q:`She's got ___ hair.`,c:`${l} ${t} ${c}`,bad:[`${c} ${l} ${t}`,`${t} ${c} ${l}`,`${c} ${t} ${l}`],why:`Najpierw długość (${l}), potem rodzaj (${t}), na końcu kolor (${c}) – jak „long, straight black hair”.`};},
+    ()=>{const x=a1R(FF_RID);return {lab:"Zgadnij, co to",q:x[0],c:x[1],bad:shuffle(FF_FACE.map(y=>y[0]).filter(y=>y!==x[1])),why:`${x[1]} – ${FF_FACE.find(y=>y[0]===x[1])[1]}.`};},
+    ()=>a1R([{lab:"Uzupełnij",q:"My rabbit has got funny long ___.",c:"ears",bad:["eyes","teeth","noses"],why:"ears = uszy – królik ma długie uszy."},{lab:"Uzupełnij",q:"Jo's hair isn't straight. It's ___.",c:"curly",bad:["long","dark","short"],why:"Nie proste → kręcone: curly."},
+      {lab:"Uzupełnij",q:"Anna's hair is dark, but her sister's hair is different. It's ___!",c:"blonde",bad:["dark","long","spiky"],why:"Przeciwieństwo dark (ciemne) → blonde (blond)."},{lab:"Uzupełnij",q:"My hair isn't straight or curly. It's ___.",c:"wavy",bad:["spiky","long","red"],why:"Ani proste, ani kręcone → falowane: wavy."},
+      {lab:"Uzupełnij",q:"My ___ are purple now because of this juice!",c:"teeth",bad:["ears","nose","hair"],why:"teeth = zęby – od soku zrobiły się fioletowe."},{lab:"Uzupełnij",q:"Your hair is very short. It's dark and ___!",c:"spiky",bad:["long","wavy","blonde"],why:"spiky = sterczące (jak u jeża)."}])]},
+  {id:"fam",name:"Family – rodzina",ic:"👨‍👩‍👧",tone:"#1c7ed6",gen:[
+    ()=>{const x=a1R(FF_FAM);return {lab:"Po polsku",q:x[0],c:x[1],bad:shuffle(FF_FAM.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}.`};},
+    ()=>{const x=a1R(FF_FAM);return {lab:"Po angielsku",q:x[1],c:x[0],bad:shuffle(FF_FAM.filter(y=>y!==x).map(y=>y[0])),why:`${x[1]} = ${x[0]}.`};},
+    ()=>{const x=a1R(FF_REL);return {lab:"Kto to?",q:x[0],c:x[1],bad:shuffle(FF_FAMW.filter(w=>w!==x[1])),why:x[0].replace("___",x[1])};},
+    ()=>{const x=a1R(FF_REL);return {lab:"Kto to?",q:x[0],c:x[1],bad:shuffle(FF_FAMW.filter(w=>w!==x[1])),why:x[0].replace("___",x[1])};},
+    ()=>{const x=a1R(FF_SHORT);return {lab:"Zdrobnienie",q:`${x[0]} = ___`,c:x[1],bad:FF_SHORT.filter(y=>y!==x).map(y=>y[1]),why:`${x[0]} → ${x[1]} (tak mówimy na co dzień).`};},
+    ()=>{const x=a1R(FF_PAIR),r=Math.random()<.5,a=r?x[1]:x[0],b=r?x[0]:x[1];return {lab:"Para",q:`${a} and ___`,c:b,bad:shuffle(FF_PAIR.filter(y=>y!==x).map(y=>y[r?0:1])),why:`${x[0]} and ${x[1]} – para z węża w Test yourself.`};},
+    ()=>a1R([{lab:"Uzupełnij",q:"Toby is Mara's grandad. Mara is his ___.",c:"granddaughter",bad:["grandmother","aunt","cousin"],why:"granddaughter = wnuczka (córka twojego dziecka)."},
+      {lab:"Uzupełnij",q:"I haven't got brothers or sisters. I'm an ___.",c:"only child",bad:["only brother","one child","only sister"],why:"only child = jedynak / jedynaczka."},
+      {lab:"Uzupełnij",q:"My ___ is my favourite person in my family. He's my mother's brother.",c:"uncle",bad:["aunt","cousin","grandad"],why:"Brat mamy = uncle (wujek)."}])]},
+  {id:"have",name:"have got / has got",ic:"has got",tone:"#2b8a3e",gen:[
+    ()=>{const s=a1R(FF_S),o=a1R(FF_O),neg=Math.random()<.4,c=ffHave(s[1],neg);
+      return {lab:neg?"✗ – nie ma":"✓ – ma",q:`${s[0]} ___ ${o}. (${neg?"✗":"✓"})`,c,bad:shuffle([ffHave(!s[1],neg),ffHave(s[1],!neg),(s[0]==="I"?"am":s[1]?"is":"are")+(neg?"n't got":" got")]),
+        why:`${s[0]} → ${s[1]?"has (he, she, it, jedna osoba)":"have (I, you, we, they, wiele osób)"}${neg?" + n't got = nie ma":" got = ma"}.`};},
+    ()=>{const x=a1R(FF_CONTR),neg=x[1].includes("n't"),h=x[0].includes("has"),P=x[0].split(" ")[0],be=P==="I"?"am":h?"is":"are";return {lab:"Skrót",q:x[0],c:x[1],
+      bad:shuffle(neg?[`${P} ${h?"haven't":"hasn't"} got`,`${P}${h?"'s":"'ve"} not`,`${P} ${be==="am"?"amn't":be+"n't"} got`]:[`${P}${h?"'ve":"'s"} got`,`${P}${h?"'s":"'ve"}`,`${P} ${be} got`]),
+      why:h?"has got → 's got, has not got → hasn't got.":"have got → 've got, have not got → haven't got."};},
+    ()=>{const s=a1R(FF_S.filter(x=>x[0]!=="I")),o=a1R(FF_O),neg=Math.random()<.5,c=`${s[0]} ${ffHave(s[1],neg)} ${o}.`;
+      return {lab:"Ułóż zdanie",q:`${s[0]} / ${o} (${neg?"✗":"✓"})`,c,bad:[`${s[0]} ${ffHave(!s[1],neg)} ${o}.`,`${s[0]} ${neg?(s[1]?"hasn't":"haven't"):(s[1]?"has":"have")} ${o} got.`,`${s[0]} ${neg?"don't have got":(s[1]?"is got":"are got")} ${o}.`],
+        why:`${s[0]} + ${ffHave(s[1],neg)} + rzecz.`};},
+    ()=>{const x=a1R(FF_PL);return {lab:"Przetłumacz",q:x[0],c:x[1],bad:shuffle(FF_PL.filter(y=>y!==x).map(y=>y[1])),why:x[1]};},
+    ()=>a1R([{lab:"Uzupełnij",q:"Mickey: 'We ___ lots of homework!'",c:"'ve got",bad:["'s got","has got","are got"],why:"We → have got → We've got."},{lab:"Uzupełnij",q:"Robbie ___ long, green hair.",c:"'s got",bad:["'ve got","have got","is"],why:"Robbie (on) → has got → Robbie's got."},
+      {lab:"Uzupełnij",q:"Ana's grandparents ___ a robot. (✗)",c:"haven't got",bad:["hasn't got","have got","isn't got"],why:"grandparents = oni → haven't got."},{lab:"Uzupełnij",q:"Mrs Brown ___ pink hair in her film. (✓)",c:"has got",bad:["have got","hasn't got","is got"],why:"Mrs Brown (ona) → has got."},
+      {lab:"Uzupełnij",q:"I haven't got blue eyes. I ___ black eyes!",c:"'ve got",bad:["'s got","haven't got","am got"],why:"I → I've got."}])]},
+  {id:"ask",name:"Have you got…? – pytania",ic:"?",tone:"#7048e8",gen:[
+    ()=>{const s=a1R(FF_Q),o=a1R(FF_QO);return {lab:"Have czy Has?",q:`___ ${s[0]} got ${o}?`,c:s[1]?"Has":"Have",bad:s[1]?["Have","Is","Does"]:["Has","Are","Do"],why:`${s[0]} → ${s[1]?"Has":"Have"} na początku pytania.`};},
+    ()=>{const s=a1R(FF_Q),o=a1R(FF_QO),yes=Math.random()<.5,c=ffAns(s,yes),p=s[2],h=p!=="I"&&s[1],v=p==="I"?"am":s[1]?"is":"are",
+        Y=yes?"Yes":"No",hv=yes?(h?"has":"have"):(h?"hasn't":"haven't"),wv=yes?(h?"have":"has"):(h?"haven't":"hasn't");
+      return {lab:yes?"Odpowiedz: tak ✓":"Odpowiedz: nie ✗",q:ffQ(s,o),c,bad:shuffle([`${Y}, ${p} ${hv} got.`,`${Y}, ${p} ${wv}.`,yes?`Yes, ${p} ${v}.`:(p==="I"?"No, I'm not.":`No, ${p} ${v}n't.`)]),
+        why:`W krótkiej odpowiedzi tylko ${s[2]!=="I"&&s[1]?"has / hasn't":"have / haven't"}, bez „got”.`};},
+    ()=>{const s=a1R(FF_Q.filter(x=>x[0]!=="you")),o=a1R(FF_QO),c=ffQ(s,o);
+      return {lab:"Ułóż pytanie",q:`${s[0]} / ${o} / ?`,c,bad:[`${ffQu(s)} ${s[1]?"has":"have"} got ${o}?`,`${s[1]?"Have":"Has"} ${s[0]} got ${o}?`,`${s[1]?"Has":"Have"} ${s[0]} ${o} got?`],
+        why:`${s[1]?"Has":"Have"} + ${s[0]} + got + rzecz?`};},
+    ()=>{const x=a1R(FF_WHAT);return {lab:"Co odpowiesz?",q:x[0],c:x[1],bad:shuffle([x[0].includes("you")?"Yes, I have.":"Yes, he has.",x[1].replace("'ve got","'m got").replace("'s got","is got"),x[1].replace(/'ve got|'s got/,"have")]),
+      why:"Na pytanie What…? odpowiadamy całym zdaniem, nie „Yes / No”."};},
+    ()=>a1R([{lab:"Uzupełnij",q:"Have you got a hat? – Yes, I ___.",c:"have",bad:["has","have got","am"],why:"Krótka odpowiedź: Yes, I have."},{lab:"Uzupełnij",q:"Has Robbie got a phone? – Yes, he ___.",c:"has",bad:["have","is","has got"],why:"He → Yes, he has."},
+      {lab:"Uzupełnij",q:"Has your English teacher got a skateboard? – No, ___.",c:"he hasn't",bad:["he haven't","he isn't","he hasn't got"],why:"No, he hasn't. – bez got."},{lab:"Uzupełnij",q:"Have your friends got any pets? – No, ___.",c:"they haven't",bad:["they hasn't","they aren't","they don't"],why:"friends = they → No, they haven't."},
+      {lab:"Uzupełnij",q:"What ___ you got?",c:"have",bad:["has","are","do"],why:"What have you got? = Co masz?"}])]},
+  {id:"meet",name:"Welcome! – witanie gości",ic:"👋",tone:"#e8590c",gen:[
+    ()=>{const x=a1R(FF_MEET);return {lab:"Co to znaczy?",q:x[0],c:x[1],bad:shuffle(FF_MEET.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}`};},
+    ()=>{const x=a1R(FF_REPLY);return {lab:"Co odpowiesz?",q:x[0],c:x[1],bad:shuffle(FF_REPLY.filter(y=>y!==x&&y[1]!==x[1]).map(y=>y[1])),why:`${x[0]} → ${x[1]}`};},
+    ()=>{const x=a1R(FF_GAP);return {lab:"Uzupełnij",q:x[0],c:x[1],bad:x[2],why:x[3]};},
+    ()=>{const x=a1R(FF_GAP);return {lab:"Uzupełnij",q:x[0],c:x[1],bad:x[2],why:x[3]};},
+    ()=>{const x=a1R(FF_MEETPL);return {lab:"Przetłumacz",q:x[0],c:x[1],bad:shuffle(FF_MEETPL.filter(y=>y!==x).map(y=>y[1])),why:x[1]};}]},
+  {id:"read",name:"Czytanki – Family photo, Fantastic-Ns",ic:"📖",tone:"#0ca678",gen:[
+    ()=>{const x=a1R(FF_READ);return {lab:"Z tekstu",q:x[0],c:x[1],bad:x[2],why:x[3]};},
+    ()=>{const x=a1R(FF_READ);return {lab:"Z tekstu",q:x[0],c:x[1],bad:x[2],why:x[3]};},
+    ()=>{const x=a1R(FF_GLOSS);return {lab:"Co to znaczy?",q:x[0],c:x[1],bad:shuffle(FF_GLOSS.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}.`};}]},
+];
+const FF_BY=Object.fromEntries(FF_TOPICS.map(t=>[t.id,t]));
+function ffQs(id,n=id==="mix"?18:12){const T=id==="mix"?FF_TOPICS:[FF_BY[id]],out=[],seen=new Set();
+  for(let k=0;k<400&&out.length<n;k++){const t=a1R(T),x=a1R(t.gen)();if(seen.has(x.q+x.c)) continue;seen.add(x.q+x.c);out.push(a1Q({...x,lab:id==="mix"?t.name:x.lab}));}
+  return out;}
+const ffLast=id=>doneStats(loadHist().filter(s=>s.subj==="en"&&s.status==="done"&&s.cfg&&s.cfg.mode==="family"&&s.cfg.topic===id));
+function renderEnF(){
+  const mx=ffLast("mix"),ok=lxQuizOk("family");$("enf-mix-s").textContent=!ok?LOCK_TXT:mx?lastTxt(mx):`Wszystkie ${FF_TOPICS.length} tematów na raz · 18 zadań`;$("enf-mix").classList.toggle("lxl",!ok);
+  $("enf-topics").innerHTML=FF_TOPICS.map(t=>{const x=ffLast(t.id);
+    return `<button type="button" class="tile mt${ok?"":" lxl"}" data-t="${t.id}" data-new="${FF_NEW}" style="--gc:${t.tone}"><span class="wm" aria-hidden="true">${esc(t.ic)}</span>${statBox(x)}<span class="tt">${esc(t.name)}</span><small>${ok?"12 zadań":LOCK_TXT}</small></button>`;}).join("");
+  newBadges();
+}
+const ffStart=id=>enStart(()=>ffQs(id),{mode:"family",topic:id,title:"Family and friends",unit:"zadań"});
+$("en-t-family").addEventListener("click",()=>go("enf"));
+$("enf-mix").addEventListener("click",()=>{if(!lxNeed("family")) ffStart("mix");});
+$("enf-topics").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b&&!lxNeed("family")) ffStart(b.dataset.t);});
+
 
 /* --- Angielski: Nauka – lekcje wyjaśniające zasady, które sprawdzają quizy (To be i tematy A1) ---
    Lekcja: {id,name,ic,tone,quiz:id tematu A1 albo "tobe",b:[bloki HTML]}; pomocnicze lxT (tabela), lxE (przykłady), lxTip, lxBad.
@@ -4962,6 +5114,46 @@ const LX=[
     `<p>Artyści też robią sztukę ze starych rzeczy: <b>Robert Bradford</b> (Wielka Brytania) – rzeźby psów, koni i ludzi ze starych plastikowych zabawek, <b>HA Schult</b> (Niemcy) – sztuka ze śmieci, papieru i metalu, <b>Guerra de la Paz</b> (Kuba) – kolorowe drzewa ze starych ubrań, <b>Khalil Chishtee</b> – postacie ludzi z plastikowych torebek.</p>`,
     lxE([["Let's recycle this old phone. – That's a great idea!","Oddajmy stary telefon do recyklingu. – Świetny pomysł!"],["Let's buy six new skateboards. – That isn't a good idea!","Kupmy sześć nowych deskorolek. – To nie jest dobry pomysł!"]]),
     lxH("Czyje to? – powtórka"),`<p><b>my, your, his, her, its, our, their</b> i <b>imię + 's</b> (Ana's water bottle) masz dokładnie w lekcji „Czyje to? – Whose…?”. W quizie jest z tego krótka powtórka.</p>`];}},
+  {id:"family",name:"Family and friends – rodzina i przyjaciele",ic:"👨‍👩‍👧",tone:"#1c7ed6",quiz:"family",nw:FF_NEW,b:()=>{
+    const hv=(s,v,o)=>`${s} <b>${v}</b> ${o}`;
+    return [
+    `<p>Rozdział 4 – <b>Family and friends</b>. Nauczysz się opisywać <b>twarz i włosy</b>, nazywać <b>członków rodziny</b>, mówić, co ktoś <b>ma</b> i czego <b>nie ma</b> (<b>have got / has got</b>), zadawać pytania <b>Have you got…?</b> i witać gości u siebie w domu.</p>`,
+    lxH("Twarz – Face"),lxT(["","Angielski","Po polsku"],FF_FACE.map(x=>[x[2],`<b>${x[0]}</b>`,x[1]])),
+    lxTip("<b>teeth</b> to liczba mnoga (jeden ząb = tooth). Też <b>ears</b> i <b>eyes</b> – mamy po dwa."),
+    lxH("Włosy – Hair"),lxT(["Angielski","Po polsku","Co opisuje?"],FF_HAIR.map(x=>[`<b>${x[0]}</b>`,x[1],FF_HG[x[2]].split(" – ")[1]])),
+    `<p>Gdy łączysz kilka słów, kolejność jest stała: <b>długość → rodzaj → kolor → hair</b>.</p>`,
+    lxE([["She's got long straight black hair.","Ona ma długie, proste, czarne włosy."],["He's got short spiky red hair.","On ma krótkie, sterczące, rude włosy."],["I've got wavy blonde hair.","Mam falowane włosy blond."],["Your hair is very short. It's dark and spiky!","Masz bardzo krótkie włosy. Są ciemne i sterczące!"]]),
+    lxBad("She's got blonde long hair.","She's got <b>long blonde</b> hair."),lxBad("He's got a red hair.","He's got red hair. – bez <b>a</b>, bo włosy się nie liczy"),
+    lxH("Rodzina – Family"),lxT(["Angielski","Po polsku"],FF_FAM.map(x=>[`<b>${x[0]}</b>`,x[1]])),
+    lxTip("Na co dzień mówimy krócej: father → <b>dad</b>, mother → <b>mum</b>, grandfather → <b>grandad</b>, grandmother → <b>granny</b>."),
+    lxE([["My father's mother is my grandmother.","Mama mojego taty to moja babcia."],["My mother's sister is my aunt.","Siostra mojej mamy to moja ciocia."],["My uncle's child is my cousin.","Dziecko mojego wujka to mój kuzyn / moja kuzynka."],["My mum and my dad are my parents.","Mama i tata to moi rodzice."],["I haven't got a brother or a sister. I'm an only child.","Nie mam brata ani siostry. Jestem jedynakiem."]]),
+    lxTip("<b>My father's mother</b> – 's mówi „czyj”: mama <b>taty</b>. Najpierw kto, potem kim jest."),
+    lxH("have got – mam ✓"),`<p>Mówimy, że ktoś coś <b>ma</b> albo jak <b>wygląda</b>. Przy <b>he, she, it</b> (i jednej osobie: Ana, my dad) jest <b>has got</b>, przy reszcie <b>have got</b>.</p>`,
+    lxT(["Angielski","Po polsku"],[[hv("I","have got","green eyes."),"Mam zielone oczy."],[hv("You","have got","green eyes."),"Masz zielone oczy."],[hv("He","has got","green eyes."),"On ma zielone oczy."],[hv("She","has got","green eyes."),"Ona ma zielone oczy."],[hv("It","has got","green eyes."),"Ono ma zielone oczy."],[hv("We","have got","green eyes."),"Mamy zielone oczy."],[hv("They","have got","green eyes."),"Mają zielone oczy."]]),
+    lxT(["Pełna forma","Skrót"],[["I have got","<b>I've got</b>"],["She has got","<b>She's got</b>"],["Robbie has got","<b>Robbie's got</b>"],["We have got","<b>We've got</b>"]]),
+    lxH("haven't got – nie mam ✗"),
+    lxT(["Angielski","Po polsku"],[[hv("I","haven't got","grey eyes."),"Nie mam szarych oczu."],[hv("He","hasn't got","grey eyes."),"On nie ma szarych oczu."],[hv("She","hasn't got","a skateboard."),"Ona nie ma deskorolki."],[hv("We","haven't got","a present."),"Nie mamy prezentu."],[hv("They","haven't got","a cat."),"Oni nie mają kota."]]),
+    lxT(["Pełna forma","Skrót"],[["have not got","<b>haven't got</b>"],["has not got","<b>hasn't got</b>"]]),
+    lxBad("She have got blue eyes.","She <b>has</b> got blue eyes."),lxBad("I has got a cat.","I <b>have</b> got a cat. / I've got a cat."),lxBad("He don't have got a phone.","He <b>hasn't got</b> a phone."),
+    lxH("Have you got…? – pytania"),`<p>W pytaniu <b>Have / Has</b> idzie <b>na początek</b>, potem osoba, potem <b>got</b> i rzecz.</p>`,
+    lxT(["Pytanie","Tak ✓","Nie ✗"],[["<b>Have</b> you got an avatar?","Yes, I <b>have</b>.","No, I <b>haven't</b>."],["<b>Has</b> he got an avatar?","Yes, he <b>has</b>.","No, he <b>hasn't</b>."],["<b>Has</b> she got an avatar?","Yes, she <b>has</b>.","No, she <b>hasn't</b>."],["<b>Have</b> we got an avatar?","Yes, we <b>have</b>.","No, we <b>haven't</b>."],["<b>Have</b> they got an avatar?","Yes, they <b>have</b>.","No, they <b>haven't</b>."]]),
+    lxTip("W krótkiej odpowiedzi <b>nie ma got</b>: Yes, I have. / No, she hasn't."),
+    lxE([["Has Anna got an avatar? – Yes, she has.","Czy Anna ma awatar? – Tak."],["Have your parents got a blog? – No, they haven't.","Czy twoi rodzice mają bloga? – Nie."],["What have you got? – I've got an avatar.","Co masz? – Mam awatar."]]),
+    lxBad("Anna has got an avatar?","<b>Has</b> Anna got an avatar?"),lxBad("Yes, she has got.","Yes, she <b>has</b>."),lxBad("Have Damian got a robot?","<b>Has</b> Damian got a robot?"),
+    lxH("Witamy gości – Welcome!"),`<p>Tak witamy kogoś w domu i przedstawiamy rodzinie:</p>`,
+    lxE([["Alice: Hi Harry. Welcome to my party.","Cześć Harry. Witaj na mojej imprezie."],["Harry: Thanks for inviting me, Alice.","Dzięki za zaproszenie, Alice."],["Alice: Harry, this is my dad.","Harry, to mój tata."],["Harry: Hello Mr Green. It's nice to meet you.","Dzień dobry, panie Green. Miło pana poznać."],
+      ["Mr Green: Hello Harry. It's nice to meet you, too.","Cześć Harry. Mnie również miło cię poznać."],["Alice: Come and meet my brother.","Chodź poznać mojego brata."],["Harry: OK, that sounds good.","Dobrze, brzmi świetnie."]]),
+    lxT(["Real English","Znaczy"],[["<b>What's wrong?</b>","Co się stało?"],["<b>No way!</b>","No coś ty! / Niemożliwe!"]]),
+    lxBad("Thanks for invite me.","Thanks for <b>inviting</b> me."),lxBad("It's nice meet you.","It's nice <b>to meet</b> you."),
+    lxH("Czytanki z rozdziału"),
+    lxE([["🎁 I haven't got a present.","Robbie jest smutny: ma urodziny i nie ma prezentu. Przyjaciele dają mu deskorolkę – No way! Thank you!"],
+      ["🇺🇸 Bruce – Washington D.C.","Ma dwóch braci i siostrę. Wszyscy mają włosy blond i są fanami komiksów."],
+      ["🇦🇺 Luke – Sydney","Jest na plaży z tatą i dziadkiem. Rugby jest tam popularne. Dziadek jest z Polski i jest śpiewakiem operowym (opera singer)."],
+      ["🇬🇧 Eliza – London","Jej rodzice mają szkołę tańca i grają w teledyskach. Cała rodzina ciągle tańczy!"],
+      ["🦸 The Fantastic-Ns","Mama Nova – długie niebieskie włosy. Tata Nick – wysoki, zielone włosy, bardzo silny. Neo (6 lat) – sterczące rude włosy i dużo ptaków. Nela (14 lat) – falowane włosy blond, bardzo mądra."],
+      ["👯 Twins","Jedna trzecia bliźniąt jest identyczna – te same włosy, kolor oczu i twarz. 40% bliźniąt w dzieciństwie mówi do siebie własnym językiem!"]]),
+    lxTip("Guess what?! Stolicą Australii <b>nie jest</b> Sydney, tylko <b>Canberra</b>. Biały Dom (the White House) jest w Waszyngtonie, a Londyn słynie z musicali – West End ma 39 teatrów."),
+    lxT(["Słowo","Znaczy"],FF_GLOSS.map(x=>[`<b>${x[0]}</b>`,x[1]]))];}},
 ];
 // „Przeczytałem, rozumiem”: quiz otwiera się dopiero po potwierdzeniu lekcji na jej końcu. PREFS.lxOk = klucze en:<lekcja>, his:<opowiastka>, nat:<lekcja>
 // (w PREFS, więc idzie z synchronizacją konta). Rodzic ma wszystko otwarte. Cele od rodzica (exRun) i „Dokończ” nie są blokowane.
@@ -4989,7 +5181,7 @@ $("enl-list").addEventListener("click",e=>{const b=e.target.closest("[data-lx]")
 document.addEventListener("click",e=>{const b=e.target.closest("[data-okk]");if(!b) return;const k=b.dataset.okk,s=k.split(":")[0];okSet(k);sfx("cheer");
   if(s==="en"&&LXC) $("lx-end").innerHTML=lxEnd(LXC);else if(s==="his"&&HISC) $("his-end").innerHTML=hisEnd(HISC);else if(s==="mat"&&MKC) $("mk-end").innerHTML=mkEnd(MKC);else if(s==="nat"&&NATC) $("nat-end").innerHTML=natEnd(NATC);
   toast(s==="nat"?"Super, lekcja zaliczona ✓":"🔓 Quiz odblokowany!");});
-$("enlv-body").addEventListener("click",e=>{if(!e.target.closest("#lx-quiz")||!LXC) return;if(LXC.quiz==="tobe") go("ent"); else if(LXC.quiz==="slowka"||LXC.quiz==="zdania"){ENM=LXC.quiz;go("enset");} else if(LXC.quiz==="czas") go("enh"); else if(LXC.quiz==="whose") go("enw"); else if(LXC.quiz==="things") go("enr"); else a1Start(LXC.quiz);});
+$("enlv-body").addEventListener("click",e=>{if(!e.target.closest("#lx-quiz")||!LXC) return;if(LXC.quiz==="tobe") go("ent"); else if(LXC.quiz==="slowka"||LXC.quiz==="zdania"){ENM=LXC.quiz;go("enset");} else if(LXC.quiz==="czas") go("enh"); else if(LXC.quiz==="whose") go("enw"); else if(LXC.quiz==="things") go("enr"); else if(LXC.quiz==="family") go("enf"); else a1Start(LXC.quiz);});
 // na ekranie każdego quizu: przycisk do lekcji z tymi zasadami
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lxgo]");if(!b) return;lxOpen(b.dataset.lxgo==="enset"?ENM:b.dataset.lxgo);});
 $("en-t-learn").addEventListener("click",()=>go("enl"));
@@ -6460,7 +6652,7 @@ const CUP_CATS=[
   {id:"mat+",subj:"mat",name:"Dodawanie",base:100},{id:"mat−",subj:"mat",name:"Odejmowanie",base:100},{id:"mat-kart",subj:"mat",name:"Kartkówka: duże liczby",base:80},
   {id:"pl-slowka",subj:"pl",name:"Słówka: ó/u, rz/ż, ch/h",base:75},{id:"pl-dyktando",subj:"pl",name:"Dyktanda",base:75},
   {id:"pl-znaczenia",subj:"pl",name:"Znaczenie słów",base:100},
-  {id:"en-tobe",subj:"en",name:"To be",base:50},{id:"en-slowka",subj:"en",name:"Słówka angielskie",base:75},{id:"en-zdania",subj:"en",name:"Zdania",base:100},{id:"en-a1",subj:"en",name:"Podstawy A1",base:60},{id:"en-czas",subj:"en",name:"Godziny",base:60},{id:"en-whose",subj:"en",name:"Czyje to?",base:60},{id:"en-things",subj:"en",name:"Our things",base:60},
+  {id:"en-tobe",subj:"en",name:"To be",base:50},{id:"en-slowka",subj:"en",name:"Słówka angielskie",base:75},{id:"en-zdania",subj:"en",name:"Zdania",base:100},{id:"en-a1",subj:"en",name:"Podstawy A1",base:60},{id:"en-czas",subj:"en",name:"Godziny",base:60},{id:"en-whose",subj:"en",name:"Czyje to?",base:60},{id:"en-things",subj:"en",name:"Our things",base:60},{id:"en-family",subj:"en",name:"Family and friends",base:60},
   {id:"zd",subj:"zd",name:"Edukacja zdrowotna",base:60},{id:"his",subj:"his",name:"Historia",base:40},{id:"nat",subj:"nat",name:"Przyroda",base:40},
   {id:"sz-nauka",subj:"sz",name:"Samouczek szachowy",base:15},{id:"sz-zadania",subj:"sz",name:"Zadania szachowe",base:40},{id:"sz-gra",subj:"sz",name:"Partie z komputerem",base:20},
   {id:"lg-blockout",subj:"lg",name:"Block Out",base:40},{id:"lg-mosty",subj:"lg",name:"Mosty",base:25},{id:"lg-trojki",subj:"lg",name:"Trójki",base:30},{id:"lg-flow",subj:"lg",name:"Flow",base:40}
@@ -6622,7 +6814,7 @@ function ptsW(s,r){
     const w=WORDS.find(x=>x.full===r.t);return w&&w.desc?3:2;
   }
   if(sj==="en"){
-    if(m==="a1"||m==="czas"||m==="whose"||m==="things") return (r.c||"").split(" ").length>=3?2:1; // całe zdanie 2, wybór formy 1
+    if(m==="a1"||m==="czas"||m==="whose"||m==="things"||m==="family") return (r.c||"").split(" ").length>=3?2:1; // całe zdanie 2, wybór formy 1
     if(m==="slowka"){const x=ENW.find(y=>y.en===r.c&&y.pl===r.t||y.en===r.t&&y.pl===r.c);return (x&&x.lvl==="a2"?2:1)+(x&&r.c===x.en?1:0);}
     if(m==="zdania"){const x=ENS.find(y=>y.en===r.c||y.en===r.t);return (x&&x.lvl==="a2"?5:3)+(x&&r.c===x.en?1:0);}
     return /[?.]$/.test(r.c||"")?2:1; // To be: pytania i krótkie odpowiedzi 2, odmiana i am/is/are 1
@@ -6812,7 +7004,7 @@ const MODS=[
     {k:"mat-muldiv",name:"Mnożenie i dzielenie",sub:"30 działań do 100"},{k:"mat-addsub",name:"Dodawanie i odejmowanie",sub:"do 1000"},
     {k:"mat-tens",name:"Pełne dziesiątki",sub:"np. 40 × 30"},{k:"mat-hard",name:"Poćwicz trudne",sub:"działania z błędami"},{k:"mat-own",name:"Ułóż własne",sub:"własne działania i zakresy"}]},
   {g:"Polski",items:[{k:"pl-slowka",name:"Słówka",sub:"ó/u, rz/ż, ch/h"},{k:"pl-dyktando",name:"Dyktanda",sub:"cały tekst z lukami"},{k:"pl-znaczenia",name:"Znaczenie słów",sub:"quiz i słowo dnia"}]},
-  {g:"Angielski",items:[{k:"en-tobe",name:"To be",sub:"am, is, are"},{k:"en-slowka",name:"Słówka",sub:"A1 i A2 w tematach"},{k:"en-zdania",name:"Zdania",sub:"tłumaczenie całych zdań"},{k:"en-nauka",nw:1,name:"Nauka",sub:"lekcje z wyjaśnieniem zasad"},{k:"en-a1",nw:1,name:"Podstawy A1",sub:"skróty isn't, haven't, can't i inne tematy"},{k:"en-czas",nw:1,name:"Godziny",sub:"What time is it? o'clock, past / to, a.m. i p.m."},{k:"en-whose",nw:1,name:"Czyje to?",sub:"Whose…? my, his, her, their, imię + 's"},{k:"en-things",nw:1,name:"Our things",sub:"rzeczy, meble, in / on / under, this / these, ceny, recykling"}]},
+  {g:"Angielski",items:[{k:"en-tobe",name:"To be",sub:"am, is, are"},{k:"en-slowka",name:"Słówka",sub:"A1 i A2 w tematach"},{k:"en-zdania",name:"Zdania",sub:"tłumaczenie całych zdań"},{k:"en-nauka",nw:1,name:"Nauka",sub:"lekcje z wyjaśnieniem zasad"},{k:"en-a1",nw:1,name:"Podstawy A1",sub:"skróty isn't, haven't, can't i inne tematy"},{k:"en-czas",nw:1,name:"Godziny",sub:"What time is it? o'clock, past / to, a.m. i p.m."},{k:"en-whose",nw:1,name:"Czyje to?",sub:"Whose…? my, his, her, their, imię + 's"},{k:"en-things",nw:1,name:"Our things",sub:"rzeczy, meble, in / on / under, this / these, ceny, recykling"},{k:"en-family",nw:1,name:"Family and friends",sub:"twarz, włosy, rodzina, have got, Have you got…?, witanie gości"}]},
   {g:"Edukacja zdrowotna",items:[{k:"zd-spr",name:"Sprawdzian 29.10",sub:"wszystkie tematy"},{k:"zd-wartosc",name:"Zdrowie jako wartość",sub:"definicja i wymiary zdrowia"},
     {k:"zd-styl",name:"Zdrowy styl życia",sub:"mierniki zdrowia, hartowanie"},{k:"zd-cialo",name:"Moje ciało się zmienia",sub:"dojrzewanie, higiena, żelazo"},
     {k:"zd-zach",name:"Zachowania chroniące i ryzykowne",sub:"środowisko, zdrowe nawyki"}]},
@@ -6841,7 +7033,7 @@ function applyMods(){
   const show=(id,on)=>{const el=$(id);if(el) el.hidden=!on;};
   show("t-math",subjOn("mat"));if(CUR==="mat") renderMat();show("t-pl",subjOn("pl"));show("t-en",subjOn("en"));
   show("pl-t-w",modOn("pl-slowka"));show("pl-t-d",modOn("pl-dyktando"));show("pl-t-z",modOn("pl-znaczenia"));show("pz-day",modOn("pl-znaczenia"));
-  show("en-t-tobe",modOn("en-tobe"));show("en-t-v",modOn("en-slowka"));show("en-t-z",modOn("en-zdania"));show("en-t-a1",modOn("en-a1"));show("en-t-time",modOn("en-czas"));show("en-t-whose",modOn("en-whose"));show("en-t-things",modOn("en-things"));show("en-t-learn",modOn("en-nauka"));show("mat-t-learn",modOn("mat-nauka"));show("mat-t-kart",modOn("mat-kart"));document.querySelectorAll("#mat .mat-sec").forEach(e=>{e.hidden=!modOn("mat-nauka");});document.querySelectorAll("#en .en-sec").forEach(e=>{e.hidden=!modOn("en-nauka");});
+  show("en-t-tobe",modOn("en-tobe"));show("en-t-v",modOn("en-slowka"));show("en-t-z",modOn("en-zdania"));show("en-t-a1",modOn("en-a1"));show("en-t-time",modOn("en-czas"));show("en-t-whose",modOn("en-whose"));show("en-t-things",modOn("en-things"));show("en-t-family",modOn("en-family"));show("en-t-learn",modOn("en-nauka"));show("mat-t-learn",modOn("mat-nauka"));show("mat-t-kart",modOn("mat-kart"));document.querySelectorAll("#mat .mat-sec").forEach(e=>{e.hidden=!modOn("mat-nauka");});document.querySelectorAll("#en .en-sec").forEach(e=>{e.hidden=!modOn("en-nauka");});
   show("t-zd",subjOn("zd"));show("zd-spr",modOn("zd-spr"));show("zd-tw",ZD_TOPICS.some(t=>modOn("zd-"+t.id)));if(CUR==="zd") renderZd();
   show("t-sz",subjOn("sz"));show("t-lg",subjOn("lg"));show("games-sep",subjOn("sz")||subjOn("lg"));try{lgGuard();}catch(e){}show("t-his",modOn("his"));show("t-nat",modOn("nat"));szGuard();
   {const g=$("t-math").parentElement;g.querySelectorAll(":scope>[data-soon]").forEach(b=>g.appendChild(b));} // kafle „Wkrótce” zawsze na końcu
@@ -9400,7 +9592,7 @@ function gameBegin(){
 }
 // odtworzenie gry z migawki
 const enMakeFor=(c,n)=>c.subj==="mat"?()=>mkQs(c.topic||"all"):c.subj==="his"?()=>hisQs(c.mode):c.subj==="nat"?()=>natQs(c.mode):c.subj==="zd"?(c.mode==="spr"?zdAll:()=>zdTopic(c.mode))
-  :c.mode==="a1"?()=>a1Qs(c.topic||"mix",n):c.mode==="czas"?()=>timeQs(c.topic||"mix",n):c.mode==="whose"?()=>whQs(c.topic||"mix",n):c.mode==="things"?()=>otQs(c.topic||"mix",n):c.mode==="tobe"?()=>enToBeQs(n,c.types||["form"]):()=>enVocabQs(c.mode,{lvl:c.lvl||"a1",dir:c.dir||"mix",topics:c.topics||[],n});
+  :c.mode==="a1"?()=>a1Qs(c.topic||"mix",n):c.mode==="czas"?()=>timeQs(c.topic||"mix",n):c.mode==="whose"?()=>whQs(c.topic||"mix",n):c.mode==="things"?()=>otQs(c.topic||"mix",n):c.mode==="family"?()=>ffQs(c.topic||"mix",n):c.mode==="tobe"?()=>enToBeQs(n,c.types||["form"]):()=>enVocabQs(c.mode,{lvl:c.lvl||"a1",dir:c.dir||"mix",topics:c.topics||[],n});
 function resumeGame(g){
   if(g.type==="pw"){PW={id:g.id,start:g.start,cfg:g.cfg,i:g.i,recs:g.recs,words:g.words.map(f=>WORDS.find(w=>w.full===f)),wrong:[],locked:false,over:false};
     if(PW.words.some(w=>!w)) return false;$("pw-game").hidden=false;$("pw-end").hidden=true;$("pw-end").innerHTML="";go("plw");pwShow();}

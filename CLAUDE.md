@@ -72,6 +72,11 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
     „Lesson 3 – jak to połączyć?” w lekcji: nazwy z dwóch słów `OT_COMP` (water + bottle, cup + board…) i zdanie z klocków (`blk`: The + rzecz + is/are + przyimek + the + mebel);
     w quizie „Połącz wyrazy” / „Która nazwa jest dobra?” (temat poss) i „Połącz w zdanie” z `OT_BT`/`OT_BF`/`OT_BP` (temat where).
     Pytanie może mieć `pic` (HTML/SVG nad treścią w `#enq-clk`, `a1Q` je przenosi): `otPrep(przyimek, "box"|"table")` – kot i pudełko/stół, `otArrow(daleko, emoji, ile)` – strzałka blisko/daleko.
+  - **Family and friends** (rozdział 4 podręcznika; kafel `#en-t-family`, widok `#enf`, hash `#angielski-rodzina`, moduł `en-family`, puchar `en-family`, lekcja `LX` „family”):
+    6 tematów `FF_TOPICS` – twarz i włosy (`FF_FACE`, `FF_HAIR` z grupą długość/kolor/rodzaj, kolejność „long straight black hair”), rodzina (`FF_FAM`, relacje `FF_REL`,
+    zdrobnienia, pary), have got / has got (`FF_S` × `FF_O`, ✓/✗, skróty `FF_CONTR`), pytania Have/Has…? i krótkie odpowiedzi (`FF_Q`, `ffAns`), witanie gości (`FF_MEET`,
+    `FF_REPLY`, `FF_GAP`, What's wrong? / No way!) i czytanki z rozdziału (`FF_READ`: komiks z Robbiem, Bruce/Luke/Eliza, Fantastic-Ns, bliźniaki – fakty z podręcznika).
+    `ffQs` (mix = 18), sesja `cfg:{mode:"family",topic}`, punkty jak A1.
 - **Szachy** (kafel `#t-sz`, widoki `#sz` (3 kafle), `#szl` lekcje, `#szz` ustawienia zadań, `#szo` przeciwnicy, `#szg` jedna szachownica `#szb`;
   hashe `#szachy…`; przedmiot `subj:"sz"`, moduły `sz-nauka` / `sz-zadania` / `sz-gra`). Pliki w `chess/`: `chess.js` (chess.js 1.4.0 ESM, BSD,
   wczytywany `szLoad()` przez `import()`), `puzzles.json` (480 zadań mat w 1/2/3 z bazy Lichess, CC0; skrypt `tools/lichess_puzzles.py`),
