@@ -6,6 +6,10 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
 ## Zasady projektu
 - **Nowa sekcja / kafel = znaczek „nowe”:** dodaj `data-new="rrrr-mm-dd"` (dzień dodania) do kafla; `newBadges()` (z `showView`, także po rysowaniu
   kafli w JS) przez 7 dni dokleja ukośny pasek `.nowe` w prawym górnym rogu i oznacza kafel `.has-new`. Nowość w środku pokazuje się na każdym kaflu nadrzędnym aż do startu: `NEW_TREE` (id kafla → id kafli w środku), `newDate(id)` bierze najnowszą datę z włączonych (nieukrytych) kafli – przy nowej sekcji dopisz jej kafel do `NEW_TREE`. Znaki wodne `.wm` są zawsze w lewym górnym rogu (prawy róg jest na znaczek); ramka wyniku `.mt-last` stoi nad tytułem, nie w rogu.
+- **Każda nowa sekcja czeka na decyzję rodzica:** w `MODS` dopisz `{k,name,sub,ask:"rrrr-mm-dd",open:()=>go("widok")}` (bez `nw`). Dopóki rodzic nie włączy jej w „Co widzi dziecko”, dziecko i gość jej nie widzą;
+  rodzic sam widzi wszystkie. `mods[k]`: brak = czeka, `true` = widoczna, `false` = ukryta. Sekcja tylko dla jednego dziecka = włączona tylko u niego. Kafel oznacz `data-mod="<k>"`, ekran `data-vmod="<k>"`
+  (`modGuard` wyrzuca z ekranu po wyłączeniu), a lekcję / opowiastkę / sprawdzian (`NAT`, `HIS`, `LX`, `NAT_SPR`) polem `mod:"<k>"` (w `NAT`/`HIS`/`NAT_SPR` też `new`, w `LX` `nw`) – data znaczka „nowe” liczy się tylko z widocznych.
+  `k` zaczyna się od przedmiotu (`en-…`, `nat-…`). Kategoria pucharu o tym samym id pokazuje się tylko dziecku, które widzi sekcję. Repozytorium i strona są publiczne: żadnych imion dzieci ani prywatnych danych w treści.
 - **Każdy quiz ma swoją lekcję** w Angielski › Nauka (`LX`) – nowy quiz = nowa lekcja z zasadami, które sprawdza.
 - **Quiz dopiero po lekcji:** na końcu lekcji przycisk „✅ Przeczytałem, rozumiem” (`okEnd`, `[data-okk]`) zapisuje `PREFS.lxOk` (`en:<lekcja>`, `his:<opowiastka>`, `nat:<lekcja>`; synchronizuje się z kontem).
   Do tego czasu kafle quizów mają kłódkę (`.lxl`, `LOCK_TXT`), a dotknięcie otwiera lekcję (`lxNeed`, `lxNeedAll` dla „Wszystko na raz”, Sprawdzian z historii po wszystkich opowiastkach).
@@ -250,14 +254,14 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
   teksty edytora), `rlR(s)`, `szLimitToday(s)`, `szBonus(s)`, `szLeft(s)`, `szGateOk(s)`; edytor `#szrules` z `SZR.sec` (przycisk „Zasady łamigłówek”
   na ekranie `#lg`). Limit liczy rozpoczęte poziomy (`lgPlayedToday`, licznik `henriksen-lgdzien`); `lgLimCard`, `lgGuard` (z `applyMods`).
 - **Historia** (kafel `#t-his` – już nie „Wkrótce”, widoki `#his` lista, `#hisv` opowiastka; hashe `#historia`, `#historia-opowiastka`; przedmiot `subj:"his"`,
-  moduł `his` (cała Historia), puchar `his`, ligi `LIG_CATS.his`). Klasa 4, semestr 1 („Wczoraj i dziś”, Nowa Era): rozdział 1 „Z historią na Ty” (źródła,
+  moduły `his-<rozdział>`, puchar `his`, ligi `LIG_CATS.his`). Klasa 4, semestr 1 („Wczoraj i dziś”, Nowa Era): rozdział 1 „Z historią na Ty” (źródła,
   czas i wieki, mapa i plan, rodzina, mała i wielka ojczyzna z symbolami) i rozdział 2 „Pierwsi Piastowie” (legenda o Lechu, Mieszko I i 966, Bolesław Chrobry, 1000, 1025).
   „Duża ojczyzna – Polska” (`polska`, rozdział 1; podręcznik 2.4, odpowiedź ustna 10.12): naród i państwo, sąsiedzi, symbole, hymn (cały tekst), święta, patriotyzm,
   miejsca pamięci; 30 pytań (też z zeszytu ćwiczeń). Bez nagrania (`aud:false` – „Posłuchaj” od razu czyta lektor telefonu, bez sprawdzania pliku, więc iPhone nie gubi dotknięcia). Opowiastka może mieć `new` (data znaczka „nowe”, inaczej `HIS_NEW`) i `boxes:[{t,html?,ul?}]` – dodatkowe ramki pod „Zapamiętaj”.
   Opowiastki `HIS` `{id,ch,name,ic,tone,story:[akapity HTML],keep:[zapamiętaj],qs}` – fakty sprawdzone, nowe dopisuj tylko pewne. Pod opowiastką „Sprawdź się”
   (quiz `enStart` z `cfg.subj:"his", mode:id`), na dole „Sprawdzian z historii” (`mode:"spr"`, wszystkie pytania). „🎧 Posłuchaj”: najpierw nagranie
   `history/audio/<id>.m4a` (ElevenLabs – teksty w `tools/historia_nagrania.md`), bez niego lektor telefonu (`speechSynthesis`, pl-PL). Przeczytane: `henriksen-historia-czytane`.
-- **Przyroda** (kafel `#t-nat` – już nie „Wkrótce”, widoki `#nat` lista, `#natv` lekcja; hashe `#przyroda`, `#przyroda-lekcja`; moduł `nat`):
+- **Przyroda** (kafel `#t-nat` – już nie „Wkrótce”, widoki `#nat` lista, `#natv` lekcja; hashe `#przyroda`, `#przyroda-lekcja`; moduły `nat-<rozdział>`):
   Nauka według podręcznika „Odkrywam przyrodę 4” (Nowa Era, nowa podstawa) – rozdziały i tytuły lekcji jak w spisie treści (`NAT_CH`; rozdział bez lekcji pokazuje
   tytuły jako „wkrótce”). Gotowe wszystkie rozdziały I–VIII (40 lekcji `NAT` `{id,ch,name,ic,tone,story,keep,fun?}`; listy „wkrótce” w `NAT_CH` już nieużywane). Lekcja: opis, „📌 Zapamiętaj”,
   „🤩 Ciekawostka”, opcjonalnie `more` („📒 Z zeszytu ćwiczeń”, poza nagraniem), „Następna lekcja”. Lekcja z `qs` (jak w Historii) ma quiz po „rozumiem”
@@ -344,9 +348,13 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
 - **Instrukcje (`#help`, `#pomoc`):** wszystkie instrukcje w jednym miejscu, zwijane (konto rodzica, telefon dziecka, PIN, ekran początkowy,
   wyniki dziecka, puchary i progi, punkty, ligi); przycisk na starcie, a `openHelp(id)` otwiera konkretną (np. z ekranu Ligi).
 - **Co widzi dziecko (`#kidcfg`, kafel rodzica na górze startu):** rodzic włącza i wyłącza moduły dziecka (`MODS`: każdy przedmiot
-  ma własną sekcję; Historia `his` i Przyroda `nat` mają przełącznik, choć są „Wkrótce”; „Inne” (`always`, zawsze rozwinięte)
+  ma własną sekcję; „Inne” (`always`, zawsze rozwinięte)
   to tylko paski z dołu startu: `stats`, `cups`, `lig`, `help`;
   dawne `mods.soon:false` wyłącza obie). Moduł dodany później ma w `MODS` znacznik `nw`: bez zapisu u dziecka jest wyłączony, gdy rodzic wyłączył wszystkie starsze moduły przedmiotu (`MOD_OLD` w `modOn`) – inaczej nowy kafel „otwierałby” wyłączony przedmiot; włączenie zapisuje `true`. Zapis w `PREFS.mods` dziecka (klucz w `PARENT_KEYS`),
+  Przyroda i Historia mają moduł na rozdział (`nat-<rozdział>`, `his-<rozdział>`; `natVis`, `hisVis`, `natL`) – sprawdziany biorą tylko widoczne lekcje. Dawne `mods.mat/his/nat/soon` rozwija `modsNorm`, a `modsOut` zapisuje `nat`/`his` = `false`, gdy cały przedmiot jest wyłączony (dla starszej wersji aplikacji).
+  Zapis zawsze przez `kidModsSave(dziecko, zmiany)`: świeże ustawienia + tylko zmienione moduły, więc dwoje rodziców się nie nadpisuje.
+  **Nowe sekcje** (`ask`) są w tym samym widoku, na górze swojego przedmiotu (rozwinięty od razu): znaczek „Tylko dla: <imię>”, przełącznik i podgląd `open`. „Zapisz” = decyzja (niewłączona → `false`).
+  O sekcjach bez decyzji mówi podpis kafla „Co widzi dziecko” i licznik przy imieniu (`loadAsk`, `nmWait(dziecko)`, `nmBar`) – przez 7 dni od daty `ask` (`askNew`), potem sekcja zostaje na liście bez „nowe”, nadal wyłączona.
   `applyMods()` ukrywa kafle; przedmiot znika, gdy wszystkie jego moduły są wyłączone. `subj._on` w podsumowaniu lig wyklucza
   dziecko z rankingu przedmiotu, którego nie ma.
 - **Cele od rodzica (`#ptask`, `#zadania`, pasek rodzica „Cele dla dziecka”, zakładki `#pt-tabs` Cele / Pakiety / Ćwiczenia, `PTT`):**

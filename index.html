@@ -558,7 +558,7 @@ h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .lx-bad{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}.lx-bad span:first-child{color:#e03131}.lx-bad span:last-child{color:#2b8a3e}
 .tile.en-t4{background:linear-gradient(135deg,#f76707,#9c36b5)}.tile.en-t6{background:linear-gradient(135deg,#1c7ed6,#c2255c)}.tile.en-t7{background:linear-gradient(135deg,#7048e8,#0ca678)}.tile.en-t8{background:linear-gradient(135deg,#e8590c,#2b8a3e)}.tile.en-t9{background:linear-gradient(135deg,#1c7ed6,#f08c00)}
 .lx-clk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.lx-clk>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.82rem}.lx-clk span{color:var(--muted);font-weight:700}
-#ena-mix .wm,#enh-mix .wm,#en-t-learn .wm{font-size:2.9rem}
+#ena-mix .wm,#enh-mix .wm,#enf-mix .wm,#en-t-learn .wm{font-size:2.9rem}
 .en-clk{display:flex;justify-content:center;margin:2px 0 6px}.en-clk[hidden]{display:none}
 .tile.mk-t{background:linear-gradient(135deg,#e64980,#5f3dc4)}
 .tile.en-t2{background:linear-gradient(135deg,#15aabf,#0b5563)}.tile.en-t3{background:linear-gradient(135deg,#40c057,#2b6b2f)}
@@ -676,6 +676,9 @@ h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .kc-phone{position:relative;overflow:hidden;width:60%;margin:0 auto;border:3px solid var(--line);border-radius:22px;background:var(--bg);padding:8px;box-sizing:content-box}
 .kc-inner{width:200%;transform:scale(.5);transform-origin:top left;display:flex;flex-direction:column;gap:12px;pointer-events:none}
 .kc-inner button:disabled{opacity:1}
+.kc-bar.has-ask{border-color:#e8590c}
+.kc-ask{border-left:5px solid #e8590c}.kc-ask .row{width:100%;border:0}.kc-for{align-self:flex-start;background:#e8590c;color:#fff;border-radius:8px;padding:2px 8px;font-weight:800;font-size:.74rem;margin-bottom:3px}
+.kc-peek{background:none;border:0;color:var(--accent);font:inherit;font-weight:800;font-size:.86rem;min-height:44px;padding:0 14px 6px;cursor:pointer;text-align:left}
 .matsi{background:linear-gradient(135deg,#5c7cfa,#3b2bb5)!important}
 .tile.mt{background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 75%,#fff),color-mix(in srgb,var(--gc) 80%,#000))}
 .tile.mt.own-t{background:transparent;border:2px dashed var(--line);color:var(--fg);box-shadow:none}.tile.own-t .wm{color:var(--line)}
@@ -1057,7 +1060,7 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
     <span class="st"><b>Prośby o zgodę</b><small id="t-req-s"></small></span>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--muted)"><path d="M9 5l7 7-7 7"/></svg></button>
   <button type="button" class="sbar kc-bar" id="t-kidcfg" hidden><span class="si kcsi" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-    <span class="st"><b>Co widzi dziecko</b><small>Wybierz przedmioty i moduły dla dziecka</small></span>
+    <span class="st"><b>Co widzi dziecko</b><small id="t-kidcfg-s">Wybierz przedmioty i moduły dla dziecka</small></span>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--muted)"><path d="M9 5l7 7-7 7"/></svg></button>
   <button type="button" class="sbar kc-bar" id="t-ptask" hidden><span class="si tasksi" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span>
     <span class="st"><b>Cele dla dziecka</b><small id="t-ptask-s">Ćwiczenia, pakiety i nagroda z prawdziwego życia</small></span>
@@ -1478,7 +1481,7 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <button type="button" class="tile en pl-t en-t6" id="en-t-time" data-new="2026-11-10"><span class="wm" aria-hidden="true">3:15</span><span class="tt">Godziny</span><small>What time is it? o'clock, half past, a.m. i p.m.</small></button>
   <button type="button" class="tile en pl-t en-t7" id="en-t-whose" data-new="2026-11-15"><span class="wm" aria-hidden="true">Whose?</span><span class="tt">Czyje to?</span><small>Whose…? my, his, her, their i Bartek's book</small></button>
   <button type="button" class="tile en pl-t en-t8" id="en-t-things" data-new="2026-11-30"><span class="wm" aria-hidden="true">🎸 £</span><span class="tt">Our things</span><small>Rozdział 3: rzeczy i meble, in / on / under, this · these, How much is it?, recykling</small></button>
-  <button type="button" class="tile en pl-t en-t9" id="en-t-family" data-new="2026-12-21"><span class="wm" aria-hidden="true">👨‍👩‍👧</span><span class="tt">Family and friends</span><small>Rozdział 4: twarz i włosy, rodzina, have got / has got, Have you got…?, witanie gości</small></button>
+  <button type="button" class="tile en pl-t en-t9" id="en-t-family" data-new="2026-12-21"><span class="wm" aria-hidden="true">Unit 4</span><span class="tt">Family and friends</span><small>Unit 4: twarz i włosy, rodzina, have got / has got, Have you got…?, witanie gości</small></button>
 </div>
 
 <div class="wrap" id="matl" hidden>
@@ -1568,9 +1571,9 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
 </div>
 
 <div class="wrap" id="enf" hidden>
-  <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Family and friends</h1></header>
-  <button type="button" class="more pmore lx-go" data-lxgo="family"><span><b>📘 Lekcja: Family and friends</b><small>twarz i włosy, rodzina, have got / has got, pytania, witanie gości</small></span></button>
-  <button type="button" class="tile en pl-t en-t9" id="enf-mix"><span class="wm" aria-hidden="true">👨‍👩‍👧</span><span class="tt">Wszystko na raz</span><small id="enf-mix-s"></small></button>
+  <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Unit 4: Family and friends</h1></header>
+  <button type="button" class="more pmore lx-go" data-lxgo="family"><span><b>📘 Lekcja: Unit 4 – Family and friends</b><small>twarz i włosy, rodzina, have got / has got, pytania, witanie gości</small></span></button>
+  <button type="button" class="tile en pl-t en-t9" id="enf-mix"><span class="wm" aria-hidden="true">Unit 4</span><span class="tt">Wszystko na raz</span><small id="enf-mix-s"></small></button>
   <div class="lbl" style="margin-top:12px">Tematy</div>
   <div class="tiles2 mat-tiles" id="enf-topics"></div>
 </div>
@@ -1671,6 +1674,12 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
     <ol><li>Na ekranie PIN-u kliknij <b>Nie pamiętam PIN-u</b>.</li>
       <li>Rodzic loguje dziecko jeszcze raz: kod rodziny, imię i hasło dziecka.</li>
       <li>Dziecko ustawia nowy PIN.</li></ol>
+  </div>
+  <button type="button" class="more lig-help-b hacc" aria-expanded="false" aria-controls="h-acc-4"><span><b>Rodzic: co widzi dziecko i nowe sekcje</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="lig-help" id="h-acc-4" hidden>
+    <ol><li><b>Co widzi dziecko</b> na starcie: wybierz dziecko i włącz albo wyłącz przedmioty, moduły, a w Przyrodzie i Historii także rozdziały. Na końcu <b>Zapisz</b>.</li>
+      <li>Gdy dojdzie nowa sekcja, zobaczysz to na kaflu <b>Co widzi dziecko</b>. W środku, pod przedmiotem, ma pomarańczowy znaczek <b>Tylko dla: imię dziecka</b>. Włącz ją i zapisz – do tego czasu dziecko jej nie widzi.</li>
+      <li>Masz dwoje dzieci? Każde włączasz osobno: wybierz imię na górze. Zdanie możesz zmienić w każdej chwili; wyniki zostają.</li></ol>
   </div>
   <button type="button" class="more lig-help-b hacc" aria-expanded="false" aria-controls="h-acc-3"><span><b>Dodaj aplikację do ekranu początkowego</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="lig-help" id="h-acc-3" hidden>
@@ -2954,7 +2963,7 @@ const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl"
 let CUR="home";
 // znaczek „nowe” po skosie w rogu kafla: przez 7 dni od data-new="rrrr-mm-dd" (dodawaj przy każdej nowej sekcji)
 // kafel nadrzędny dziedziczy najnowszą datę z kafli w środku (aż do ekranu startowego); ukryte (wyłączone przez rodzica) się nie liczą
-const NEW_TREE={"t-math":["mat-t-kart","mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things","en-t-family"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"]};
+const NEW_TREE={"t-math":["mat-t-kart","mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things","en-t-family"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"],"t-his":[]};
 function newDate(id){const el=$(id);if(!el||el.hidden) return "";const own=el.dataset.own??(el.dataset.own=el.dataset.new||"");
   return [own,...(NEW_TREE[id]||[]).map(newDate)].reduce((a,b)=>b>a?b:a,"");}
 function newBadges(){const now=Date.now();Object.keys(NEW_TREE).forEach(id=>{const el=$(id);if(!el) return;const d=newDate(id);if(d) el.dataset.new=d; else delete el.dataset.new;
@@ -2978,7 +2987,7 @@ function go(v){
   showView(v);
 }
 addEventListener("popstate",()=>{const v=Object.keys(HASH).find(k=>HASH[k]&&HASH[k]===location.hash)||"home";
-  showView(v==="play"&&!ACTIVE?"home":v==="plw"&&!PW?"plws":v==="pldt"&&!PD?"pld":v==="plz"&&!PZ?"plzs":v==="enq"&&!EN?"en":v==="enset"&&!ENM?"en":v==="szg"&&!SZ?"sz":v==="lgg"&&!BO?"lgb":v==="lgs"&&!BR?"lgm":v==="lgt"&&!TH?"lg":v==="lgfg"&&!FL?"lgf":v==="enlv"&&!LXC?"enl":v==="matlv"&&!MXC?"matl":v==="matkv"&&!MKC?"matk":v==="hisv"&&!HISC?"his":v==="natv"&&!NATC?"nat":v);});
+  showView(v==="play"&&!ACTIVE?"home":v==="plw"&&!PW?"plws":v==="pldt"&&!PD?"pld":v==="plz"&&!PZ?"plzs":v==="enq"&&!EN?"en":v==="enset"&&!ENM?"en":v==="szg"&&!SZ?"sz":v==="lgg"&&!BO?"lgb":v==="lgs"&&!BR?"lgm":v==="lgt"&&!TH?"lg":v==="lgfg"&&!FL?"lgf":v==="enlv"&&!LXC?"enl":v==="matlv"&&!MXC?"matl":v==="matkv"&&!MKC?"matk":v==="hisv"&&!HISC?"his":v==="natv"&&!NATC?"nat":v);modGuard();});
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{if(location.hash) history.back(); else showView("home");}));
 // logo aplikacji obok „wstecz” w nagłówku każdego ekranu: od razu na stronę główną (rozpoczęte gry zostają do dokończenia)
 document.querySelectorAll("header [data-back]").forEach(b=>{const h=document.createElement("button");h.type="button";h.className="home-btn";h.setAttribute("aria-label","Strona główna");
@@ -4851,7 +4860,7 @@ const FF_READ=[["Who's got two brothers and a sister?","Bruce",["Luke","Eliza","
   ["When they're children, 40% of twins ___.","speak a special language",["wear glasses","like pizza","live in the USA"],"40% of twins speak a special language when they are together."]];
 const FF_GLOSS=[["be famous for","słynąć z"],["capital","stolica"],["opera singer","śpiewak operowy"],["twins","bliźniaki"],["identical","identyczne"],["present","prezent"],["birthday","urodziny"],["clever","mądry"],["strong","silny"],["kind","miły"]];
 const FF_TOPICS=[
-  {id:"face",name:"Face and hair – twarz i włosy",ic:"👀",tone:"#f08c00",gen:[...otVocab(FF_FACE).slice(0,4),
+  {id:"face",name:"Twarz i włosy",ic:"👀",tone:"#f08c00",gen:[...otVocab(FF_FACE).slice(0,4),
     ()=>{const x=a1R(FF_HAIR);return {lab:"Po polsku",q:`${x[0]} hair`,c:`${x[1]} włosy`,bad:shuffle(FF_HAIR.filter(y=>y!==x).map(y=>`${y[1]} włosy`)),why:`${x[0]} = ${x[1]}.`};},
     ()=>{const x=a1R(FF_HAIR);return {lab:"Po angielsku",q:`${x[1]} włosy`,c:x[0],bad:shuffle(FF_HAIR.filter(y=>y!==x).map(y=>y[0])),why:`${x[1]} = ${x[0]}.`};},
     ()=>{const g=a1R(["l","c","t"]),x=a1R(FF_HAIR.filter(y=>y[2]===g));return {lab:"Które słowo pasuje?",q:`${FF_HG[g]}: ${FF_HAIR.filter(y=>y[2]===g&&y!==x).slice(0,2).map(y=>y[0]).join(", ")}, ___`,c:x[0],bad:shuffle(FF_HAIR.filter(y=>y[2]!==g).map(y=>y[0])),why:`${x[0]} to ${FF_HG[g].split("– ")[1]} włosów.`};},
@@ -4861,7 +4870,7 @@ const FF_TOPICS=[
     ()=>a1R([{lab:"Uzupełnij",q:"My rabbit has got funny long ___.",c:"ears",bad:["eyes","teeth","noses"],why:"ears = uszy – królik ma długie uszy."},{lab:"Uzupełnij",q:"Jo's hair isn't straight. It's ___.",c:"curly",bad:["long","dark","short"],why:"Nie proste → kręcone: curly."},
       {lab:"Uzupełnij",q:"Anna's hair is dark, but her sister's hair is different. It's ___!",c:"blonde",bad:["dark","long","spiky"],why:"Przeciwieństwo dark (ciemne) → blonde (blond)."},{lab:"Uzupełnij",q:"My hair isn't straight or curly. It's ___.",c:"wavy",bad:["spiky","long","red"],why:"Ani proste, ani kręcone → falowane: wavy."},
       {lab:"Uzupełnij",q:"My ___ are purple now because of this juice!",c:"teeth",bad:["ears","nose","hair"],why:"teeth = zęby – od soku zrobiły się fioletowe."},{lab:"Uzupełnij",q:"Your hair is very short. It's dark and ___!",c:"spiky",bad:["long","wavy","blonde"],why:"spiky = sterczące (jak u jeża)."}])]},
-  {id:"fam",name:"Family – rodzina",ic:"👨‍👩‍👧",tone:"#1c7ed6",gen:[
+  {id:"fam",name:"Rodzina",ic:"👨‍👩‍👧",tone:"#1c7ed6",gen:[
     ()=>{const x=a1R(FF_FAM);return {lab:"Po polsku",q:x[0],c:x[1],bad:shuffle(FF_FAM.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}.`};},
     ()=>{const x=a1R(FF_FAM);return {lab:"Po angielsku",q:x[1],c:x[0],bad:shuffle(FF_FAM.filter(y=>y!==x).map(y=>y[0])),why:`${x[1]} = ${x[0]}.`};},
     ()=>{const x=a1R(FF_REL);return {lab:"Kto to?",q:x[0],c:x[1],bad:shuffle(FF_FAMW.filter(w=>w!==x[1])),why:x[0].replace("___",x[1])};},
@@ -4871,7 +4880,7 @@ const FF_TOPICS=[
     ()=>a1R([{lab:"Uzupełnij",q:"Toby is Mara's grandad. Mara is his ___.",c:"granddaughter",bad:["grandmother","aunt","cousin"],why:"granddaughter = wnuczka (córka twojego dziecka)."},
       {lab:"Uzupełnij",q:"I haven't got brothers or sisters. I'm an ___.",c:"only child",bad:["only brother","one child","only sister"],why:"only child = jedynak / jedynaczka."},
       {lab:"Uzupełnij",q:"My ___ is my favourite person in my family. He's my mother's brother.",c:"uncle",bad:["aunt","cousin","grandad"],why:"Brat mamy = uncle (wujek)."}])]},
-  {id:"have",name:"have got / has got",ic:"has got",tone:"#2b8a3e",gen:[
+  {id:"have",name:"have got",ic:"has got",tone:"#2b8a3e",gen:[
     ()=>{const s=a1R(FF_S),o=a1R(FF_O),neg=Math.random()<.4,c=ffHave(s[1],neg);
       return {lab:neg?"✗ – nie ma":"✓ – ma",q:`${s[0]} ___ ${o}. (${neg?"✗":"✓"})`,c,bad:shuffle([ffHave(!s[1],neg),ffHave(s[1],!neg),(s[0]==="I"?"am":s[1]?"is":"are")+(neg?"n't got":" got")]),
         why:`${s[0]} → ${s[1]?"has (he, she, it, jedna osoba)":"have (I, you, we, they, wiele osób)"}${neg?" + n't got = nie ma":" got = ma"}.`};},
@@ -4885,7 +4894,7 @@ const FF_TOPICS=[
     ()=>a1R([{lab:"Uzupełnij",q:"Mickey: 'We ___ lots of homework!'",c:"'ve got",bad:["'s got","has got","are got"],why:"We → have got → We've got."},{lab:"Uzupełnij",q:"Robbie ___ long, green hair.",c:"'s got",bad:["'ve got","have got","is"],why:"Robbie (on) → has got → Robbie's got."},
       {lab:"Uzupełnij",q:"Ana's grandparents ___ a robot. (✗)",c:"haven't got",bad:["hasn't got","have got","isn't got"],why:"grandparents = oni → haven't got."},{lab:"Uzupełnij",q:"Mrs Brown ___ pink hair in her film. (✓)",c:"has got",bad:["have got","hasn't got","is got"],why:"Mrs Brown (ona) → has got."},
       {lab:"Uzupełnij",q:"I haven't got blue eyes. I ___ black eyes!",c:"'ve got",bad:["'s got","haven't got","am got"],why:"I → I've got."}])]},
-  {id:"ask",name:"Have you got…? – pytania",ic:"?",tone:"#7048e8",gen:[
+  {id:"ask",name:"Have you got…?",ic:"?",tone:"#7048e8",gen:[
     ()=>{const s=a1R(FF_Q),o=a1R(FF_QO);return {lab:"Have czy Has?",q:`___ ${s[0]} got ${o}?`,c:s[1]?"Has":"Have",bad:s[1]?["Have","Is","Does"]:["Has","Are","Do"],why:`${s[0]} → ${s[1]?"Has":"Have"} na początku pytania.`};},
     ()=>{const s=a1R(FF_Q),o=a1R(FF_QO),yes=Math.random()<.5,c=ffAns(s,yes),p=s[2],h=p!=="I"&&s[1],v=p==="I"?"am":s[1]?"is":"are",
         Y=yes?"Yes":"No",hv=yes?(h?"has":"have"):(h?"hasn't":"haven't"),wv=yes?(h?"have":"has"):(h?"haven't":"hasn't");
@@ -4899,13 +4908,13 @@ const FF_TOPICS=[
     ()=>a1R([{lab:"Uzupełnij",q:"Have you got a hat? – Yes, I ___.",c:"have",bad:["has","have got","am"],why:"Krótka odpowiedź: Yes, I have."},{lab:"Uzupełnij",q:"Has Robbie got a phone? – Yes, he ___.",c:"has",bad:["have","is","has got"],why:"He → Yes, he has."},
       {lab:"Uzupełnij",q:"Has your English teacher got a skateboard? – No, ___.",c:"he hasn't",bad:["he haven't","he isn't","he hasn't got"],why:"No, he hasn't. – bez got."},{lab:"Uzupełnij",q:"Have your friends got any pets? – No, ___.",c:"they haven't",bad:["they hasn't","they aren't","they don't"],why:"friends = they → No, they haven't."},
       {lab:"Uzupełnij",q:"What ___ you got?",c:"have",bad:["has","are","do"],why:"What have you got? = Co masz?"}])]},
-  {id:"meet",name:"Welcome! – witanie gości",ic:"👋",tone:"#e8590c",gen:[
+  {id:"meet",name:"Witanie gości",ic:"👋",tone:"#e8590c",gen:[
     ()=>{const x=a1R(FF_MEET);return {lab:"Co to znaczy?",q:x[0],c:x[1],bad:shuffle(FF_MEET.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}`};},
     ()=>{const x=a1R(FF_REPLY);return {lab:"Co odpowiesz?",q:x[0],c:x[1],bad:shuffle(FF_REPLY.filter(y=>y!==x&&y[1]!==x[1]).map(y=>y[1])),why:`${x[0]} → ${x[1]}`};},
     ()=>{const x=a1R(FF_GAP);return {lab:"Uzupełnij",q:x[0],c:x[1],bad:x[2],why:x[3]};},
     ()=>{const x=a1R(FF_GAP);return {lab:"Uzupełnij",q:x[0],c:x[1],bad:x[2],why:x[3]};},
     ()=>{const x=a1R(FF_MEETPL);return {lab:"Przetłumacz",q:x[0],c:x[1],bad:shuffle(FF_MEETPL.filter(y=>y!==x).map(y=>y[1])),why:x[1]};}]},
-  {id:"read",name:"Czytanki – Family photo, Fantastic-Ns",ic:"📖",tone:"#0ca678",gen:[
+  {id:"read",name:"Czytanki",ic:"📖",tone:"#0ca678",gen:[
     ()=>{const x=a1R(FF_READ);return {lab:"Z tekstu",q:x[0],c:x[1],bad:x[2],why:x[3]};},
     ()=>{const x=a1R(FF_READ);return {lab:"Z tekstu",q:x[0],c:x[1],bad:x[2],why:x[3]};},
     ()=>{const x=a1R(FF_GLOSS);return {lab:"Co to znaczy?",q:x[0],c:x[1],bad:shuffle(FF_GLOSS.filter(y=>y!==x).map(y=>y[1])),why:`${x[0]} = ${x[1]}.`};}]},
@@ -4916,12 +4925,12 @@ function ffQs(id,n=id==="mix"?18:12){const T=id==="mix"?FF_TOPICS:[FF_BY[id]],ou
   return out;}
 const ffLast=id=>doneStats(loadHist().filter(s=>s.subj==="en"&&s.status==="done"&&s.cfg&&s.cfg.mode==="family"&&s.cfg.topic===id));
 function renderEnF(){
-  const mx=ffLast("mix"),ok=lxQuizOk("family");$("enf-mix-s").textContent=!ok?LOCK_TXT:mx?lastTxt(mx):`Wszystkie ${FF_TOPICS.length} tematów na raz · 18 zadań`;$("enf-mix").classList.toggle("lxl",!ok);
+  const mx=ffLast("mix"),ok=lxQuizOk("family");$("enf-mix-s").textContent=!ok?LOCK_TXT:mx?lastTxt(mx):`Unit 4 · ${FF_TOPICS.length} tematów · 18 zadań`;$("enf-mix").classList.toggle("lxl",!ok);
   $("enf-topics").innerHTML=FF_TOPICS.map(t=>{const x=ffLast(t.id);
     return `<button type="button" class="tile mt${ok?"":" lxl"}" data-t="${t.id}" data-new="${FF_NEW}" style="--gc:${t.tone}"><span class="wm" aria-hidden="true">${esc(t.ic)}</span>${statBox(x)}<span class="tt">${esc(t.name)}</span><small>${ok?"12 zadań":LOCK_TXT}</small></button>`;}).join("");
   newBadges();
 }
-const ffStart=id=>enStart(()=>ffQs(id),{mode:"family",topic:id,title:"Family and friends",unit:"zadań"});
+const ffStart=id=>enStart(()=>ffQs(id),{mode:"family",topic:id,title:"Unit 4: Family and friends",unit:"zadań"});
 $("en-t-family").addEventListener("click",()=>go("enf"));
 $("enf-mix").addEventListener("click",()=>{if(!lxNeed("family")) ffStart("mix");});
 $("enf-topics").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b&&!lxNeed("family")) ffStart(b.dataset.t);});
@@ -5114,7 +5123,7 @@ const LX=[
     `<p>Artyści też robią sztukę ze starych rzeczy: <b>Robert Bradford</b> (Wielka Brytania) – rzeźby psów, koni i ludzi ze starych plastikowych zabawek, <b>HA Schult</b> (Niemcy) – sztuka ze śmieci, papieru i metalu, <b>Guerra de la Paz</b> (Kuba) – kolorowe drzewa ze starych ubrań, <b>Khalil Chishtee</b> – postacie ludzi z plastikowych torebek.</p>`,
     lxE([["Let's recycle this old phone. – That's a great idea!","Oddajmy stary telefon do recyklingu. – Świetny pomysł!"],["Let's buy six new skateboards. – That isn't a good idea!","Kupmy sześć nowych deskorolek. – To nie jest dobry pomysł!"]]),
     lxH("Czyje to? – powtórka"),`<p><b>my, your, his, her, its, our, their</b> i <b>imię + 's</b> (Ana's water bottle) masz dokładnie w lekcji „Czyje to? – Whose…?”. W quizie jest z tego krótka powtórka.</p>`];}},
-  {id:"family",name:"Family and friends – rodzina i przyjaciele",ic:"👨‍👩‍👧",tone:"#1c7ed6",quiz:"family",nw:FF_NEW,b:()=>{
+  {id:"family",name:"Unit 4: Family and friends – rodzina i przyjaciele",ic:"👨‍👩‍👧",tone:"#1c7ed6",quiz:"family",nw:FF_NEW,b:()=>{
     const hv=(s,v,o)=>`${s} <b>${v}</b> ${o}`;
     return [
     `<p>Rozdział 4 – <b>Family and friends</b>. Nauczysz się opisywać <b>twarz i włosy</b>, nazywać <b>członków rodziny</b>, mówić, co ktoś <b>ma</b> i czego <b>nie ma</b> (<b>have got / has got</b>), zadawać pytania <b>Have you got…?</b> i witać gości u siebie w domu.</p>`,
@@ -5168,7 +5177,7 @@ const okEnd=(k,ok,quizBtn,what)=>ok?`<div class="ok-done">✓ Rozumiem – ${wha
 const LXK="henriksen-lekcje";
 const lxRead=()=>{try{return JSON.parse(localStorage.getItem(LXK)||"[]");}catch(e){return [];}};
 function renderEnl(){const R=lxRead();
-  $("enl-list").innerHTML=LX.map(l=>`<button type="button" class="tile mt" data-lx="${l.id}"${l.id==="tobe"?"":` data-new="${l.nw||A1_NEW}"`} style="--gc:${l.tone}"><span class="wm" aria-hidden="true">${esc(l.ic)}</span>${okMine("en:"+l.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':""}<span class="tt">${l.name}</span><small>${okMine("en:"+l.id)?"Lekcja + quiz":"Przeczytaj i odblokuj quiz"}</small></button>`).join("");
+  $("enl-list").innerHTML=LX.filter(lxVis).map(l=>`<button type="button" class="tile mt" data-lx="${l.id}"${l.id==="tobe"?"":` data-new="${l.nw||A1_NEW}"`} style="--gc:${l.tone}"><span class="wm" aria-hidden="true">${esc(l.ic)}</span>${okMine("en:"+l.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':""}<span class="tt">${l.name}</span><small>${okMine("en:"+l.id)?"Lekcja + quiz":"Przeczytaj i odblokuj quiz"}</small></button>`).join("");
   newBadges();}
 let LXC=null;
 const lxEnd=l=>okEnd("en:"+l.id,okHas("en:"+l.id),`<button type="button" class="go-btn" id="lx-quiz">Sprawdź się – quiz ▶</button>`,"quiz");
@@ -5714,14 +5723,14 @@ const HIS=[
 ];
 const HIS_NEW="2026-11-08";
 const hisQ=(x,t)=>({lab:x.lab||t.name,q:x.q,c:x.c,pf:!!x.pf,three:false,long:!x.pf,opts:x.pf?["Prawda","Fałsz"]:shuffle([x.c,...x.bad]),why:x.why});
-const hisQs=id=>id==="spr"?shuffle(HIS.flatMap(t=>t.qs.map(x=>hisQ(x,t)))):shuffle(HIS.find(t=>t.id===id).qs.map(x=>hisQ(x,HIS.find(t=>t.id===id))));
+const hisQs=id=>id==="spr"?shuffle((HIS.some(hisVis)?HIS.filter(hisVis):HIS).flatMap(t=>t.qs.map(x=>hisQ(x,t)))):shuffle(HIS.find(t=>t.id===id).qs.map(x=>hisQ(x,HIS.find(t=>t.id===id))));
 const hisLast=mode=>doneStats(loadHist().filter(s=>s.subj==="his"&&s.status==="done"&&s.cfg&&s.cfg.mode===mode));
 const HISK="henriksen-historia-czytane";
 const hisRead=()=>{try{return JSON.parse(localStorage.getItem(HISK)||"[]");}catch(e){return [];}};
-function renderHis(){const R=hisRead(),N=HIS.reduce((a,t)=>a+t.qs.length,0),sp=hisLast("spr");
-  $("his-list").innerHTML=HIS_CH.map(([ch,name])=>`<div class="lbl">${name}</div><div class="tiles2 mat-tiles">`+HIS.filter(t=>t.ch===ch).map(t=>{const x=hisLast(t.id);
+function renderHis(){const R=hisRead(),V=HIS.filter(hisVis),N=V.reduce((a,t)=>a+t.qs.length,0),sp=hisLast("spr");
+  $("his-list").innerHTML=HIS_CH.filter(([ch])=>V.some(t=>t.ch===ch)).map(([ch,name])=>`<div class="lbl">${name}</div><div class="tiles2 mat-tiles">`+V.filter(t=>t.ch===ch).map(t=>{const x=hisLast(t.id);
     return `<button type="button" class="tile mt" data-h="${t.id}" data-new="${t.new||HIS_NEW}" style="--gc:${t.tone}"><span class="wm his-ic" aria-hidden="true">${t.ic}</span>${x?statBox(x):okMine("his:"+t.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':""}<span class="tt">${t.name}</span><small>${okHas("his:"+t.id)?`Opowiastka + ${t.qs.length} pytań`:"Przeczytaj i odblokuj pytania"}</small></button>`;}).join("")+`</div>`).join("");
-  const left=HIS.filter(t=>!okHas("his:"+t.id)).length;$("his-spr").classList.toggle("lxl",left>0);
+  const left=V.filter(t=>!okHas("his:"+t.id)).length;$("his-spr").classList.toggle("lxl",left>0);
   $("his-spr-s").textContent=left?`🔒 Najpierw wszystkie opowiastki (zostało ${left})`:sp?lastTxt(sp):`Wszystkie tematy · ${N} pytań`;newBadges();}
 let HISC=null;
 const hisEnd=t=>okEnd("his:"+t.id,okHas("his:"+t.id),`<button type="button" class="go-btn" id="his-quiz">Sprawdź się – ${t.qs.length} pytań ▶</button>`,"quiz");
@@ -5748,7 +5757,7 @@ async function hisPlay(){const t=HISC,b=$("his-play");if(!t) return;
   catch(e){hisStop();toast("Ten telefon nie umie czytać na głos.");}}
 $("hisv-body").addEventListener("click",e=>{if(e.target.closest("#his-play")) return hisPlay();if(e.target.closest("#his-quiz")&&HISC){hisStop();const t=HISC;enStart(()=>hisQs(t.id),{subj:"his",mode:t.id,title:t.name,unit:"pytań"});}});
 $("his-list").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b) hisOpen(b.dataset.h);});
-$("his-spr").addEventListener("click",()=>{const t=HIS.find(x=>!okHas("his:"+x.id));if(t){toast("🔒 Najpierw przeczytaj wszystkie opowiastki");hisOpen(t.id);return;}enStart(()=>hisQs("spr"),{subj:"his",mode:"spr",title:"Sprawdzian z historii",unit:"pytań"});});
+$("his-spr").addEventListener("click",()=>{const t=HIS.find(x=>hisVis(x)&&!okHas("his:"+x.id));if(t){toast("🔒 Najpierw przeczytaj wszystkie opowiastki");hisOpen(t.id);return;}enStart(()=>hisQs("spr"),{subj:"his",mode:"spr",title:"Sprawdzian z historii",unit:"pytań"});});
 $("t-his").addEventListener("click",()=>go("his"));
 
 /* --- Przyroda: Nauka według podręcznika „Odkrywam przyrodę 4” (Nowa Era, nowa podstawa) ---
@@ -6161,30 +6170,31 @@ const NAT_SPR=[{id:"spr-III",ch:"III",name:"Sprawdzian: Obserwuję zjawiska przy
 const NAT_NEW="2026-11-08";
 const NATK="henriksen-przyroda-czytane";
 const natRead=()=>{try{return JSON.parse(localStorage.getItem(NATK)||"[]");}catch(e){return [];}};
-function renderNat(){const R=natRead(),Q=NAT.filter(t=>t.qs);
-  $("nat-qsec").hidden=!Q.length;
-  $("nat-quizzes").innerHTML=NAT_SPR.map(S=>{const lk=natSprLock(S),x=natLast(S.id);
+const natL=ch=>NAT.filter(t=>t.ch===ch&&natVis(t)); // lekcje rozdziału, które widzi dziecko
+function renderNat(){const R=natRead(),Q=NAT.filter(t=>t.qs&&natVis(t)),SP=NAT_SPR.filter(natVis);
+  $("nat-qsec").hidden=!(Q.length||SP.length);
+  $("nat-quizzes").innerHTML=SP.map(S=>{const lk=natSprLock(S),x=natLast(S.id);
     return `<button type="button" class="tile mt${lk?" lxl":""}" data-nq="${S.id}" data-new="${S.new}" style="--gc:${S.tone}"><span class="wm his-ic" aria-hidden="true">${S.ic}</span>${statBox(x)}<span class="tt">${S.name}</span><small>${lk?"🔒 Najpierw wszystkie lekcje rozdziału":`${natSprN(S)} pytań · cały rozdział`}</small></button>`;}).join("")+Q.map(t=>{const ok=okHas("nat:"+t.id),x=natLast(t.id);
-    return `<button type="button" class="tile mt${ok?"":" lxl"}" data-nq="${t.id}" data-new="${t.ch==="III"?"2026-11-30":"2026-11-15"}" style="--gc:${t.tone}"><span class="wm his-ic" aria-hidden="true">${t.ic}</span>${statBox(x)}<span class="tt">${t.name}</span><small>${ok?`${t.qs.length} pytań`:LOCK_TXT}</small></button>`;}).join("");
-  $("nat-list").innerHTML=NAT_CH.map(([ch,name,soon])=>{const L=NAT.filter(t=>t.ch===ch);
-    return `<div class="lbl">${ch}. ${name}</div><div class="tiles2 mat-tiles">`+(L.length?L.map((t,k)=>`<button type="button" class="tile mt" data-n="${t.id}" data-new="${NAT_NEW}" style="--gc:${t.tone}"><span class="wm his-ic" aria-hidden="true">${t.ic}</span>${t.qs&&natLast(t.id)?statBox(natLast(t.id)):okMine("nat:"+t.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':R.includes(t.id)?'<span class="mt-last">Przeczytane</span>':""}<span class="tt">${t.name}</span><small>Lekcja ${k+1}${t.qs?" · quiz":""}</small></button>`).join("")
+    return `<button type="button" class="tile mt${ok?"":" lxl"}" data-nq="${t.id}" data-new="${t.new||(t.ch==="III"?"2026-11-30":"2026-11-15")}" style="--gc:${t.tone}"><span class="wm his-ic" aria-hidden="true">${t.ic}</span>${statBox(x)}<span class="tt">${t.name}</span><small>${ok?`${t.qs.length} pytań`:LOCK_TXT}</small></button>`;}).join("");
+  $("nat-list").innerHTML=NAT_CH.map(([ch,name,soon])=>{const L=natL(ch);if(!L.length&&NAT.some(t=>t.ch===ch)) return "";
+    return `<div class="lbl">${ch}. ${name}</div><div class="tiles2 mat-tiles">`+(L.length?L.map((t,k)=>`<button type="button" class="tile mt" data-n="${t.id}" data-new="${t.new||NAT_NEW}" style="--gc:${t.tone}"><span class="wm his-ic" aria-hidden="true">${t.ic}</span>${t.qs&&natLast(t.id)?statBox(natLast(t.id)):okMine("nat:"+t.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':R.includes(t.id)?'<span class="mt-last">Przeczytane</span>':""}<span class="tt">${t.name}</span><small>Lekcja ${k+1}${t.qs?" · quiz":""}</small></button>`).join("")
       :soon.map((n,k)=>`<div class="tile mt nat-soon" aria-disabled="true"><span class="tt">${n}</span><small>Lekcja ${k+1} · wkrótce</small></div>`).join(""))+`</div>`;}).join("");
   newBadges();}
 let NATC=null;
-function natEnd(t){const L=NAT.filter(x=>x.ch===t.ch),nx=L[L.indexOf(t)+1];
+function natEnd(t){const L=natL(t.ch),nx=L[L.indexOf(t)+1];
   const nb=nx?`<button type="button" class="go-btn" data-nnext="${nx.id}">Następna lekcja: ${nx.name} ▶</button>`:`<button type="button" class="go-btn" data-nnext="">Wróć do spisu lekcji</button>`;
   const qb=t.qs?`<button type="button" class="go-btn" id="nat-quiz">Sprawdź się – ${t.qs.length} pytań ▶</button>`:"";
   return okHas("nat:"+t.id)?`<div class="ok-done">✓ Rozumiem${qb?" – quiz odblokowany":""}</div>${qb}${nb}`:`<button type="button" class="go-btn ok-btn" data-okk="nat:${t.id}">✅ Przeczytałem, rozumiem<small>${qb?"odblokuj quiz":"zaliczam lekcję"}</small></button>`;}
 // quiz do lekcji z pytaniami (qs, jak w Historii): sesja subj "nat", mode = id lekcji
 const natQs=id=>{const S=NAT_SPR.find(x=>x.id===id);
-  if(S) return shuffle([...S.qs.map(x=>hisQ(x,{name:"Sprawdzian"})),...NAT.filter(t=>t.ch===S.ch&&t.qs).flatMap(t=>shuffle(t.qs.slice()).slice(0,S.per).map(x=>hisQ(x,t)))]);
+  if(S) return shuffle([...S.qs.map(x=>hisQ(x,{name:"Sprawdzian"})),...natL(S.ch).filter(t=>t.qs).flatMap(t=>shuffle(t.qs.slice()).slice(0,S.per).map(x=>hisQ(x,t)))]);
   const t=NAT.find(x=>x.id===id);return shuffle(t.qs.map(x=>hisQ(x,t)));};
-const natSprN=S=>S.qs.length+NAT.filter(t=>t.ch===S.ch&&t.qs).length*S.per;
-const natSprLock=S=>NAT.find(t=>t.ch===S.ch&&!okHas("nat:"+t.id));
+const natSprN=S=>S.qs.length+natL(S.ch).filter(t=>t.qs).length*S.per;
+const natSprLock=S=>natL(S.ch).find(t=>!okHas("nat:"+t.id));
 const natLast=id=>doneStats(loadHist().filter(s=>s.subj==="nat"&&s.status==="done"&&s.cfg&&s.cfg.mode===id));
 function natOpen(id){const t=NAT.find(x=>x.id===id);if(!t) return;NATC=t;hisStop();
   const R=natRead();if(!R.includes(id)){try{localStorage.setItem(NATK,JSON.stringify([...R,id]));}catch(e){}}
-  const ch=NAT_CH.find(c=>c[0]===t.ch),L=NAT.filter(x=>x.ch===t.ch),k=L.indexOf(t),nx=L[k+1];
+  const ch=NAT_CH.find(c=>c[0]===t.ch),L=natL(t.ch),k=L.indexOf(t),nx=L[k+1];
   $("natv").querySelector("h1").textContent=t.name;
   $("natv-body").innerHTML=`<div class="mx-from">Rozdział ${ch[0]}. ${ch[1]} · lekcja ${k+1}</div><div class="his-hero" style="--gc:${t.tone}" aria-hidden="true">${t.ic}</div>`+
     `<button type="button" class="again his-play" id="nat-play">🎧 Posłuchaj lekcji</button>`+t.story.map(p=>`<p class="his-p">${p}</p>`).join("")+
@@ -6671,7 +6681,7 @@ const cupSvg=(c,s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria
 // galeria pucharów dla historii H i ustawień P (własnych albo dziecka)
 function cupsHtml(H,P){
   const c=cupCounts(H),tot=[0,0,0,0];
-  const groups=Object.keys(CUP_SUBJ).map(sj=>`<div class="lbl">${CUP_SUBJ[sj]}</div><div class="cups">`+CUP_CATS.filter(x=>x.subj===sj).map(x=>{
+  const groups=Object.keys(CUP_SUBJ).map(sj=>`<div class="lbl">${CUP_SUBJ[sj]}</div><div class="cups">`+CUP_CATS.filter(x=>x.subj===sj&&(!ASK_BY[x.id]||modOn(x.id,P)||c[x.id])).map(x=>{
     const n=c[x.id]||0,b=cupBase(P,x.id),l=cupLevel(n,b),nx=CUP_LV[l+1],prev=l>=0?b*CUP_LV[l].x:0;
     for(let k=0;k<=l;k++) tot[k]++;
     const rw=nx&&P&&P.cupRewards&&P.cupRewards[nx.k];
@@ -6873,7 +6883,7 @@ function histSummary(H,P){
   let n=0,d=act.has(T)?T:addDays(T,-1);while(act.has(d)){n++;d=addDays(d,-1);}
   const c=cupCounts(H),cups={b:0,s:0,g:0,d:0}; // najwyższy puchar w każdej kategorii
   CUP_CATS.forEach(x=>{const l=cupLevel(c[x.id]||0,cupBase(P,x.id));if(l>=0) cups[CUP_LV[l].k]++;});
-  subj._on=["mat","pl","en","zd","sz","lg"].filter(k=>subjOn(k)).concat(modOn("his")?["his"]:[]);
+  subj._on=["mat","pl","en","zd","sz","lg"].filter(k=>subjOn(k)).concat(subjOn("his")?["his"]:[]);
   return {week_start:ymd(MON),week_pts:week,total_pts:total,streak:n,cups,subj};
 }
 async function ligPublish(){ // osobno od reszty synchronizacji: brak tabel lig nie może jej zatrzymać
@@ -7010,15 +7020,38 @@ const MODS=[
     {k:"zd-zach",name:"Zachowania chroniące i ryzykowne",sub:"środowisko, zdrowe nawyki"}]},
   {g:"Szachy",items:[{k:"sz-nauka",name:"Samouczek",sub:"ruchy figur, szach, mat, roszada"},{k:"sz-zadania",name:"Zadania",sub:"mat w 1, 2 i 3"},{k:"sz-gra",name:"Graj z komputerem",sub:"przeciwnicy do odblokowania"},{k:"sz-3d",name:"Szachy 3D",sub:"plansza 3D, wybuchy, piłkarze"},{k:"sz-otwarcia",nw:1,name:"Otwarcia",sub:"znane otwarcia z historią"},{k:"sz-ciekawostki",nw:1,name:"Ciekawostki",sub:"fakty o szachach"}]},
   {g:"Łamigłówki",items:[{k:"lg-blockout",name:"Block Out",sub:"kolorowe klocki do drzwi"},{k:"lg-mosty",nw:1,name:"Mosty",sub:"budowanie mostów z fizyką"},{k:"lg-trojki",nw:1,name:"Trójki",sub:"łączenie liczb 1+2=3, 3+3=6…"},{k:"lg-flow",nw:1,name:"Flow",sub:"połącz kropki rurkami, kolory po angielsku"}]},
-  {g:"Historia",items:[{k:"his",name:"Historia",sub:"opowiastki z przeszłości i quizy"}]},
-  {g:"Przyroda",items:[{k:"nat",name:"Przyroda",sub:"lekcje z podręcznika „Odkrywam przyrodę 4”"}]},
+  {g:"Historia",items:HIS_CH.map(([c,n])=>({k:"his-"+c,name:n,sub:"opowiastki i quizy"}))},
+  {g:"Przyroda",items:NAT_CH.map(([c,n])=>({k:"nat-"+c,name:`${c}. ${n}`,sub:"lekcje i quizy z rozdziału"}))},
   {g:"Inne",always:true,items:[{k:"stats",name:"Statystyki",sub:"punkty, seria, wyniki"},{k:"cups",name:"Nagrody",sub:"puchary, animacje, filmiki"},
     {k:"lig",name:"Ligi",sub:"ranking z kolegami"},{k:"help",name:"Instrukcje",sub:"konto, PIN, puchary, ligi"}]}
 ];
 // stare ustawienie mods.mat === false (cała matematyka) wyłącza wszystkie jej kafle
 // moduł dodany później (nw) bez zapisu u dziecka: wyłączony, gdy rodzic wyłączył wszystkie starsze moduły przedmiotu
-const MOD_OLD={};MODS.forEach(g=>g.items.forEach(x=>{if(x.nw) MOD_OLD[x.k]=g.items.filter(y=>!y.nw).map(y=>y.k);}));
-const modOn=(k,P=PREFS)=>!(P&&P.mods&&(P.mods[k]===false||P.mods[k]===undefined&&MOD_OLD[k]&&MOD_OLD[k].every(o=>P.mods[o]===false)||k.startsWith("mat-")&&P.mods.mat===false||(k==="his"||k==="nat")&&P.mods.soon===false&&P.mods[k]!==true));
+const MOD_OLD={};MODS.forEach(g=>g.items.forEach(x=>{if(x.nw) MOD_OLD[x.k]=g.items.filter(y=>!y.nw&&!y.ask).map(y=>y.k);}));
+/* Sekcja czekająca na decyzję rodzica: ask:"rrrr-mm-dd" (dzień dodania) w MODS → {k,name,sub,ask,open?}; open = podgląd dla rodzica.
+   mods[k]: brak = nikt nie zdecydował (dziecko i gość jej nie widzą), true = pokazana, false = ukryta. Rodzic sam widzi wszystkie.
+   Dla jednego dziecka = włączona tylko u niego. Kafel i ekran oznacz data-mod / data-vmod, a lekcję (NAT, HIS, LX, NAT_SPR) polem mod. */
+const ASKS=MODS.flatMap(g=>g.items.filter(x=>x.ask).map(x=>({...x,g:g.g}))),ASK_BY=Object.fromEntries(ASKS.map(x=>[x.k,x]));
+const askNew=x=>Date.now()<new Date(x.ask+"T00:00").getTime()+7*864e5; // „nowe” u rodzica przez 7 dni od dodania, jak znaczek na kaflu; potem sekcja zostaje na liście bez „nowe”
+const amParent=()=>!!(ME&&ME.role==="parent");
+function modOn(k,P=PREFS){
+  const M=P&&P.mods||{},sj=k.split("-")[0];
+  if(ASK_BY[k]) return M[k]===true||P===PREFS&&amParent();
+  if(M[k]===false||M[k]===undefined&&MOD_OLD[k]&&MOD_OLD[k].every(o=>M[o]===false)) return false;
+  if(sj==="mat"&&M.mat===false) return false;
+  return !((sj==="his"||sj==="nat")&&(M[sj]===false||M.soon===false&&M[sj]!==true));} // dawne przełączniki całego przedmiotu
+// dawne zapisy całego przedmiotu (mat, his, nat, soon) → osobne moduły; przy zapisie his/nat=false zostaje, gdy wszystko w nim wyłączone (starsza wersja aplikacji u dziecka)
+function modsNorm(m){const M={...(m||{})},off=sj=>MODS.forEach(g=>g.items.forEach(x=>{if(!x.ask&&x.k.startsWith(sj+"-")) M[x.k]=false;}));
+  if(M.mat===false) off("mat");for(const sj of ["his","nat"]) if(M[sj]===false||M.soon===false&&M[sj]!==true) off(sj);
+  delete M.mat;delete M.his;delete M.nat;delete M.soon;return M;}
+function modsOut(m){const M={...m};for(const sj of ["his","nat"]) if(!subjOn(sj,{mods:m})) M[sj]=false;return M;}
+// zapis u dziecka: świeże ustawienia z bazy + tylko zmienione moduły (undefined = usuń zapis), żeby nie cofnąć zmian drugiego rodzica
+async function kidModsSave(kid,ch){
+  const {data:cur,error:e0}=await SB.from("settings").select("prefs,plp").eq("user_id",kid).maybeSingle();if(e0) throw e0;
+  const m=modsNorm(cur&&cur.prefs&&cur.prefs.mods);for(const k in ch){if(ch[k]===undefined) delete m[k]; else m[k]=ch[k];}
+  const prefs={...(cur&&cur.prefs||{}),mods:modsOut(m)};
+  const r=await SB.from("settings").upsert({user_id:kid,prefs,plp:cur&&cur.plp||{}},{onConflict:"user_id"});if(r.error) throw r.error;
+  return {prefs,mods:m};}
 const subjOn=(sj,P=PREFS)=>MODS.find(g=>g.items[0].k.startsWith(sj+"-")).items.some(x=>modOn(x.k,P));
 // rodzic wyłączył szachy albo moduł, w którym dziecko jest teraz (np. po synchronizacji) – wyjście, także z trwającej partii;
 // ekran Szachy rysuje się od nowa, bo nowe zasady rodzica (blokada, limit) mogły dojść już po jego otwarciu
@@ -7029,23 +7062,54 @@ function szGuard(){
   const all=subjOn("sz"),mod=(!need||modOn(need)&&!(CUR==="szg"&&SZ&&SZ.d3&&!modOn("sz-3d")))&&(CUR==="sz"||CUR==="szw"||CUR==="szcf"||szGateOk());if(all&&mod) return;
   if(SZ){SZ.over=true;SZ.busy=true;}szHush();
   toast(!all?"Rodzic wyłączył szachy.":szGateOk()?"Rodzic wyłączył tę część szachów.":"Szachy otworzą się po zadaniu od rodzica.");go(all?"sz":"home");}
+// lekcja widoczna dla dziecka: własny moduł (mod) albo moduł rozdziału
+const natVis=t=>modOn(t.mod||"nat-"+t.ch),hisVis=t=>modOn(t.mod||"his-"+t.ch),lxVis=l=>!l.mod||modOn(l.mod);
+// znaczek „nowe” na kaflu nadrzędnym liczy tylko te lekcje z własnym modułem, które dziecko widzi
+function modNew(id,dates){const d=$(id).dataset;d.base=d.base??d.own??d.new??"";d.own=dates.reduce((a,b)=>b>a?b:a,d.base);}
+// rodzic wyłączył część, w której dziecko jest teraz (po synchronizacji albo „wstecz”) – wyjście
+function modGuard(){
+  const el=$(VIEWS[CUR]),out=v=>{try{hisStop();}catch(e){}toast("Rodzic wyłączył tę część.");go(v);};
+  if(el.dataset.vmod&&!modOn(el.dataset.vmod)) return out("home");
+  for(const [sj,lst,one,cur,vis] of [["nat","nat","natv",NATC,natVis],["his","his","hisv",HISC,hisVis]]){
+    if((CUR===lst||CUR===one)&&!subjOn(sj)) return out("home");
+    if(CUR===one&&cur&&!vis(cur)) return out(lst);}
+  if(CUR==="enlv"&&LXC&&!lxVis(LXC)) return out("enl");}
 function applyMods(){
   const show=(id,on)=>{const el=$(id);if(el) el.hidden=!on;};
+  document.querySelectorAll("[data-mod]").forEach(el=>{el.hidden=!modOn(el.dataset.mod);});
+  modNew("t-nat",NAT.concat(NAT_SPR).filter(t=>t.mod&&t.new&&natVis(t)).map(t=>t.new));modNew("t-his",HIS.filter(t=>t.mod&&t.new&&hisVis(t)).map(t=>t.new));
+  modNew("en-t-learn",LX.filter(l=>l.mod&&l.nw&&lxVis(l)).map(l=>l.nw));$("nat-qsec").hidden=!NAT.concat(NAT_SPR).some(t=>t.qs&&natVis(t));
   show("t-math",subjOn("mat"));if(CUR==="mat") renderMat();show("t-pl",subjOn("pl"));show("t-en",subjOn("en"));
   show("pl-t-w",modOn("pl-slowka"));show("pl-t-d",modOn("pl-dyktando"));show("pl-t-z",modOn("pl-znaczenia"));show("pz-day",modOn("pl-znaczenia"));
   show("en-t-tobe",modOn("en-tobe"));show("en-t-v",modOn("en-slowka"));show("en-t-z",modOn("en-zdania"));show("en-t-a1",modOn("en-a1"));show("en-t-time",modOn("en-czas"));show("en-t-whose",modOn("en-whose"));show("en-t-things",modOn("en-things"));show("en-t-family",modOn("en-family"));show("en-t-learn",modOn("en-nauka"));show("mat-t-learn",modOn("mat-nauka"));show("mat-t-kart",modOn("mat-kart"));document.querySelectorAll("#mat .mat-sec").forEach(e=>{e.hidden=!modOn("mat-nauka");});document.querySelectorAll("#en .en-sec").forEach(e=>{e.hidden=!modOn("en-nauka");});
   show("t-zd",subjOn("zd"));show("zd-spr",modOn("zd-spr"));show("zd-tw",ZD_TOPICS.some(t=>modOn("zd-"+t.id)));if(CUR==="zd") renderZd();
-  show("t-sz",subjOn("sz"));show("t-lg",subjOn("lg"));show("games-sep",subjOn("sz")||subjOn("lg"));try{lgGuard();}catch(e){}show("t-his",modOn("his"));show("t-nat",modOn("nat"));szGuard();
+  show("t-sz",subjOn("sz"));show("t-lg",subjOn("lg"));show("games-sep",subjOn("sz")||subjOn("lg"));try{lgGuard();}catch(e){}show("t-his",subjOn("his"));show("t-nat",subjOn("nat"));szGuard();
   {const g=$("t-math").parentElement;g.querySelectorAll(":scope>[data-soon]").forEach(b=>g.appendChild(b));} // kafle „Wkrótce” zawsze na końcu
   show("t-stats",modOn("stats"));show("t-cups",modOn("cups"));show("t-help",modOn("help")); // Ligi: ligHomeLine i niżej
   if($("t-lig")&&!modOn("lig")) $("t-lig").hidden=true;
   // kafel dla rodzica na samej górze
   $("t-kidcfg").hidden=!(ME&&ME.role==="parent");$("t-ptask").hidden=!(ME&&ME.role==="parent");
-  $("t-admin").hidden=!(ME&&ME.admin);
+  $("t-admin").hidden=!(ME&&ME.admin);nmBar();
+  if(CUR==="nat") renderNat();if(CUR==="his") renderHis();if(CUR==="enl") renderEnl();modGuard();
 }
 
+/* Nowe sekcje bez decyzji: podpis na kaflu „Co widzi dziecko” i licznik przy imieniu dziecka; decyzja zapada przy zapisie w tym widoku */
+let NM=null; // {id dziecka: moduły}
+async function loadAsk(){
+  if(!(amParent()&&ME.active&&ASKS.length)){NM=null;return nmBar();}
+  try{
+    if(!FAMILY){const {data,error}=await SB.from("profiles").select("id,name,role").eq("family_id",ME.family);if(error) throw error;FAMILY=(data||[]).filter(p=>p.role==="student");}
+    const ids=FAMILY.map(p=>p.id),{data,error}=ids.length?await SB.from("settings").select("user_id,prefs").in("user_id",ids):{data:[]};if(error) throw error;
+    NM=Object.fromEntries(ids.map(id=>{const x=data.find(d=>d.user_id===id);return [id,modsNorm(x&&x.prefs&&x.prefs.mods)];}));
+  }catch(e){}
+  nmBar();}
+const nmWait=kid=>NM&&NM[kid]?ASKS.filter(x=>askNew(x)&&NM[kid][x.k]===undefined):[];
+function nmBar(){const w=amParent()&&FAMILY?FAMILY.map(p=>[p.name||"–",nmWait(p.id).length]).filter(x=>x[1]):[];
+  $("t-kidcfg").classList.toggle("has-ask",w.length>0);$("t-kidcfg-s").textContent=w.length?"Nowe sekcje do włączenia: "+w.map(([n,c])=>`${n} ${c}`).join(" · "):"Wybierz przedmioty i moduły dla dziecka";
+  document.querySelectorAll("#kc-kids button").forEach(b=>{const n=nmWait(b.dataset.id).length;b.querySelector("i")?.remove();if(n) b.insertAdjacentHTML("beforeend",`<i style="font-style:normal"> · nowe: ${n}</i>`);});}
+
 /* widok rodzica: wybór dziecka, przełączniki modułów, zapis do ustawień dziecka w bazie */
-let KC={kid:null,prefs:null,mods:{},open:new Set()};
+let KC={kid:null,prefs:null,mods:{},base:{},open:new Set()};
 async function renderKidCfg(){
   const list=$("kc-list"),msg=$("kc-msg");msg.textContent="";
   if(!(ME&&ME.role==="parent")){list.innerHTML='<p class="abnote">Ten widok jest dla rodzica (☰ → Konto rodziny).</p>';$("kc-kids").innerHTML="";$("kc-save").hidden=true;return;}
@@ -7056,53 +7120,56 @@ async function renderKidCfg(){
   if(!KC.prefs){
     list.innerHTML='<p class="abnote">Wczytuję ustawienia…</p>';
     try{const {data,error}=await SB.from("settings").select("prefs,plp").eq("user_id",KC.kid).maybeSingle();if(error) throw error;
-      KC.prefs=data?data.prefs||{}:{};KC.plp=data?data.plp:{};KC.mods={...(KC.prefs.mods||{})};
-      if(KC.mods.soon===false){for(const k of ["his","nat"]) if(!(k in KC.mods)) KC.mods[k]=false;}delete KC.mods.soon;} // dawne „Kafle Wkrótce” → osobno Historia i Przyroda
+      KC.prefs=data?data.prefs||{}:{};KC.mods=modsNorm(KC.prefs.mods);KC.base={...KC.mods};
+      MODS.forEach((g,gi)=>{if(g.items.some(x=>x.ask&&askNew(x)&&KC.mods[x.k]===undefined)) KC.open.add(gi);});} // przedmiot z nową sekcją od razu rozwinięty
     catch(x){list.innerHTML='<p class="abnote">Nie udało się wczytać ustawień – sprawdź internet.</p>';return;}
   }
   const name=(FAMILY.find(p=>p.id===KC.kid)||{}).name||"Dziecko";
   $("kc-save").hidden=false;$("kc-save").textContent=`Zapisz dla: ${name}`;
   // grupa = przełącznik całego kafla (widoczny od razu) + rozwijana lista modułów w środku (gdy jest ich więcej niż jeden)
   list.innerHTML=MODS.map((g,gi)=>{const n=g.items.filter(x=>modOn(x.k,{mods:KC.mods})).length,many=g.items.length>1,acc=many&&!g.always,open=many&&(g.always||KC.open.has(gi));
-    const sum=n===g.items.length?(many?"wszystko włączone":"włączone"):n?`włączone: ${n} z ${g.items.length}`:"wyłączone";
-    return `<div class="kc-head${n?" on":""}"><button type="button" class="kc-acc" ${acc?`data-g="${gi}" aria-expanded="${open}"`:"disabled"}><span><b>${g.g}</b><small>${sum}</small></span>${acc?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>':""}</button>`+
+    const sum=n===g.items.length?(many?"wszystko włączone":"włączone"):n?`włączone: ${n} z ${g.items.length}`:"wyłączone",wait=x=>x.ask&&askNew(x)&&KC.mods[x.k]===undefined,w=g.items.filter(wait).length;
+    return `<div class="kc-head${n?" on":""}"><button type="button" class="kc-acc" ${acc?`data-g="${gi}" aria-expanded="${open}"`:"disabled"}><span><b>${g.g}</b><small>${sum}${w?` · nowe: ${w}`:""}</small></span>${acc?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>':""}</button>`+
       `<button type="button" class="kc-master${n?" sel":""}" data-all="${gi}" role="switch" aria-checked="${n>0}" aria-label="${g.g} – cały kafel"><i class="tg" aria-hidden="true"></i></button></div>`+
-      (many?`<div class="grp"${open?"":" hidden"}>`+g.items.map(x=>{const on=modOn(x.k,{mods:KC.mods});
-      return `<button type="button" class="row sw${on?" sel":""}" data-k="${x.k}" aria-pressed="${on}"><span class="rt"><b>${x.name}</b><small>${x.sub}</small></span><i class="tg" aria-hidden="true"></i></button>`;}).join("")+`</div>`:"");}).join("")+
+      (many?`<div class="grp"${open?"":" hidden"}>`+[...g.items.filter(x=>x.ask),...g.items.filter(x=>!x.ask)].map(x=>{const on=modOn(x.k,{mods:KC.mods});
+      const row=`<button type="button" class="row sw${on?" sel":""}" data-k="${x.k}" aria-pressed="${on}"><span class="rt">${x.ask?`<span class="kc-for">${wait(x)?"Nowe · t":"T"}ylko dla: ${esc(name)}</span>`:""}<b>${x.name}</b><small>${x.sub}${x.ask?on?" · włączone tylko u tego dziecka":" · to dziecko tego nie widzi":""}</small></span><i class="tg" aria-hidden="true"></i></button>`;
+      return x.ask?`<div class="kc-ask">${row}${x.open?`<button type="button" class="kc-peek" data-peek="${x.k}">Zobacz, co jest w środku ›</button>`:""}</div>`:row;}).join("")+`</div>`:"");}).join("")+
     `<div class="lbl">Tak zobaczy ekran startowy</div><div class="kc-phone" aria-hidden="true"><div class="kc-inner" id="kc-inner"></div></div>`;
-  kcPreview();
+  kcPreview();nmBar();
 }
 // podgląd: kopia prawdziwego ekranu startowego w skali, z kaflami tak, jak zobaczy je dziecko
 function kcPreview(){
   const inner=$("kc-inner"),P={mods:KC.mods},grid=$("home").querySelector(".tiles2").cloneNode(true),games=$("games").cloneNode(true),sep=$("games-sep").cloneNode(true);
   const vis={"t-math":subjOn("mat",P),"t-pl":subjOn("pl",P),"t-en":subjOn("en",P),"t-zd":subjOn("zd",P),"t-sz":subjOn("sz",P),"t-lg":subjOn("lg",P)};
-  [grid,games].forEach(gr=>gr.querySelectorAll("button").forEach(b=>{const on=b.id in vis?vis[b.id]:b.id==="t-his"?modOn("his",P):b.id==="t-nat"?modOn("nat",P):true;b.hidden=!on;}));sep.hidden=!(vis["t-sz"]||vis["t-lg"]);
+  [grid,games].forEach(gr=>gr.querySelectorAll("button").forEach(b=>{const on=b.id in vis?vis[b.id]:b.id==="t-his"?subjOn("his",P):b.id==="t-nat"?subjOn("nat",P):true;b.hidden=!on;}));sep.hidden=!(vis["t-sz"]||vis["t-lg"]);
   const bars=[["t-stats","stats"],["t-cups","cups"],["t-lig","lig"],["t-help","help"]].filter(([,k])=>modOn(k,P)).map(([id])=>id).map(id=>{const b=$(id).cloneNode(true);b.hidden=false;return b;});
   inner.replaceChildren(grid,sep,games,...(bars.length?[$("set-sep").cloneNode(true)]:[]),...bars);
   inner.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
   inner.querySelectorAll("button").forEach(b=>{b.tabIndex=-1;b.disabled=true;});
   inner.parentElement.style.height=Math.ceil(inner.offsetHeight*.5)+"px";
 }
-$("kc-kids").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.id===KC.kid) return;KC={kid:b.dataset.id,prefs:null,mods:{},open:KC.open};renderKidCfg();});
+$("kc-kids").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.id===KC.kid) return;KC={kid:b.dataset.id,prefs:null,mods:{},base:{},open:KC.open};renderKidCfg();});
 $("kc-list").addEventListener("click",e=>{
+  const pk=e.target.closest("[data-peek]");if(pk) return ASK_BY[pk.dataset.peek].open();
   const a=e.target.closest("button[data-g]");if(a){const g=+a.dataset.g;KC.open.has(g)?KC.open.delete(g):KC.open.add(g);renderKidCfg();return;}
   // cały kafel: coś włączone → wyłącz wszystko w grupie, wszystko wyłączone → włącz wszystko
   const m=e.target.closest("button[data-all]");if(m){const g=MODS[+m.dataset.all],any=g.items.some(x=>modOn(x.k,{mods:KC.mods}));
-    g.items.forEach(x=>{if(any) KC.mods[x.k]=false; else delete KC.mods[x.k];});delete KC.mods.mat;renderKidCfg();return;}
+    g.items.forEach(x=>{const k=x.k;
+      if(x.ask){if(any){if(KC.mods[k]) KC.mods[k]=false;} else if(KC.base[k]) KC.mods[k]=true;} // cały przedmiot nie decyduje za rodzica o nowych sekcjach
+      else if(any) KC.mods[k]=false; else if(MOD_OLD[k]) KC.mods[k]=true; else delete KC.mods[k];});renderKidCfg();return;}
   const b=e.target.closest("button[data-k]");if(!b) return;const k=b.dataset.k;
-  if(KC.mods.mat===false){MODS[0].items.forEach(x=>{KC.mods[x.k]=false;});delete KC.mods.mat;}
-  if(modOn(k,{mods:KC.mods})) KC.mods[k]=false; else if(MOD_OLD[k]) KC.mods[k]=true; else delete KC.mods[k];renderKidCfg();});
+  if(modOn(k,{mods:KC.mods})) KC.mods[k]=false; else if(MOD_OLD[k]||ASK_BY[k]) KC.mods[k]=true; else delete KC.mods[k];renderKidCfg();});
 $("kc-save").addEventListener("click",async()=>{
   const b=$("kc-save");b.disabled=true;
-  // świeże ustawienia dziecka z bazy – zmieniamy tylko moduły, żeby nie nadpisać zasad szachów/łamigłówek czy celów zapisanych w międzyczasie
-  try{const {data:cur,error:e0}=await SB.from("settings").select("prefs,plp").eq("user_id",KC.kid).maybeSingle();if(e0) throw e0;
-    const prefs={...(cur&&cur.prefs||KC.prefs||{}),mods:KC.mods}; // limit partii ustawia się w Zasadach szachów (#szrules)
-    const r=await SB.from("settings").upsert({user_id:KC.kid,prefs,plp:cur&&cur.plp||KC.plp||{}},{onConflict:"user_id"});if(r.error) throw r.error;
-    KC.prefs=prefs;$("kc-msg").textContent="Zapisane. Telefon dziecka zmieni się przy najbliższym otwarciu aplikacji.";}
+  // tylko różnice względem wczytanych – limit partii ustawia się w Zasadach szachów (#szrules)
+  const kid=KC.kid,ch={};for(const k of new Set([...Object.keys(KC.base),...Object.keys(KC.mods)])) if(KC.base[k]!==KC.mods[k]) ch[k]=KC.mods[k];
+  ASKS.forEach(x=>{if(KC.mods[x.k]===undefined) ch[x.k]=false;}); // zapis = decyzja: niewłączona nowa sekcja zostaje ukryta
+  try{const r=await kidModsSave(kid,ch);if(NM) NM[kid]=r.mods;if(KC.kid===kid){KC.prefs=r.prefs;KC.mods={...r.mods};KC.base={...r.mods};renderKidCfg();}
+    $("kc-msg").textContent="Zapisane. Telefon dziecka zmieni się przy najbliższym otwarciu aplikacji.";}
   catch(x){$("kc-msg").textContent=acctErr(x);}
   b.disabled=false;
 });
-$("t-kidcfg").addEventListener("click",()=>{KC={kid:KC.kid,prefs:null,mods:{},open:new Set()};go("kidcfg");});
+$("t-kidcfg").addEventListener("click",()=>{KC={kid:KC.kid,prefs:null,mods:{},base:{},open:new Set()};go("kidcfg");});
 applyMods();
 
 /* ===== Matematyka: kafle zestawów jak w Polskim i Angielskim; „Ułóż własne” otwiera okno z ustawieniami =====
@@ -7148,6 +7215,7 @@ async function loadReqs(){
     if(ME&&ME.role==="parent"&&ME.active){const r=await SB.rpc("family_requests");if(!r.error) REQS.kids=r.data||[];}
   }catch(e){}
   reqBar();if(CUR==="reqs") renderReqs();
+  await loadAsk();
 }
 function reqBar(){$("t-admin").hidden=!(ME&&ME.admin);const n=REQS.fams.length+REQS.kids.length,el=$("t-req");el.hidden=!n;if(!n) return;
   $("t-req-s").textContent=[REQS.kids.length?`${REQS.kids.map(k=>k.name).join(", ")} ${REQS.kids.length>1?"chcą":"chce"} dołączyć do rodziny`:"",REQS.fams.length?`nowe rodziny: ${REQS.fams.length}`:""].filter(Boolean).join(" · ");}
