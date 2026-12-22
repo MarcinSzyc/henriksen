@@ -6,8 +6,8 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
 ## Zasady projektu
 - **Nowa sekcja / kafel = znaczek „nowe”:** dodaj `data-new="rrrr-mm-dd"` (dzień dodania) do kafla; `newBadges()` (z `showView`, także po rysowaniu
   kafli w JS) przez 7 dni dokleja ukośny pasek `.nowe` w prawym górnym rogu i oznacza kafel `.has-new`. Nowość w środku pokazuje się na każdym kaflu nadrzędnym aż do startu: `NEW_TREE` (id kafla → id kafli w środku), `newDate(id)` bierze najnowszą datę z włączonych (nieukrytych) kafli – przy nowej sekcji dopisz jej kafel do `NEW_TREE`. Znaki wodne `.wm` są zawsze w lewym górnym rogu (prawy róg jest na znaczek); ramka wyniku `.mt-last` stoi nad tytułem, nie w rogu.
-- **Każda nowa sekcja czeka na decyzję rodzica:** w `MODS` dopisz `{k,name,sub,ask:"rrrr-mm-dd",open:()=>go("widok")}` (bez `nw`). Dopóki rodzic nie włączy jej w „Co widzi dziecko”, dziecko i gość jej nie widzą;
-  rodzic sam widzi wszystkie. `mods[k]`: brak = czeka, `true` = widoczna, `false` = ukryta. Sekcja tylko dla jednego dziecka = włączona tylko u niego. Kafel oznacz `data-mod="<k>"`, ekran `data-vmod="<k>"`
+- **Każda nowa sekcja jest domyślnie wyłączona:** w `MODS` dopisz `{k,name,sub,ask:"rrrr-mm-dd"}` (dzień dodania) (bez `nw`). Dopóki rodzic nie włączy jej w „Co widzi dziecko”, dziecko i gość jej nie widzą;
+  rodzic sam widzi wszystkie. `mods[k]`: `true` = widoczna, brak albo `false` = ukryta. Sekcja tylko dla jednego dziecka = włączona tylko u niego. Kafel oznacz `data-mod="<k>"`, ekran `data-vmod="<k>"`
   (`modGuard` wyrzuca z ekranu po wyłączeniu), a lekcję / opowiastkę / sprawdzian (`NAT`, `HIS`, `LX`, `NAT_SPR`) polem `mod:"<k>"` (w `NAT`/`HIS`/`NAT_SPR` też `new`, w `LX` `nw`) – data znaczka „nowe” liczy się tylko z widocznych.
   `k` zaczyna się od przedmiotu (`en-…`, `nat-…`). Kategoria pucharu o tym samym id pokazuje się tylko dziecku, które widzi sekcję. Repozytorium i strona są publiczne: żadnych imion dzieci ani prywatnych danych w treści.
 - **Każdy quiz ma swoją lekcję** w Angielski › Nauka (`LX`) – nowy quiz = nowa lekcja z zasadami, które sprawdza.
@@ -353,8 +353,7 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
   dawne `mods.soon:false` wyłącza obie). Moduł dodany później ma w `MODS` znacznik `nw`: bez zapisu u dziecka jest wyłączony, gdy rodzic wyłączył wszystkie starsze moduły przedmiotu (`MOD_OLD` w `modOn`) – inaczej nowy kafel „otwierałby” wyłączony przedmiot; włączenie zapisuje `true`. Zapis w `PREFS.mods` dziecka (klucz w `PARENT_KEYS`),
   Przyroda i Historia mają moduł na rozdział (`nat-<rozdział>`, `his-<rozdział>`; `natVis`, `hisVis`, `natL`) – sprawdziany biorą tylko widoczne lekcje. Dawne `mods.mat/his/nat/soon` rozwija `modsNorm`, a `modsOut` zapisuje `nat`/`his` = `false`, gdy cały przedmiot jest wyłączony (dla starszej wersji aplikacji).
   Zapis zawsze przez `kidModsSave(dziecko, zmiany)`: świeże ustawienia + tylko zmienione moduły, więc dwoje rodziców się nie nadpisuje.
-  **Nowe sekcje** (`ask`) są w tym samym widoku, na górze swojego przedmiotu (rozwinięty od razu): znaczek „Tylko dla: <imię>”, przełącznik i podgląd `open`. „Zapisz” = decyzja (niewłączona → `false`).
-  O sekcjach bez decyzji mówi podpis kafla „Co widzi dziecko” i licznik przy imieniu (`loadAsk`, `nmWait(dziecko)`, `nmBar`) – przez 7 dni od daty `ask` (`askNew`), potem sekcja zostaje na liście bez „nowe”, nadal wyłączona.
+  Nowa sekcja (`ask`) to w tym widoku zwykły, wyłączony przełącznik w swoim przedmiocie; przez 7 dni od daty `ask` ma mały znaczek „nowe” przy tytule (`askNew`, `.kc-new`) – bez liczników, ramek i komunikatów (tak chce właściciel); włącza ją rodzic, który jej potrzebuje.
   `applyMods()` ukrywa kafle; przedmiot znika, gdy wszystkie jego moduły są wyłączone. `subj._on` w podsumowaniu lig wyklucza
   dziecko z rankingu przedmiotu, którego nie ma.
 - **Cele od rodzica (`#ptask`, `#zadania`, pasek rodzica „Cele dla dziecka”, zakładki `#pt-tabs` Cele / Pakiety / Ćwiczenia, `PTT`):**
@@ -410,6 +409,12 @@ Hosting: GitHub Pages (`main` / root) → https://marcinszyc.github.io/henriksen
   `gen` (jak w A1, plus `w` = punkty 1–3, `three` = znak < = > (tylko dwie różne liczby cyframi), `o3` = 3 odpowiedzi, np. „30 tysięcy = ▢”, `key` = rozróżnienie powtórek). `mkPick` bierze rodzaje zadań po kolei, `mkQs(temat)` = 12 zadań,
   `mkQs("all")` = po 8 z tematu, z porównywania 11 (27). „Która liczba jest większa?” = `mkTwo` (`o2`, dwie odpowiedzi), zmyłki z samą końcówką = `mkTail`. Zadania i „❌” w lekcjach także z zeszytu dziecka: oś liczbowa (`mkAxis`), suma cyfr, dopełnianie do 10 000, liczby do miliardów. Blokada `lxOk` = `mat:<temat>`, cała kartkówka po trzech lekcjach. Sesja `subj:"mat"`, `cfg:{mode:"kart",topic}` – odpowiedzi to teksty,
   więc szczegóły rodzica, Top 10 i `allHard` biorą tylko `matCalc(s)`. Pomocnicze: `mkN` (odstępy tysięcy), `mkW` (liczba słownie), `mkBad` (typowe błędne zapisy).
+- **Matematyka › Systemy zapisywania liczb** (cały rozdział podręcznika; kafel `#mat-t-sys` nad Kartkówką, widoki `#mats` lista, `#matsv` lekcja; hashe `#systemy`, `#systemy-lekcja`,
+  moduł `mat-sys` z `ask`, puchar `mat-sys`): 9 tematów `SN_TOPICS` w formacie `MK_TOPICS` – sys / por / rach to tematy Kartkówki z dodatkami (`snMore`: zadania `SN_ADD`, akapity lekcji `SN_ADB`
+  przed „Spróbuj sam”; sama Kartkówka bez zmian), nowe: zl (pieniądze), dl (długość), masa, rzym (system rzymski), kal (kalendarz), zeg (zegary i obliczanie czasu). Każdy: lekcja + quiz 12 zadań (`snQs(id)` = `mkPick` + `mkQ`).
+  Sprawdzian „Przed klasówką” = `snQs("all")`, po 3 zadania z tematu (27), otwarty po wszystkich lekcjach. Klucze „rozumiem” `mat:<temat>` wspólne z Kartkówką. `SN_FUN` = Ciekawostki (Majowie, Egipt, system dwójkowy), bez quizu.
+  Sesja `subj:"mat"`, `cfg:{mode:"sysz",topic}` (`matCalc` ją pomija). Jednostki: para `[większa, mniejsza, ile razy]`, wartości liczone w mniejszej, `snMix` zapisuje je w dwóch; `snUnits`, `snAdd`, `snSub` wspólne dla zł, długości i masy;
+  złe odpowiedzi `snV` muszą różnić się wartością, nie zapisem. Rysunki: `snRuler` (linijka), `snCoins`, `snCal` (kartka z kalendarza), `clkSvg`. Rzymskie: `rom(n)`, `romBad` (typowe błędne zapisy). Czas w minutach od północy (`hm`, `snDur`).
 - **Nowa sesja (`#ask`):** najpierw lista zestawów `SETS` (`{id,name,n,cfg,info?}`, brakujące pola z `CFG0`;
   ostatni wynik po `cfg.set` w historii) plus „Poćwicz trudne” (`practice(allHard())`), potem „Ułóż własne”:
   działania, „Liczby do”, licznik `NSTEPS` i zwinięte „Więcej opcji” (dzielenie, dziesiątki, ułamki, zakres a/b/c, inny zakres).

@@ -560,6 +560,8 @@ h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .lx-clk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.lx-clk>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.82rem}.lx-clk span{color:var(--muted);font-weight:700}
 #ena-mix .wm,#enh-mix .wm,#enf-mix .wm,#en-t-learn .wm{font-size:2.9rem}
 .en-clk{display:flex;justify-content:center;margin:2px 0 6px}.en-clk[hidden]{display:none}
+.kc-new{display:inline-block;vertical-align:middle;margin-left:4px;padding:1px 7px;border-radius:7px;background:#ffd43b;color:#212529;font-size:.68rem;font-weight:800;text-transform:uppercase}
+.tile.sn-t{background:linear-gradient(135deg,#0b7285,#5f3dc4)}
 .tile.mk-t{background:linear-gradient(135deg,#e64980,#5f3dc4)}
 .tile.en-t2{background:linear-gradient(135deg,#15aabf,#0b5563)}.tile.en-t3{background:linear-gradient(135deg,#40c057,#2b6b2f)}
 #en .tile .wm{font-size:2.6rem;top:14px}
@@ -676,9 +678,6 @@ h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .kc-phone{position:relative;overflow:hidden;width:60%;margin:0 auto;border:3px solid var(--line);border-radius:22px;background:var(--bg);padding:8px;box-sizing:content-box}
 .kc-inner{width:200%;transform:scale(.5);transform-origin:top left;display:flex;flex-direction:column;gap:12px;pointer-events:none}
 .kc-inner button:disabled{opacity:1}
-.kc-bar.has-ask{border-color:#e8590c}
-.kc-ask{border-left:5px solid #e8590c}.kc-ask .row{width:100%;border:0}.kc-for{align-self:flex-start;background:#e8590c;color:#fff;border-radius:8px;padding:2px 8px;font-weight:800;font-size:.74rem;margin-bottom:3px}
-.kc-peek{background:none;border:0;color:var(--accent);font:inherit;font-weight:800;font-size:.86rem;min-height:44px;padding:0 14px 6px;cursor:pointer;text-align:left}
 .matsi{background:linear-gradient(135deg,#5c7cfa,#3b2bb5)!important}
 .tile.mt{background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 75%,#fff),color-mix(in srgb,var(--gc) 80%,#000))}
 .tile.mt.own-t{background:transparent;border:2px dashed var(--line);color:var(--fg);box-shadow:none}.tile.own-t .wm{color:var(--line)}
@@ -1505,6 +1504,18 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Lekcja</h1></header>
   <div class="lx" id="matkv-body"></div>
 </div>
+<div class="wrap" id="mats" data-vmod="mat-sys" hidden>
+  <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Systemy zapisywania liczb</h1></header>
+  <button type="button" class="tile math pl-t sn-t" id="mats-all"><span class="wm" aria-hidden="true">XIV</span><span class="tt">Przed klasówką</span><small id="mats-all-s"></small></button>
+  <div class="lbl en-sec">📘 Lekcje</div>
+  <div class="tiles2 mat-tiles" id="mats-les"></div>
+  <div class="lbl en-sec">🎯 Ćwicz temat</div>
+  <div class="tiles2 mat-tiles" id="mats-quiz"></div>
+</div>
+<div class="wrap" id="matsv" data-vmod="mat-sys" hidden>
+  <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Lekcja</h1></header>
+  <div class="lx" id="matsv-body"></div>
+</div>
 <div class="wrap" id="nat" hidden>
   <header><button type="button" class="menu-btn" data-back aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Przyroda</h1></header>
   <div id="nat-qsec" data-own="2026-11-30"><div class="lbl en-sec">🎯 Quizy</div>
@@ -1675,10 +1686,10 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
       <li>Rodzic loguje dziecko jeszcze raz: kod rodziny, imię i hasło dziecka.</li>
       <li>Dziecko ustawia nowy PIN.</li></ol>
   </div>
-  <button type="button" class="more lig-help-b hacc" aria-expanded="false" aria-controls="h-acc-4"><span><b>Rodzic: co widzi dziecko i nowe sekcje</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button type="button" class="more lig-help-b hacc" aria-expanded="false" aria-controls="h-acc-4"><span><b>Rodzic: co widzi dziecko</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="lig-help" id="h-acc-4" hidden>
     <ol><li><b>Co widzi dziecko</b> na starcie: wybierz dziecko i włącz albo wyłącz przedmioty, moduły, a w Przyrodzie i Historii także rozdziały. Na końcu <b>Zapisz</b>.</li>
-      <li>Gdy dojdzie nowa sekcja, zobaczysz to na kaflu <b>Co widzi dziecko</b>. W środku, pod przedmiotem, ma pomarańczowy znaczek <b>Tylko dla: imię dziecka</b>. Włącz ją i zapisz – do tego czasu dziecko jej nie widzi.</li>
+      <li>Nowe sekcje są na początku wyłączone. Włącz tę, której potrzebuje Twoje dziecko, i zapisz.</li>
       <li>Masz dwoje dzieci? Każde włączasz osobno: wybierz imię na górze. Zdanie możesz zmienić w każdej chwili; wyniki zostają.</li></ol>
   </div>
   <button type="button" class="more lig-help-b hacc" aria-expanded="false" aria-controls="h-acc-3"><span><b>Dodaj aplikację do ekranu początkowego</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1756,6 +1767,7 @@ try{const t=JSON.parse(localStorage.getItem("henriksen-ustawienia")).theme;if(t=
   <header><button type="button" class="menu-btn" data-back aria-label="Wróć do startu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="grow">Matematyka</h1><div class="right"><button type="button" class="menu-btn" data-menu aria-label="Ustawienia" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></header>
   <div class="cont-row" id="mat-cont-row" hidden><button type="button" class="sbar" id="mat-cont"><span class="si matsi" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="st"><b>Dokończ działania</b><small id="mat-cont-s"></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--muted)"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" class="cont-x" id="mat-drop" aria-label="Nie kończ – porzuć te działania"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button type="button" class="tile math pl-t sn-t" id="mat-t-sys" data-mod="mat-sys" data-new="2026-12-22" hidden><span class="wm" aria-hidden="true">XIV</span><span class="tt">Systemy zapisywania liczb</span><small>Pieniądze, długość, masa, liczby rzymskie, kalendarz, zegar – cały rozdział</small></button>
   <button type="button" class="tile math pl-t mk-t" id="mat-t-kart" data-new="2026-12-02"><span class="wm" aria-hidden="true">3.12</span><span class="tt">Kartkówka 3.12</span><small>System dziesiątkowy, porównywanie liczb, rachunki na dużych liczbach</small></button>
   <div class="lbl en-sec mat-sec">📘 Nauka</div>
   <button type="button" class="tile math pl-t" id="mat-t-learn" data-new="2026-11-08"><span class="wm" aria-hidden="true">╳ ▦ ½</span><span class="tt">Sposoby z całego świata</span><small>Mnożenie kreskami, w kratkę, egipskie, na palcach – i dzielenie</small></button>
@@ -2958,12 +2970,12 @@ const isWrong=(x,t)=>Math.abs(+String(x).replace(",",".")-answer(t))>1e-9;
 const sec=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
 
 /* Nawigacja: start (kafle) / gra / statystyki; przycisk "wstecz" telefonu wraca na start */
-const HASH={home:"",nat:"#przyroda",natv:"#przyroda-lekcja",his:"#historia",hisv:"#historia-opowiastka",matl:"#matematyka-nauka",matlv:"#matematyka-lekcja",matk:"#kartkowka",matkv:"#kartkowka-lekcja",enl:"#angielski-nauka",enlv:"#angielski-lekcja",ena:"#angielski-a1",enh:"#angielski-godziny",enw:"#angielski-czyje",enr:"#angielski-rzeczy",enf:"#angielski-rodzina",lgf:"#flow",lgfg:"#flow-gra",lgt:"#trojki",lgm:"#mosty",lgs:"#mosty-gra",lg:"#lamiglowki",lgb:"#block-out",lgg:"#block-out-gra",szw:"#szachy-wyglad",szrules:"#szachy-zasady",sz:"#szachy",sz3:"#szachy-3d",szl:"#szachy-nauka",szop:"#szachy-otwarcia",szcf:"#szachy-ciekawostki",szz:"#szachy-zadania",szo:"#szachy-gra-wybor",szg:"#szachy-plansza",play:"#gra",stats:"#statystyki",pl:"#polski",plws:"#slowka",plw:"#slowka-gra",pld:"#dyktanda",pldt:"#dyktando",plzs:"#znaczenia",plz:"#znaczenia-gra",plzk:"#slownik",mat:"#matematyka",cups:"#puchary",lig:"#ligi",help:"#pomoc",kidcfg:"#co-widzi-dziecko",ptask:"#zadania",zd:"#zdrowie",reqs:"#prosby",admin:"#administracja",en:"#angielski",ent:"#to-be",enset:"#angielski-cwicz",enq:"#angielski-gra"};
-const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl",matlv:"matlv",matk:"matk",matkv:"matkv",enl:"enl",enlv:"enlv",ena:"ena",enh:"enh",enw:"enw",enr:"enr",enf:"enf",lgf:"lgf",lgfg:"lgfg",lgt:"lgt",lgm:"lgm",lgs:"lgs",lg:"lg",lgb:"lgb",lgg:"lgg",szw:"szw",szrules:"szrules",sz:"sz",sz3:"sz3",szl:"szl",szop:"szop",szcf:"szcf",szz:"szz",szo:"szo",szg:"szg",play:"play",stats:"stats-v",pl:"pl",plws:"plws",plw:"plw",pld:"pld",pldt:"pldt",plzs:"plzs",plz:"plz",plzk:"plzk",mat:"mat",cups:"cups",lig:"lig",help:"help",kidcfg:"kidcfg",ptask:"ptask",zd:"zd",reqs:"reqs",admin:"admin",en:"en",ent:"ent",enset:"enset",enq:"enq"};
+const HASH={home:"",nat:"#przyroda",natv:"#przyroda-lekcja",his:"#historia",hisv:"#historia-opowiastka",matl:"#matematyka-nauka",matlv:"#matematyka-lekcja",matk:"#kartkowka",matkv:"#kartkowka-lekcja",mats:"#systemy",matsv:"#systemy-lekcja",enl:"#angielski-nauka",enlv:"#angielski-lekcja",ena:"#angielski-a1",enh:"#angielski-godziny",enw:"#angielski-czyje",enr:"#angielski-rzeczy",enf:"#angielski-rodzina",lgf:"#flow",lgfg:"#flow-gra",lgt:"#trojki",lgm:"#mosty",lgs:"#mosty-gra",lg:"#lamiglowki",lgb:"#block-out",lgg:"#block-out-gra",szw:"#szachy-wyglad",szrules:"#szachy-zasady",sz:"#szachy",sz3:"#szachy-3d",szl:"#szachy-nauka",szop:"#szachy-otwarcia",szcf:"#szachy-ciekawostki",szz:"#szachy-zadania",szo:"#szachy-gra-wybor",szg:"#szachy-plansza",play:"#gra",stats:"#statystyki",pl:"#polski",plws:"#slowka",plw:"#slowka-gra",pld:"#dyktanda",pldt:"#dyktando",plzs:"#znaczenia",plz:"#znaczenia-gra",plzk:"#slownik",mat:"#matematyka",cups:"#puchary",lig:"#ligi",help:"#pomoc",kidcfg:"#co-widzi-dziecko",ptask:"#zadania",zd:"#zdrowie",reqs:"#prosby",admin:"#administracja",en:"#angielski",ent:"#to-be",enset:"#angielski-cwicz",enq:"#angielski-gra"};
+const VIEWS={home:"home",nat:"nat",natv:"natv",his:"his",hisv:"hisv",matl:"matl",matlv:"matlv",matk:"matk",matkv:"matkv",mats:"mats",matsv:"matsv",enl:"enl",enlv:"enlv",ena:"ena",enh:"enh",enw:"enw",enr:"enr",enf:"enf",lgf:"lgf",lgfg:"lgfg",lgt:"lgt",lgm:"lgm",lgs:"lgs",lg:"lg",lgb:"lgb",lgg:"lgg",szw:"szw",szrules:"szrules",sz:"sz",sz3:"sz3",szl:"szl",szop:"szop",szcf:"szcf",szz:"szz",szo:"szo",szg:"szg",play:"play",stats:"stats-v",pl:"pl",plws:"plws",plw:"plw",pld:"pld",pldt:"pldt",plzs:"plzs",plz:"plz",plzk:"plzk",mat:"mat",cups:"cups",lig:"lig",help:"help",kidcfg:"kidcfg",ptask:"ptask",zd:"zd",reqs:"reqs",admin:"admin",en:"en",ent:"ent",enset:"enset",enq:"enq"};
 let CUR="home";
 // znaczek „nowe” po skosie w rogu kafla: przez 7 dni od data-new="rrrr-mm-dd" (dodawaj przy każdej nowej sekcji)
 // kafel nadrzędny dziedziczy najnowszą datę z kafli w środku (aż do ekranu startowego); ukryte (wyłączone przez rodzica) się nie liczą
-const NEW_TREE={"t-math":["mat-t-kart","mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things","en-t-family"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"],"t-his":[]};
+const NEW_TREE={"t-math":["mat-t-sys","mat-t-kart","mat-t-learn"],"t-en":["en-t-learn","en-t-a1","en-t-time","en-t-whose","en-t-things","en-t-family"],"t-lg":["lg-t-bo","lg-t-br","lg-t-th","lg-t-fl"],"t-sz":["sz-t-open","sz-t-facts"],"t-nat":["nat-qsec"],"t-his":[]};
 function newDate(id){const el=$(id);if(!el||el.hidden) return "";const own=el.dataset.own??(el.dataset.own=el.dataset.new||"");
   return [own,...(NEW_TREE[id]||[]).map(newDate)].reduce((a,b)=>b>a?b:a,"");}
 function newBadges(){const now=Date.now();Object.keys(NEW_TREE).forEach(id=>{const el=$(id);if(!el) return;const d=newDate(id);if(d) el.dataset.new=d; else delete el.dataset.new;
@@ -2987,7 +2999,7 @@ function go(v){
   showView(v);
 }
 addEventListener("popstate",()=>{const v=Object.keys(HASH).find(k=>HASH[k]&&HASH[k]===location.hash)||"home";
-  showView(v==="play"&&!ACTIVE?"home":v==="plw"&&!PW?"plws":v==="pldt"&&!PD?"pld":v==="plz"&&!PZ?"plzs":v==="enq"&&!EN?"en":v==="enset"&&!ENM?"en":v==="szg"&&!SZ?"sz":v==="lgg"&&!BO?"lgb":v==="lgs"&&!BR?"lgm":v==="lgt"&&!TH?"lg":v==="lgfg"&&!FL?"lgf":v==="enlv"&&!LXC?"enl":v==="matlv"&&!MXC?"matl":v==="matkv"&&!MKC?"matk":v==="hisv"&&!HISC?"his":v==="natv"&&!NATC?"nat":v);modGuard();});
+  showView(v==="play"&&!ACTIVE?"home":v==="plw"&&!PW?"plws":v==="pldt"&&!PD?"pld":v==="plz"&&!PZ?"plzs":v==="enq"&&!EN?"en":v==="enset"&&!ENM?"en":v==="szg"&&!SZ?"sz":v==="lgg"&&!BO?"lgb":v==="lgs"&&!BR?"lgm":v==="lgt"&&!TH?"lg":v==="lgfg"&&!FL?"lgf":v==="enlv"&&!LXC?"enl":v==="matlv"&&!MXC?"matl":v==="matkv"&&!MKC?"matk":v==="matsv"&&!SNC?"mats":v==="hisv"&&!HISC?"his":v==="natv"&&!NATC?"nat":v);modGuard();});
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{if(location.hash) history.back(); else showView("home");}));
 // logo aplikacji obok „wstecz” w nagłówku każdego ekranu: od razu na stronę główną (rozpoczęte gry zostają do dokończenia)
 document.querySelectorAll("header [data-back]").forEach(b=>{const h=document.createElement("button");h.type="button";h.className="home-btn";h.setAttribute("aria-label","Strona główna");
@@ -3060,7 +3072,7 @@ let HARD=[];
 let SUBJ="all",parOpen=false;
 const SUBJ_SOON={};
 const subjOf=s=>s.subj||"mat"; // starsze sesje są z matematyki
-const matCalc=s=>subjOf(s)==="mat"&&!(s.cfg&&s.cfg.mode==="kart"); // same działania (kartkówka ma odpowiedzi tekstowe)
+const matCalc=s=>subjOf(s)==="mat"&&!(s.cfg&&["kart","sysz"].includes(s.cfg.mode)); // same działania (kartkówka i „Systemy” mają odpowiedzi tekstowe)
 const dayKey=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();};
 const addDays=(k,n)=>{const d=new Date(k);d.setDate(d.getDate()+n);return d.getTime();};
 const zadan=n=>n===1?"zadanie":n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?"zadania":"zadań";
@@ -3349,7 +3361,7 @@ function plLiveNow(){
 }
 function plShow(v){
   if(v==="pl") renderPl();
-  if(v==="szw") renderSzw();if(v==="szrules"){SZR={kid:SZR.kid,prefs:null,sec:SZR.sec};renderSzRules();}document.querySelectorAll("[data-lgr]").forEach(b=>{b.hidden=!(ME&&ME.role==="parent");});if(v==="ena") renderEnA1();if(v==="enh") renderEnH();if(v==="enw") renderEnW();if(v==="enr") renderEnR();if(v==="enf") renderEnF();if(v==="enl") renderEnl();if(v==="matl") renderMatl();if(v==="matk") renderMk();if(v==="his") renderHis();if(v==="nat") renderNat();if(v!=="hisv"&&v!=="natv"){try{hisStop();}catch(e){}}if(v==="lg") renderLg();if(v==="lgb") renderLgb();if(v==="lgm") renderLgm();if(v==="lgf") renderLgf();try{if(v!=="lgs"&&BR&&BR.S) brStop();}catch(e){} /* zawsze świeże cele i ustawienia dziecka (np. po dodaniu celu) */if(v!=="szg") szHush();else szFace();if(v==="sz"){SZ3D=false;renderSz();}if(v==="sz3"){SZ3D=true;renderSz();}if(v==="szl") renderSzl();if(v==="szop") renderSzop();if(v==="szcf") renderSzcf();
+  if(v==="szw") renderSzw();if(v==="szrules"){SZR={kid:SZR.kid,prefs:null,sec:SZR.sec};renderSzRules();}document.querySelectorAll("[data-lgr]").forEach(b=>{b.hidden=!(ME&&ME.role==="parent");});if(v==="ena") renderEnA1();if(v==="enh") renderEnH();if(v==="enw") renderEnW();if(v==="enr") renderEnR();if(v==="enf") renderEnF();if(v==="enl") renderEnl();if(v==="matl") renderMatl();if(v==="matk") renderMk();if(v==="mats") renderSn();if(v==="his") renderHis();if(v==="nat") renderNat();if(v!=="hisv"&&v!=="natv"){try{hisStop();}catch(e){}}if(v==="lg") renderLg();if(v==="lgb") renderLgb();if(v==="lgm") renderLgm();if(v==="lgf") renderLgf();try{if(v!=="lgs"&&BR&&BR.S) brStop();}catch(e){} /* zawsze świeże cele i ustawienia dziecka (np. po dodaniu celu) */if(v!=="szg") szHush();else szFace();if(v==="sz"){SZ3D=false;renderSz();}if(v==="sz3"){SZ3D=true;renderSz();}if(v==="szl") renderSzl();if(v==="szop") renderSzop();if(v==="szcf") renderSzcf();
   if(window.S3&&v!=="szg") S3.pause();if(v==="szz") renderSzz();if(v==="szo") renderSzo();
   if(v==="plws") renderPws();
   if(v==="pld") renderPd();
@@ -5188,7 +5200,7 @@ function lxOpen(id){const l=LX.find(x=>x.id===id);if(!l) return;LXC=l;
   go("enlv");}
 $("enl-list").addEventListener("click",e=>{const b=e.target.closest("[data-lx]");if(b) lxOpen(b.dataset.lx);});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-okk]");if(!b) return;const k=b.dataset.okk,s=k.split(":")[0];okSet(k);sfx("cheer");
-  if(s==="en"&&LXC) $("lx-end").innerHTML=lxEnd(LXC);else if(s==="his"&&HISC) $("his-end").innerHTML=hisEnd(HISC);else if(s==="mat"&&MKC) $("mk-end").innerHTML=mkEnd(MKC);else if(s==="nat"&&NATC) $("nat-end").innerHTML=natEnd(NATC);
+  if(s==="en"&&LXC) $("lx-end").innerHTML=lxEnd(LXC);else if(s==="his"&&HISC) $("his-end").innerHTML=hisEnd(HISC);else if(s==="mat"&&CUR==="matsv") $("sn-end").innerHTML=snEnd(SNC);else if(s==="mat"&&MKC) $("mk-end").innerHTML=mkEnd(MKC);else if(s==="nat"&&NATC) $("nat-end").innerHTML=natEnd(NATC);
   toast(s==="nat"?"Super, lekcja zaliczona ✓":"🔓 Quiz odblokowany!");});
 $("enlv-body").addEventListener("click",e=>{if(!e.target.closest("#lx-quiz")||!LXC) return;if(LXC.quiz==="tobe") go("ent"); else if(LXC.quiz==="slowka"||LXC.quiz==="zdania"){ENM=LXC.quiz;go("enset");} else if(LXC.quiz==="czas") go("enh"); else if(LXC.quiz==="whose") go("enw"); else if(LXC.quiz==="things") go("enr"); else if(LXC.quiz==="family") go("enf"); else a1Start(LXC.quiz);});
 // na ekranie każdego quizu: przycisk do lekcji z tymi zasadami
@@ -5485,6 +5497,295 @@ $("matk-les").addEventListener("click",e=>{const b=e.target.closest("[data-l]");
 $("matk-quiz").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&!mkNeed(MK_BY[b.dataset.t])) mkStart(b.dataset.t);});
 $("matk-all").addEventListener("click",()=>{if(!mkNeed(MK_TOPICS.find(t=>!mkOk(t.id)))) mkStart("all");});
 $("matkv-body").addEventListener("click",e=>{if(e.target.closest("#mk-quiz")&&MKC) mkStart(MKC.id);});
+
+/* --- Matematyka: „Systemy zapisywania liczb” (cały rozdział podręcznika do klasy 4) ---
+   9 tematów SN_TOPICS w tym samym formacie co MK_TOPICS (mkPick, mkQ): 3 pierwsze = tematy Kartkówki + dodatki (snMore), 6 nowych.
+   Quiz enStart, sesja subj:"mat", cfg:{mode:"sysz",topic}; topic "all" = sprawdzian „Przed klasówką” (po 3 zadania z tematu).
+   Klucze „rozumiem” mat:<temat> są wspólne z Kartkówką. Moduł mat-sys czeka na decyzję rodzica (ask). Ciekawostki (SN_FUN) bez quizu.
+   Jednostki: para [większa, mniejsza, ile razy]; wartości liczone w mniejszej, snMix zapisuje je w dwóch jednostkach. */
+const SN_NEW="2026-12-22",NB="\u00a0";
+const snMix=(v,[A,B,k])=>{const a=Math.floor(v/k),b=v%k;return [a||!b?mkN(a)+NB+A:"",b?b+NB+B:""].filter(Boolean).join(" ");};
+// złe odpowiedzi z wartości: różne od dobrej, dodatnie, całkowite, zapisane przez f
+const snV=(c,V,f)=>shuffle([...new Set(V)].filter(x=>x>0&&x!==c&&Number.isInteger(x))).map(f);
+const snSmall=(k,five)=>five?mxR(1,19)*5:k===10?mxR(1,9):a1R([()=>mxR(1,9),()=>mxR(1,k/10-1)*10,()=>mxR(11,k-1)])();
+// zamiana jednostek – wspólna dla długości, masy i pieniędzy
+const snUnits=(P,five)=>[
+  ()=>{const [A,B,k]=a1R(P),n=mxR(2,k===1000?15:30),c=n*k;return {lab:"Zamień jednostki",q:`${n}${NB}${A} = ▢${NB}${B}`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100]),why:`1${NB}${A} = ${mkN(k)}${NB}${B}, więc ${n} × ${mkN(k)} = <b>${mkN(c)}${NB}${B}</b>.`,w:2};},
+  ()=>{const [A,B,k]=a1R(P),n=mxR(2,k===1000?15:40),v=n*k;return {lab:"Zamień jednostki",q:`${mkN(v)}${NB}${B} = ▢${NB}${A}`,c:mkN(n),bad:mkNb(n,[n*10,n*100,n/10,n*1000]),why:`${mkN(k)}${NB}${B} = 1${NB}${A}, więc ${mkN(v)} : ${mkN(k)} = <b>${n}${NB}${A}</b>.`,w:2};},
+  ()=>{const [A,B,k]=a1R(P),n=mxR(2,9),r=snSmall(k,five),c=n*k+r;return {lab:"Zamień jednostki",q:`${n}${NB}${A} ${r}${NB}${B} = ▢${NB}${B}`,c:mkN(c),bad:mkNb(c,[+`${n}${r}`,n*k*10+r,n*k+r*10,n*k/10+r]),why:`${n}${NB}${A} = ${mkN(n*k)}${NB}${B} i jeszcze ${r}: ${mkN(n*k)} + ${r} = <b>${mkN(c)}${NB}${B}</b>.`,w:3};},
+  ()=>{const U=a1R(P),[A,B,k]=U,n=mxR(1,9),r=snSmall(k,five),c=n*k+r;return {lab:"Zapisz w dwóch jednostkach",q:`${mkN(c)}${NB}${B} = ▢`,c:snMix(c,U),bad:snV(c,[n*k+r*10,n*10*k+r,(n+1)*k+r,r<k&&n!==r?r*k+n:0],v=>snMix(v,U)),why:`${mkN(c)} = ${mkN(n*k)} + ${r}, a ${mkN(n*k)}${NB}${B} = ${n}${NB}${A}. Razem <b>${snMix(c,U)}</b>.`,w:3};},
+  ()=>{const [A,B,k]=a1R(P),n=mxR(2,9),r=five?a1R([5,20,40,60]):k===10?mxR(1,9):a1R([mxR(1,9),mxR(1,9)*10]),x=n*k+r,y=a1R([x,x,+`${n}${r}`,n*k+r*10,x-a1R([1,10])]),c=x<y?"<":x>y?">":"=";
+    return {lab:"Wstaw znak",q:`${n}${NB}${A} ${r}${NB}${B} ▢ ${mkN(y)}${NB}${B}`,c,bad:["<","=",">"].filter(z=>z!==c),three:true,why:`Zamień na tę samą jednostkę: ${n}${NB}${A} ${r}${NB}${B} = ${mkN(x)}${NB}${B}, więc ${mkN(x)} ${mkLt(c)} ${mkN(y)}.`,w:2};},
+];
+// dodawanie i odejmowanie w dwóch jednostkach (zawsze z przejściem przez pełną większą jednostkę)
+const snAdd=(P,st)=>()=>{const U=a1R(P()),[A,B,k]=U,s=st||k/(k===1000?10:k===100?20:10),m=k/s,r1=mxR(Math.ceil(m/2),m-1)*s,r2=mxR(m-r1/s,m-1)*s,a=mxR(2,9)*k+r1,b=mxR(1,6)*k+r2,c=a+b;
+  return {lab:"Dodaj",q:`${snMix(a,U)} + ${snMix(b,U)}`,c:snMix(c,U),bad:snV(c,[c-k,c+k,c+s,c-s,c+k/10*2],v=>snMix(v,U)),why:`${B}: ${r1} + ${r2} = ${mkN(r1+r2)}, czyli ${snMix(r1+r2,U)}. Razem z pełnymi (${A}): <b>${snMix(c,U)}</b>.`,w:3};};
+const snSub=(P,st)=>()=>{const U=a1R(P()),[A,B,k]=U,s=st||k/(k===1000?10:k===100?20:10),m=k/s,r1=mxR(0,m-2)*s,r2=mxR(r1/s+1,m-1)*s,q2=mxR(1,5),q1=q2+mxR(2,5),a=q1*k+r1,b=q2*k+r2,c=a-b;
+  return {lab:"Odejmij",q:`${snMix(a,U)} − ${snMix(b,U)}`,c:snMix(c,U),bad:snV(c,[c+k,c-k,c+s,c-s,(q1-q2)*k+(r2-r1)],v=>snMix(v,U)),why:`Zamień 1${NB}${A} na ${mkN(k)}${NB}${B}: ${q1-1}${NB}${A} ${mkN(k+r1)}${NB}${B} − ${q2}${NB}${A} ${r2}${NB}${B} = <b>${snMix(c,U)}</b>.`,w:3};};
+const snStory=L=>()=>{const [q,c,why,bad]=a1R(L)();return {lab:"Zadanie z treścią",q,c,bad,why,w:3};};
+const snWhich=(L,U)=>()=>{const [t,n,u]=a1R(L);return {lab:"Jaka jednostka pasuje?",q:`${t}: ${mkN(n)} ▢`,c:u,bad:U.filter(x=>x!==u),why:`${t}: <b>${mkN(n)}${NB}${u}</b>. Wyobraź sobie tę rzecz i sprawdź, czy wynik ma sens.`,w:1};};
+const snFact=L=>()=>{const x=a1R(L);return {lab:"Co zapamiętałeś?",q:x[0],c:x[1],bad:x[2],why:x[3],w:x[4]||1};};
+
+/* pieniądze */
+const ZL=["zł","gr",100],zlF=v=>snMix(v,ZL);
+const snCoin=v=>{const z=v>=100,c=v===500?["#d8dee6","#e2b93b"]:v===200?["#e2b93b","#d8dee6"]:v>=10?["#ccd3db","#dfe4ea"]:["#d9a441","#eac06a"],s=z?56:46;
+  return `<span style="width:${s}px;height:${s}px;border-radius:50%;background:${c[1]};border:6px solid ${c[0]};box-shadow:0 1px 4px rgba(0,0,0,.45);color:#212529;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;box-sizing:border-box"><b style="font-size:${z?19:15}px">${z?v/100:v}</b><small style="font-size:10px">${z?"zł":"gr"}</small></span>`;};
+const snCoins=L=>`<span style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${L.map(snCoin).join("")}</span>`;
+// najmniejsza liczba banknotów 200, 50 i 20 zł na kwotę: [ile, rozpiska] albo null
+const snNotes=t=>{let b=null;for(let a=0;a*200<=t;a++) for(let f=0;a*200+f*50<=t;f++){const r=t-a*200-f*50;if(r%20) continue;const w=r/20,n=a+f+w;if(!b||n<b[0]) b=[n,[a&&`${a} × 200 zł`,f&&`${f} × 50 zł`,w&&`${w} × 20 zł`].filter(Boolean).join(" + ")];}return b;};
+const SN_ZL=[
+  ()=>{const n=mxR(3,6),p=mxR(5,19)*50-10*mxR(0,3),c=n*p;return [`Ile zapłacisz za ${n} ${mkForm(n,"zeszyt","zeszyty","zeszytów")} po ${zlF(p)}?`,zlF(c),`${n} × ${Math.floor(p/100)} zł = ${n*Math.floor(p/100)} zł i ${n} × ${p%100} gr = ${zlF(n*(p%100))}. Razem <b>${zlF(c)}</b>.`,snV(c,[c+100,c-100,c+50,c-p,c+10],zlF)];},
+  ()=>{const p=mxR(4,16)*50+(Math.random()<.5?20:0),c=p*3/2;return [`1 kg jabłek kosztuje ${zlF(p)}. Ile kosztuje półtora kilograma?`,zlF(c),`Pół kilograma to ${zlF(p/2)}, więc ${zlF(p)} + ${zlF(p/2)} = <b>${zlF(c)}</b>.`,snV(c,[p*2,p/2,c+100,c-50,p+50],zlF)];},
+  ()=>{const n=a1R([20,40,50,120,150,200,350]),m=a1R([10,20,50]),c=n*m/100;return [`${n} monet po ${m} gr – ile to złotych?`,mkN(c)+NB+"zł",`${n} × ${m} gr = ${mkN(n*m)} gr, a 100 gr = 1 zł, więc <b>${mkN(c)} zł</b>.`,snV(c,[c*10,c*100,c/10,c+5,c*2],v=>mkN(v)+NB+"zł")];},
+  ()=>{const a=mxR(3,9),b=mxR(3,9),f=mxR(2,8),c=a*100+b*50+f*20;return [`W kasie jest ${a} ${mkForm(a,"banknot","banknoty","banknotów")} po 100 zł, ${b} po 50 zł i ${f} po 20 zł. Ile to razem?`,mkN(c)+NB+"zł",`${a*100} + ${b*50} + ${f*20} = <b>${mkN(c)} zł</b>.`,snV(c,[c+50,c-50,c+100,c-20,c+20],v=>mkN(v)+NB+"zł")];},
+  ()=>{const s=mxR(4,9)*50,x=mxR(3,7)*10,y=x+mxR(1,2)*10,t=a1R([10,20]),A=s+x*t,B=y*t,c=Math.abs(A-B);if(!c) return SN_ZL[0]();return [`Hulajnoga „Mig”: ${zlF(s)} na start i ${x} gr za minutę. „Fru”: bez opłaty na start, ${y} gr za minutę. O ile taniej wyjdzie tańsza, gdy jedziesz ${t} minut?`,zlF(c),`„Mig”: ${zlF(s)} + ${zlF(x*t)} = ${zlF(A)}. „Fru”: ${zlF(B)}. Różnica: <b>${zlF(c)}</b>.`,snV(c,[c+100,c+50,s,Math.abs(c-50),(y-x)*t,c+20],zlF)];},
+  ()=>{const a=mxR(6,9)*10,b=a-10*mxR(1,3),n=a1R([10,20,30]),c=(a-b)*n/100;return [`Wafelek kosztuje na straganie ${a} gr, a w sklepie ${b} gr. Ile zaoszczędzisz, kupując ${n} wafelków w sklepie?`,c+NB+"zł",`Na jednym oszczędzasz ${a-b} gr, więc ${n} × ${a-b} gr = ${n*(a-b)} gr = <b>${c} zł</b>.`,snV(c,[c*10,c+1,c+2,c*2,c+5],v=>v+NB+"zł")];},
+];
+const SN_ZLG=[...snUnits([ZL],true),snAdd(()=>[ZL],10),snSub(()=>[ZL],10),
+  ()=>{const t=a1R([1000,2000,5000,10000]),c0=mxR(7,Math.min(t*.8,2500)/5)*5,c=c0%100?c0:c0+35,p=t-c,d=100-p%100;
+    return {lab:"Ile reszty?",q:`Zakupy: ${zlF(p)}. Płacisz ${t/100} zł. Ile dostaniesz reszty?`,c:zlF(c),bad:snV(c,[c+100,c-100,c+10,c-10,c+50],zlF),why:p%100?`Dopełniaj: ${d} gr do ${Math.ceil(p/100)} zł${t/100-Math.ceil(p/100)?` i jeszcze ${t/100-Math.ceil(p/100)} zł do ${t/100} zł`:""}. Reszta: <b>${zlF(c)}</b>.`:`${t/100} zł − ${zlF(p)} = <b>${zlF(c)}</b>.`,w:3};},
+  ()=>{const L=Array.from({length:mxR(4,6)},()=>a1R([500,200,100,50,50,20,20,10,5])).sort((a,b)=>b-a),c=L.reduce((a,b)=>a+b,0);return {lab:"Policz monety",pic:snCoins(L),q:"Ile to pieniędzy?",key:L.join(),c:zlF(c),bad:snV(c,[c+10,c-10,c+100,c-100,c+20,c+50],zlF),why:`${L.map(zlF).join(" + ")} = <b>${zlF(c)}</b>. Najpierw złote, potem grosze.`,w:2};},
+  ()=>{const t=a1R([90,110,130,160,170,180,210,230,260,280,310,330,360,380,390,410,430,460,580,650]),[c,s]=snNotes(t);return {lab:"Bankomat",q:`Bankomat ma banknoty 200 zł, 50 zł i 20 zł. Ile co najmniej banknotów wypłaci na ${t} zł?`,c:String(c),bad:snV(c,[c+1,c-1,c+2,c+3],String),why:`${t} zł = ${s}, czyli <b>${c}</b> ${mkForm(c,"banknot","banknoty","banknotów")}. Mniej się nie da.`,w:3};},
+  ()=>{const S=new Set();while(S.size<4) S.add(mxR(2,60)*50);const V=[...S],g=v=>v%100||Math.random()<.5?mkN(v)+NB+"gr":v/100+NB+"zł",T=V.map(v=>[g(v),v]),mx=Math.random()<.5,s=T.slice().sort((a,b)=>a[1]-b[1]),c=mx?s[3]:s[0];
+    return {lab:"Porównaj kwoty",q:mx?"Która kwota jest największa?":"Która kwota jest najmniejsza?",key:c[0],c:c[0],bad:T.filter(x=>x!==c).map(x=>x[0]),why:`Zamień wszystko na jedną jednostkę: ${s.map(x=>zlF(x[1])).join(" &lt; ")}.`,w:2};},
+  snStory(SN_ZL),snStory(SN_ZL)];
+
+/* długość */
+const LEN=[["cm","mm",10],["dm","cm",10],["m","cm",100],["km","m",1000]],LEN2=[["cm","mm",10],["m","cm",100],["km","m",1000]];
+// linijka 0–10 cm z kredką od a do b (w mm)
+const snRuler=(a,b)=>{const X=m=>(15+m*3).toFixed(1),t=Math.min(24,(b-a)*.9),e=15+b*3;let s="";
+  for(let m=0;m<=100;m++) s+=`<path d="M${X(m)} 46v${m%10===0?16:m%5===0?11:7}" stroke="#495057" stroke-width="${m%10===0?1.8:1}"/>`+(m%10===0?`<text x="${X(m)}" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#212529">${m/10}</text>`:"");
+  return `<svg viewBox="0 0 330 92" width="330" style="max-width:100%;height:auto" role="img" aria-label="Linijka i kredka" font-family="system-ui"><rect x="4" y="44" width="322" height="44" rx="6" fill="#ffe8a1" stroke="#e0a800"/>${s}<path d="M${X(a)} 16H${e-t}L${e} 26L${e-t} 36H${X(a)}z" fill="#e03131"/><path d="M${e-t} 16L${e} 26L${e-t} 36z" fill="#ffd8a8"/><path d="M${e-t/3} 22.7L${e} 26L${e-t/3} 29.3z" fill="#e03131"/><path d="M${X(a)} 14V46M${e} 24V46" stroke="#1c7ed6" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`;};
+const SN_DL=[
+  ()=>{const n=a1R([2,4,6,8,10,12]),c=n*1000/400;return [`Bieżnia ma 400 m. Ile okrążeń zrobi zawodnik na dystansie ${n} km?`,String(c),`${n} km = ${mkN(n*1000)} m, a ${mkN(n*1000)} : 400 = <b>${c}</b>.`,snV(c,[c*2,c+5,c*10,n*4,c-1],String)];},
+  ()=>{const a=mxR(11,29)*100,b=mxR(2,9)*100,U=LEN[3],c=2*(a+b);return [`Do szkoły idziesz ${snMix(a,U)} polną drogą i ${b} m chodnikiem. Ile przejdziesz tam i z powrotem?`,snMix(c,U),`W jedną stronę: ${snMix(a+b,U)}. W obie: 2 × ${mkN(a+b)} m = ${mkN(c)} m = <b>${snMix(c,U)}</b>.`,snV(c,[a+b,c+1000,c-1000,c+100,2*a+b],v=>snMix(v,U))];},
+  ()=>{const n=a1R([100,200,300,400]),l=a1R([10,12,15,20]),c=n*l/1000,f=v=>snMix(v,LEN[3]);return [`W korku stoi ${n} ciężarówek, każda ma ${l} m długości. Jaka długa jest kolejka (bez przerw między autami)?`,f(n*l),`${n} × ${l} m = ${mkN(n*l)} m = <b>${f(n*l)}</b>.`,snV(n*l,[n*l*10,n*l/10,n*l+500,n*l+1000],f)];},
+  ()=>{const U=LEN2[0],v=mxR(1,4)*10+mxR(1,9),c=v*10,M=["cm","mm",10];return [`Odcinek ma ${snMix(v,U)}. Ile ma odcinek 10 razy dłuższy?`,`${v}${NB}cm`,`${snMix(v,U)} = ${v} mm, a 10 × ${v} mm = ${v*10} mm = <b>${v} cm</b>.`,[snMix(Math.floor(v/10)*100+v%10,U),snMix(Math.floor(v/10)*10+v%10*10,U),`${v}${NB}dm`,`${v}${NB}mm`]];},
+  ()=>{const a=mxR(3,9)*100+mxR(1,9)*10,p=mxR(2,8)*10+5,U=LEN[2],c=a-p;return [`Z deski o długości ${snMix(a,U)} odcięto kawałek ${p} cm. Ile zostało?`,snMix(c,U),`${snMix(a,U)} = ${a} cm, ${a} − ${p} = ${c} cm = <b>${snMix(c,U)}</b>.`,snV(c,[c+100,a+p,c+10,c-10,c-100],v=>snMix(v,U))];},
+  ()=>{const g=mxR(11,29)*100,w=g+mxR(8,25)*100,d=mxR(8,24)*100,U=LEN[3],f=v=>snMix(v,U);return Math.random()<.5?[`Od dębu do groty jest ${f(d)}, a od dębu w drugą stronę do wodospadu ${f(w)}. Ile jest z groty do wodospadu?`,f(d+w),`Dąb stoi pomiędzy, więc dodaj: ${mkN(d)} m + ${mkN(w)} m = <b>${f(d+w)}</b>.`,snV(d+w,[Math.abs(w-d),d+w+1000,d+w-1000,d+w+100],f)]
+      :[`Ze szlaku: do skały ${f(g)}, a dalej tą samą drogą do wodospadu ${f(w)} (licząc od ciebie). Ile jest ze skały do wodospadu?`,f(w-g),`${mkN(w)} m − ${mkN(g)} m = <b>${f(w-g)}</b>.`,snV(w-g,[w+g,w-g+1000,w-g+100,w-g-100],f)];},
+];
+const SN_DLG=[...snUnits(LEN),snUnits(LEN)[2],snAdd(()=>LEN2),snSub(()=>LEN2),
+  ()=>{const a=Math.random()<.45?mxR(1,3)*10:0,b=a+mxR(25,95-a),c=b-a,U=LEN[0];return {lab:"Zmierz linijką",pic:snRuler(a,b),q:"Jaką długość ma kredka?",key:a+"/"+b,c:snMix(c,U),bad:snV(c,[a?b:c+10,c+1,c-1,c-10,c+5],v=>snMix(v,U)),why:a?`Kredka nie zaczyna się od zera! Od ${a/10} cm do ${snMix(b,U)} jest <b>${snMix(c,U)}</b>.`:`Pełne centymetry: ${Math.floor(c/10)}, potem małe kreski: ${c%10}. Razem <b>${snMix(c,U)}</b> = ${c} mm.`,w:2};},
+  snWhich([["Długość buta",28,"cm"],["Długość biedronki",8,"mm"],["Wysokość drzwi",2,"m"],["Droga z miasta do miasta",160,"km"],["Wzrost czwartoklasisty",140,"cm"],["Długość Wisły",1047,"km"],["Grubość monety",2,"mm"],["Długość boiska",100,"m"],["Długość ołówka",17,"cm"],["Wysokość bloku",30,"m"],["Szerokość ulicy",8,"m"],["Długość mrówki",5,"mm"]],["mm","cm","m","km"]),
+  snFact([["Ćwierć metra to ile centymetrów?","25",["4","40","50"],"1 m = 100 cm, a 100 : 4 = <b>25</b> cm.",2],["Pół kilometra to ile metrów?","500",["50","5 000","250"],"1 km = 1 000 m, połowa to <b>500</b> m.",2],["Półtora metra to ile centymetrów?","150",["105","15","1 050"],"100 cm + 50 cm = <b>150</b> cm.",2],["Pół metra to ile milimetrów?","500",["50","5 000","250"],"Pół metra = 50 cm, a 50 × 10 = <b>500</b> mm.",2],["Ile decymetrów ma metr?","10",["100","1 000","1"],"1 m = 10 dm = 100 cm."],["Co jest najdłuższe?","2 m",["150 cm","18 dm","1 900 mm"],"Zamień na centymetry: 200, 150, 180 i 190. Najwięcej to <b>2 m</b>.",2],["Co jest najkrótsze?","45 mm",["5 cm","1 dm","4 cm 8 mm"],"W milimetrach: 45, 50, 100 i 48. Najmniej to <b>45 mm</b>.",2]]),
+  snStory(SN_DL),snStory(SN_DL)];
+
+/* masa */
+const MAS=[["dag","g",10],["kg","dag",100],["kg","g",1000],["t","kg",1000]],MAS2=[["kg","dag",100],["kg","g",1000],["t","kg",1000]];
+const SN_MA=[
+  ()=>{const m=mxR(3,6)*10,c=mxR(1,3)*100,b=mxR(2,5)*5,s=m+c/10+b;return [`Ciasto: ${m} dag mąki, ${c} g cukru i ${b} dag masła. Ile to waży razem?`,s+NB+"dag",`${c} g = ${c/10} dag, więc ${m} + ${c/10} + ${b} = <b>${s} dag</b>.`,snV(s,[m+c+b,s+10,s-10,m+b,s*10],v=>v+NB+"dag")];},
+  ()=>{const k=mxR(2,6),p=a1R([100,200,250]),c=k*1000/p;return [`Ile porcji po ${p} g wyjdzie z ${k} kg pieczeni?`,String(c),`${k} kg = ${mkN(k*1000)} g, a ${mkN(k*1000)} : ${p} = <b>${c}</b>.`,snV(c,[c*10,c+2,c+5,c*2,c/10],String)];},
+  ()=>{const n=mxR(12,45)*10,t=mxR(2,6),c=n+t*10;return [`Czekoladki: masa netto ${n} g, puste pudełko waży ${t} dag. Jaka jest masa brutto?`,c+NB+"g",`Brutto = netto + opakowanie: ${n} g + ${t*10} g = <b>${c} g</b>.`,snV(c,[n+t,n-t*10,c+10,n+t*100],v=>v+NB+"g")];},
+  ()=>{const n=a1R([20,50,100]),w=a1R([2,3]),t=mxR(8,25),g=n*w+t*10,c=t;return [`Torebka herbaty waży ${w} g. Puszka z ${n} torebkami waży ${g%10?g+" g":g/10+" dag"}. Ile waży pusta puszka?`,c+NB+"dag",`Herbata: ${n} × ${w} g = ${n*w} g = ${n*w/10} dag. ${g/10} − ${n*w/10} = <b>${c} dag</b>.`,snV(c,[g/10,n*w/10,c+10,c*10,c+2,c-3],v=>v+NB+"dag")];},
+  ()=>{const a=mxR(5,8),x=mxR(31,45)*100,y=mxR(31,45)*100,s=a*1000+x+y,U=MAS[3];return [`Ciężarówka waży ${a} t i wiezie dwa słonie: ${mkN(x)} kg i ${mkN(y)} kg. Ile waży całość?`,snMix(s,U),`${mkN(a*1000)} + ${mkN(x)} + ${mkN(y)} = ${mkN(s)} kg = <b>${snMix(s,U)}</b>.`,snV(s,[x+y,s+1000,s-1000,s+100],v=>snMix(v,U))];},
+  ()=>{const [m,n]=a1R([[5,300],[5,400],[10,150],[10,200],[8,250]]),c=n;return [`Kret waży ${m} dag, a ryś ${m*n/100} kg. Ile razy ryś jest cięższy?`,String(c),`Zamień na dekagramy: ${mkN(m*n)} : ${m} = <b>${c}</b>.`,snV(c,[c*10,c/10,c*2,c+5,c*5],mkN)];},
+  ()=>{const n=a1R([20,40,60,100,200]),c=n*5;return [`Moneta 1 zł waży 5 g. Ile waży ${n} takich monet?`,snMix(c,MAS[0]),`${n} × 5 g = ${mkN(c)} g = <b>${snMix(c,MAS[0])}</b>.`,snV(c,[c*10,c+50,c*2,c+100,c/5],v=>snMix(v,MAS[0]))];},
+];
+const SN_MAG=[...snUnits(MAS),snUnits(MAS)[2],snAdd(()=>MAS2),snSub(()=>MAS2),
+  snWhich([["Słoń",5,"t"],["Jabłko",15,"dag"],["Pies",12,"kg"],["Moneta 1 zł",5,"g"],["Kostka masła",20,"dag"],["Arbuz",4,"kg"],["Autobus",12,"t"],["Kartka papieru",5,"g"],["Dorosły człowiek",70,"kg"],["Pomidor",15,"dag"],["Wagon tramwaju",20,"t"],["Butelka z litrem wody – sama woda",1,"kg"]],["g","dag","kg","t"]),
+  snFact([["Ćwierć kilograma to ile dekagramów?","25",["4","40","250"],"1 kg = 100 dag, a 100 : 4 = <b>25</b> dag.",2],["Pół kilograma to ile gramów?","500",["50","5 000","250"],"1 kg = 1 000 g, połowa to <b>500</b> g.",2],["Masa towaru bez opakowania to masa…","netto",["brutto","tara","dag"],"Netto – sam towar, brutto – z opakowaniem, tara – samo opakowanie."],["Masa towaru z opakowaniem to masa…","brutto",["netto","tara","tona"],"Brutto = netto + tara."],["Tara to masa…","samego opakowania",["samego towaru","towaru z opakowaniem","jednej tony"],"Tara – puste pudełko, puszka albo skrzynka."],
+    ["Co waży więcej niż 1 kg?","120 dag",["900 g","99 dag","780 g"],"120 dag = 1 kg 20 dag. Reszta to mniej niż 1 000 g.",2],["Co waży mniej niż ćwierć kilograma?","20 dag",["250 g","30 dag","1 000 g"],"Ćwierć kilograma to 25 dag = 250 g. 20 dag to mniej.",2],["Ile waży pół litra wody?","500 g",["50 g","5 kg","100 g"],"Litr wody waży 1 kg, więc pół litra – <b>pół kilograma, czyli 500 g</b>.",2]]),
+  snStory(SN_MA),snStory(SN_MA)];
+
+/* system rzymski */
+const SN_R=[["M",1000],["CM",900],["D",500],["CD",400],["C",100],["XC",90],["L",50],["XL",40],["X",10],["IX",9],["V",5],["IV",4],["I",1]];
+const rom=n=>SN_R.reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},"");
+const romSum=n=>{const o=[];SN_R.forEach(([r,v])=>{while(n>=v){o.push(`${r} (${v})`);n-=v;}});return o.join(" + ");};
+// typowe błędne zapisy, a gdy ich mało – sąsiednie liczby
+const romBad=n=>{const r=rom(n),E=[["CM","DCCCC"],["CD","CCCC"],["XC","LXXXX"],["XL","XXXX"],["IX","VIIII"],["IV","IIII"],["CM","MC"],["CD","DC"],["XC","CX"],["XL","LX"],["IX","XI"],["IV","VI"]].filter(e=>r.includes(e[0])).map(e=>r.replace(e[0],e[1]));
+  if(n%50===49) E.push(rom(n-49)+"IL");if(n%100===99) E.push(rom(n-99)+"IC");
+  return [...shuffle([...new Set(E)]).slice(0,2),...shuffle([n+1,n-1,n+5,n+10,n-10,n>100?n+100:n+2].filter(x=>x>0&&x<4000)).map(rom)].filter(x=>x!==r);};
+const snRn=()=>a1R([()=>mxR(4,39),()=>mxR(4,39),()=>mxR(40,99),()=>mxR(40,99),()=>mxR(100,999),()=>mxR(1000,2100)])();
+const SN_ORD=["","pierwszy","drugi","trzeci","czwarty","piąty","szósty","siódmy","ósmy","dziewiąty","dziesiąty","jedenasty","dwunasty","trzynasty","czternasty","piętnasty","szesnasty","siedemnasty","osiemnasty"];
+const SN_MN=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
+const SN_MG=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+const SN_RZG=[
+  ()=>{const n=snRn();return {lab:"Odczytaj",q:rom(n),c:mkN(n),bad:mkNb(n,[n+2,n-2,n+10,n>10?n-10:n+5,n>100?n+100:n+1,n>100?n-100:n+20]),why:`${romSum(n)} = <b>${mkN(n)}</b>.`,w:n<40?1:2};},
+  ()=>{const n=mxR(4,39);return {lab:"Odczytaj",q:rom(n),c:String(n),bad:mkNb(n,[n+2,n-2,n+10,n-10,n+1]),why:`${romSum(n)} = <b>${n}</b>.`,w:1};},
+  ()=>{const n=snRn();return {lab:"Zapisz po rzymsku",q:mkN(n),c:rom(n),bad:romBad(n),why:`${romSum(n)} – razem <b>${rom(n)}</b>.`,w:n<40?1:2};},
+  ()=>{const n=a1R([4,9,14,19,24,29,34,39,40,44,49,90,94,99,140,190,400,409,440,490,900,940,990]);return {lab:"Który zapis jest poprawny?",q:`Jak zapisać ${n}?`,c:rom(n),bad:romBad(n),why:`${romSum(n)} = <b>${rom(n)}</b>. Ten sam znak najwyżej trzy razy z rzędu, a odejmujemy tylko w parach IV, IX, XL, XC, CD, CM.`,w:3};},
+  ()=>{const x=a1R([["I",1],["V",5],["X",10],["L",50],["C",100],["D",500],["M",1000]]);return {lab:"Ile to warte?",q:`${x[0]} w systemie rzymskim to…`,c:mkN(x[1]),bad:mkNb(x[1],[1,5,10,50,100,500,1000]),why:"I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1 000.",w:1};},
+  ()=>{const a=snRn(),b=a1R([a+1,a>1?a-1:a+3,a+10,mxR(4,60),mxR(40,120)]),[x,y]=Math.random()<.5?[a,b]:[b,a];if(x===y) return SN_RZG[5]();const c=x<y?"<":">";return {lab:"Wstaw znak",q:`${rom(x)} ▢ ${rom(y)}`,c,bad:["<","=",">"].filter(z=>z!==c),three:true,why:`${rom(x)} = ${mkN(x)}, ${rom(y)} = ${mkN(y)}, więc ${mkN(x)} ${mkLt(c)} ${mkN(y)}. Dłuższy zapis nie znaczy większej liczby!`,w:2};},
+  ()=>{const b=a1R([10,20,40,50,90,100,400,500,900,1000]),up=Math.random()<.5,n=up?b-1:b,c=up?b:b-1;return {lab:up?"O 1 większa":"O 1 mniejsza",q:`Jaka liczba jest o 1 ${up?"większa":"mniejsza"} niż ${rom(n)}?`,c:rom(c),bad:romBad(c),why:`${rom(n)} = ${mkN(n)}, a ${mkN(n)} ${up?"+":"−"} 1 = ${mkN(c)} = <b>${rom(c)}</b>.`,w:3};},
+  ()=>{const m=mxR(0,11);return {lab:"Miesiące po rzymsku",q:`Który to miesiąc: ${rom(m+1)}?`,c:SN_MN[m],bad:shuffle([1,2,11,10].map(d=>SN_MN[(m+d)%12])),why:`${rom(m+1)} = ${m+1}, a miesiąc numer ${m+1} to <b>${SN_MN[m]}</b>.`,w:1};},
+  ()=>{const [t,n]=a1R([["Jan III Sobieski",3],["Ludwik XIV",14],["Henryk VIII",8],["Jan Paweł II",2],["Zygmunt III Waza",3],["Kazimierz IV Jagiellończyk",4],["Ludwik XVI",16],["Benedykt XVI",16],["Karol V",5],["Leon XIII",13]]);return {lab:"Jak to przeczytasz?",q:`${t} – który to z kolei?`,c:SN_ORD[n],bad:shuffle([n+1,n-1,n+2,n>5?n-2:n+3].filter(x=>x>0&&x<19)).map(x=>SN_ORD[x]),why:`${rom(n)} = ${n}, więc czytamy: <b>${SN_ORD[n]}</b>.`,w:1};},
+  ()=>{const a=mxR(4,16),k=mxR(3,7),b=a+k-1,s=a1R([10,12,15,20]),c=k*s;return {lab:"Zadanie z treścią",q:`Klasy zajęły w kinie wszystkie miejsca w rzędach od ${rom(a)} do ${rom(b)}. W rzędzie jest ${s} miejsc. Ile osób przyszło?`,c:String(c),bad:snV(c,[c-s,c+s,c+10,c-5,(a+b)*s],String),why:`Rzędy od ${a} do ${b} to ${b} − ${a} + 1 = ${k} ${mkForm(k,"rząd","rzędy","rzędów")} (pierwszy też się liczy!). ${k} × ${s} = <b>${c}</b>.`,w:3};},
+  ()=>{const S=new Set();while(S.size<4) S.add(a1R([()=>mxR(4,60),()=>mxR(40,120),()=>a1R([50,100,500,90,400])])());const L=[...S].sort((a,b)=>a-b),mx=Math.random()<.5,c=mx?L[3]:L[0];return {lab:"Porównaj liczby",q:mx?"Która liczba jest największa?":"Która liczba jest najmniejsza?",key:String(c),c:rom(c),bad:L.filter(x=>x!==c).map(rom),why:`${L.map(x=>`${rom(x)} = ${x}`).join(" &lt; ")}.`,w:2};}];
+
+/* kalendarz */
+const SN_DN=["poniedziałek","wtorek","środa","czwartek","piątek","sobota","niedziela"],SN_DW=["w poniedziałek","we wtorek","w środę","w czwartek","w piątek","w sobotę","w niedzielę"];
+const SN_ML=[31,28,31,30,31,30,31,31,30,31,30,31];
+const snDays=(y,m)=>new Date(y,m+1,0).getDate(),snDow=(y,m,d)=>(new Date(y,m,d).getDay()+6)%7,snDni=n=>n+NB+(n===1?"dzień":"dni"),snUp=t=>t[0].toUpperCase()+t.slice(1);
+const snWk=(d,n)=>((d+n)%7+7)%7,snDayBad=c=>shuffle([1,2,3,4,5,6].map(x=>snWk(c,x)));
+const snCal=(y,m,mark)=>{const f=snDow(y,m,1),n=snDays(y,m),td=(t,s="")=>`<td style="padding:3px 0;width:34px;${s}">${t}</td>`;let r="",h="";
+  for(let k=-f+1;k<=n||(k+f-1)%7;k++){r+=k<1||k>n?td(""):td(k===mark?`<span style="display:inline-block;min-width:24px;border:2.5px solid #e03131;border-radius:50%">${k}</span>`:k,(k+f-1)%7===6?"color:#e03131":"");if((k+f-1)%7===6){h+=`<tr>${r}</tr>`;r="";}}
+  return `<table style="margin:0 auto;border-collapse:collapse;text-align:center;font-weight:700;font-size:.95rem;line-height:1.35"><caption style="font-weight:800;padding-bottom:4px">${SN_MN[m]} ${y}</caption><tr>${["pn","wt","śr","cz","pt","so","nd"].map(t=>td(t,"font-size:.8rem;opacity:.7")).join("")}</tr>${h}</table>`;};
+const snIsLeap=y=>y%4===0&&(y%100!==0||y%400===0);
+const SN_CAF=[["Ile miesięcy ma rok?","12",["10","11","52"],"Rok ma 12 miesięcy, czyli 4 kwartały po 3 miesiące."],["Ile dni ma rok zwykły?","365",["364","366","360"],"Zwykły – 365, przestępny – 366 (luty ma wtedy 29 dni)."],["Ile dni ma rok przestępny?","366",["365","364","367"],"W przestępnym luty ma 29 dni, więc cały rok jest o dzień dłuższy."],["Ile lat ma wiek?","100",["10","50","1 000"],"Wiek to 100 lat."],
+  ["Kiedy zaczął się XXI wiek?","1 stycznia 2001",["1 stycznia 2000","31 grudnia 2000","1 stycznia 2100"],"Nie było roku zerowego, więc wieki zaczynają się w latach z jedynką na końcu: 1901, 2001.",2],["Kiedy skończył się XX wiek?","31 grudnia 2000",["31 grudnia 1999","1 stycznia 2001","31 grudnia 1900"],"XX wiek to lata 1901–2000.",2],["Kiedy skończy się XXI wiek?","31 grudnia 2100",["31 grudnia 2099","31 grudnia 2000","1 stycznia 2101"],"XXI wiek to lata 2001–2100.",2],
+  ["Ile dni ma II kwartał?","91",["90","92","89"],"Kwiecień 30 + maj 31 + czerwiec 30 = <b>91</b>.",2],["Ile dni ma III kwartał?","92",["90","91","93"],"Lipiec 31 + sierpień 31 + wrzesień 30 = <b>92</b>.",2],["Ile dni ma I kwartał w roku zwykłym?","90",["91","92","89"],"Styczeń 31 + luty 28 + marzec 31 = <b>90</b>.",2],["Co ile lat zwykle wypada 29 lutego?","co 4 lata",["co rok","co 2 lata","co 10 lat"],"Tylko w roku przestępnym, a ten jest zwykle co 4 lata."]];
+const SN_KAG=[
+  ()=>{const m=mxR(0,11),c=m===1?"28 albo 29":String(SN_ML[m]);return {lab:"Ile dni?",q:`Ile dni ma ${SN_MN[m]}?`,c,bad:["30","31","28 albo 29"].filter(x=>x!==c),o3:true,why:m===1?"Luty: <b>28</b> dni, a w roku przestępnym <b>29</b>.":`${snUp(SN_MN[m])} – <b>${c}</b> dni. Sprawdź na kostkach dłoni: kostka = 31, dołek = 30 (luty krótszy).`,w:1};},
+  ()=>{const A=[0,2,4,6,7,9,11],B=[3,5,8,10],t=Math.random()<.5,c=a1R(t?B:A);return {lab:"Miesiące",q:`Który miesiąc ma ${t?30:31} dni?`,key:String(c),c:SN_MN[c],bad:shuffle((t?A:[1,...B]).slice()).map(x=>SN_MN[x]),why:`<b>${SN_MN[c]}</b>. 30 dni mają tylko: kwiecień, czerwiec, wrzesień i listopad.`,w:1};},
+  ()=>{const m=mxR(0,11),q=Math.floor(m/3);return {lab:"Kwartały",q:`W którym kwartale jest ${SN_MN[m]}?`,c:rom(q+1),bad:["I","II","III","IV"].filter(x=>x!==rom(q+1)),why:`Kwartał to 3 miesiące. ${rom(q+1)} kwartał: ${SN_MN.slice(q*3,q*3+3).join(", ")}.`,w:1};},
+  ()=>{const c=mxR(501,523)*4,B=shuffle([1,2,3,5,6,7,-1,-2,-3]).map(d=>c+d).filter(y=>!snIsLeap(y));return {lab:"Rok przestępny",q:"Który rok jest przestępny?",key:String(c),c:String(c),bad:B.map(String),why:`<b>${c}</b> dzieli się przez 4 (${c} : 4 = ${c/4}). Wystarczy sprawdzić dwie ostatnie cyfry.`,w:2};},
+  ()=>{const y=a1R([()=>mxR(966,2026),()=>mxR(10,20)*100,()=>mxR(10,20)*100+1,()=>mxR(101,999)])(),w=Math.ceil(y/100);return {lab:"Który to wiek?",q:`Rok ${y}`,c:rom(w),bad:shuffle([w+1,w-1,w+2].filter(x=>x>0)).map(rom),why:y%100===0?`${y} kończy się dwoma zerami, więc to jeszcze <b>${rom(w)}</b> wiek: ${y} : 100 = ${w}.`:`Skreśl dwie ostatnie cyfry i dodaj 1: ${Math.floor(y/100)} + 1 = ${w}, czyli <b>${rom(w)}</b> wiek.`,w:2};},
+  ()=>{const d=mxR(1,28),m=mxR(0,11),y=mxR(1990,2026),p=tPad(m+1)+"."+y,A=[`${d} ${SN_MG[m]} ${y}`,`${tPad(d)}.${p}`,`${d} ${rom(m+1)} ${y}`],[i,j]=shuffle([0,1,2]),n=[m,(m+1)%12,(m+11)%12,(m+2)%12];
+    const g=k=>[`${d} ${SN_MG[k]} ${y}`,`${tPad(d)}.${tPad(k+1)}.${y}`,`${d} ${rom(k+1)} ${y}`][j];return {lab:"Zapis daty",q:`Inny zapis daty ${A[i]} to…`,c:A[j],bad:j===0?[`${d} ${SN_MN[m]} ${y}`,...shuffle([g(n[1]),g(n[2])])]:shuffle([g(n[1]),g(n[2]),g(n[3])]),why:`Miesiąc numer ${m+1} (${rom(m+1)}) to ${SN_MN[m]}: <b>${A[0]}</b> = ${A[1]} = ${A[2]}. Mówimy „${SN_MG[m]}”, nie „${SN_MN[m]}”.`,w:2};},
+  ()=>{const d=mxR(0,6),n=mxR(3,40),b=Math.random()<.4,c=snWk(d,b?-n:n),t=Math.floor(n/7),r=n%7;return {lab:"Dni tygodnia",q:`Dziś jest ${SN_DN[d]}. Jaki dzień ${b?"był "+snDni(n)+" temu":"będzie za "+snDni(n)}?`,c:SN_DN[c],bad:snDayBad(c).map(x=>SN_DN[x]),why:`${t?`Co 7 dni jest ten sam dzień. ${n} = ${t} × 7 + ${r}, więc licz tylko`:"Policz"} ${snDni(r)} ${b?"do tyłu":"do przodu"}: <b>${SN_DN[c]}</b>.`,w:3};},
+  ()=>{const m=mxR(0,10)||2,a=mxR(1,9),d=mxR(0,6),same=Math.random()<.5,b=same?a+mxR(8,18):mxR(1,20),n=same?b-a:SN_ML[m]-a+b,c=snWk(d,n);
+    return {lab:"Dni tygodnia",q:`${a} ${SN_MG[m]} wypadł ${SN_DW[d]}${m===1&&!same?" (rok zwykły)":""}. A ${b} ${SN_MG[same?m:m+1]}?`,c:SN_DN[c],bad:snDayBad(c).map(x=>SN_DN[x]),why:`${same?"":`${snUp(SN_MN[m])} ma ${SN_ML[m]} dni. `}Mija ${n} dni, a ${n} = ${Math.floor(n/7)} × 7 + ${n%7}. Od dnia „${SN_DN[d]}” idź ${n%7} do przodu: <b>${SN_DN[c]}</b>.`,w:3};},
+  ()=>{const m=mxR(2,10),a=mxR(5,28),b=mxR(1,25),n=SN_ML[m]-a+b;return {lab:"Ile dni minie?",q:`Ile dni mija od ${a} ${SN_MG[m]} do ${b} ${SN_MG[m+1]}?`,c:snDni(n),bad:snV(n,[n+1,n-1,SN_ML[m]===31?n+2:n+3,n+10,Math.abs(a-b)],snDni),why:`${snUp(SN_MN[m])} ma ${SN_ML[m]} dni: do jego końca ${SN_ML[m]-a}, potem jeszcze ${b}. Razem <b>${snDni(n)}</b>.`,w:3};},
+  ()=>{if(Math.random()<.5){const t=mxR(2,9),d=mxR(1,6),c=t*7+d;return {lab:"Zamień",q:`${t} ${mkForm(t,"tydzień","tygodnie","tygodni")} i ${snDni(d)} – ile to dni?`,c:String(c),bad:snV(c,[t*10+d,c+7,c-7,c+1,t+d],String),why:`${t} × 7 + ${d} = <b>${c}</b>.`,w:2};}
+    const t=mxR(2,8),d=mxR(1,11),c=t*12+d;return {lab:"Zamień",q:`${t} ${mkForm(t,"rok","lata","lat")} i ${d} ${mkForm(d,"miesiąc","miesiące","miesięcy")} – ile to miesięcy?`,c:String(c),bad:snV(c,[t*10+d,c+12,c-12,c+2,t+d],String),why:`${t} × 12 + ${d} = <b>${c}</b>.`,w:2};},
+  ()=>{const y=mxR(2024,2027),m=mxR(0,11),n=snDays(y,m),d=mxR(1,28),nx=(m+1)%12,pic=snCal(y,m,d);return {...a1R([
+      ()=>({pic,q:"Jaka data jest zaznaczona?",c:`${d} ${SN_MG[m]} ${y}`,bad:[`${d} ${SN_MN[m]} ${y}`,`${d} ${SN_MG[nx]} ${y}`,`${d===28?27:d+1} ${SN_MG[m]} ${y}`],why:`<b>${d} ${SN_MG[m]} ${y}</b>. Mówimy „${SN_MG[m]}”, nie „${SN_MN[m]}”.`,w:1}),
+      ()=>{const e=snWk(snDow(y,m,1),n);return {pic:snCal(y,m),q:`Jaki dzień tygodnia będzie 1 ${SN_MG[nx]}?`,c:SN_DN[e],bad:snDayBad(e).map(x=>SN_DN[x]),why:`Ostatni dzień na kartce to ${SN_DN[snWk(e,-1)]}, więc następny to <b>${SN_DN[e]}</b>.`,w:2};},
+      ()=>{const k=mxR(0,6),s=[...Array(n).keys()].filter(i=>snDow(y,m,i+1)===k).length;return {pic:snCal(y,m),q:`Ile razy w tym miesiącu wypada ${SN_DN[k]}?`,c:String(s),bad:["3","4","5","6"].filter(x=>x!==String(s)),why:`Policz w kolumnie: <b>${s}</b>.`,w:1};}])(),lab:"Kartka z kalendarza",key:y+"/"+m+"/"+d};},
+  ()=>{const d=mxR(0,6),p=Math.random()<.4,c=snWk(d,p?2:1);return {lab:"Za rok",q:`1 stycznia roku ${p?"przestępnego":"zwykłego"} wypadł ${SN_DW[d]}. Jaki dzień będzie 1 stycznia następnego roku?`,c:SN_DN[c],bad:snDayBad(c).map(x=>SN_DN[x]),why:p?`Rok przestępny to 52 tygodnie i <b>2 dni</b>, więc przesuń o dwa dni: <b>${SN_DN[c]}</b>.`:`Rok zwykły to 52 tygodnie i <b>1 dzień</b>, więc przesuń o jeden dzień: <b>${SN_DN[c]}</b>.`,w:3};},
+  snFact(SN_CAF),snFact(SN_CAF)];
+
+/* zegar: czas w minutach od północy */
+const hm=t=>{t=((t%1440)+1440)%1440;return `${Math.floor(t/60)}:${tPad(t%60)}`;};
+const snDur=v=>[Math.floor(v/60)?Math.floor(v/60)+NB+"godz.":"",v%60||!v?v%60+NB+"min":""].filter(Boolean).join(" ");
+const snT=(c,V)=>shuffle([...new Set(V.map(hm))].filter(x=>x!==hm(c)));
+const SN_SP=[[45,"3 kwadranse"],[90,"półtorej godziny"],[15,"kwadrans"],[150,"dwie i pół godziny"],[30,"pół godziny"],[75,"godzinę i kwadrans"]];
+const snStep=(a,b)=>{const f=Math.ceil(a/60)*60,g=Math.floor(b/60)*60;if(f>g||f===a) return `Od ${hm(a)} do ${hm(b)}`;return `Do ${hm(f)} – ${f-a} min${g>f?`, do ${hm(g)} – ${(g-f)/60} godz.`:""}${b>g?`, do ${hm(b)} – ${b-g} min`:""}. Razem`;};
+const SN_CZ=[
+  ()=>{const s=mxR(28,41)*30,d=a1R([80,95,100,105,110,125,130,140]),c=s+d;return [`Film zaczyna się o ${hm(s)} i trwa ${d} minut. O której się skończy?`,hm(c),`${d} min = ${snDur(d)}. ${hm(s)} + ${snDur(d)} = <b>${hm(c)}</b>.`,snT(c,[c+60,c-60,c+10,c-10,c+20])];},
+  ()=>{const p=mxR(100,210)*5+mxR(0,4),d=a1R([25,35,50,75,90,110]),c=p+d;return [`Pociąg miał przyjechać o ${hm(p)}, ale ma ${d} minut opóźnienia. O której przyjedzie?`,hm(c),`${d} min = ${snDur(d)}, więc ${hm(p)} + ${snDur(d)} = <b>${hm(c)}</b>.`,snT(c,[c+60,c-60,p-d,c+10,c-10])];},
+  ()=>{const o=mxR(6,20)*60+mxR(2,20),d=mxR(12,48),n=o-d;return [`Na zegarze jest ${hm(n)}. Pociąg odjeżdża o ${hm(o)}. Ile minut zostało?`,String(d),`${snStep(n,o)} <b>${d} min</b>.`,snV(d,[d+10,d-10,d+40,d+5,d-5,d+1],String)];},
+  ()=>{const a=mxR(7,10),b=mxR(17,20),c1=a+1,d=mxR(13,15),x=5*(b-a)+(d-c1);return [`Sklep jest otwarty od poniedziałku do piątku ${a}:00–${b}:00, a w sobotę ${c1}:00–${d}:00. Ile godzin w tygodniu?`,String(x),`5 dni × ${b-a} godz. = ${5*(b-a)}, sobota: ${d-c1}. Razem <b>${x}</b>.`,snV(x,[b-a+d-c1,6*(b-a),x+5,x-5,x+2],String)];},
+  ()=>{const k=mxR(2,5),c=480+(k-1)*55;return [`Lekcje zaczynają się o 8:00, trwają po 45 minut, a przerwy po 10 minut. O której zaczyna się ${TPN[k]} lekcja?`,hm(c),`Lekcja i przerwa to razem 55 min. ${k-1} × 55 min = ${snDur((k-1)*55)}, więc <b>${hm(c)}</b>.`,snT(c,[c-10,c+45,480+(k-1)*45,c+10,c-55])];},
+  ()=>{const z=mxR(90,250)*5,d=a1R([10,15,20,25]),f=Math.random()<.5,c=f?z-d:z+d;return [`Zegar ${f?"spieszy się":"spóźnia się"} o ${d} minut i pokazuje ${hm(z)}. Która godzina jest naprawdę?`,hm(c),f?`Spieszy się, czyli pokazuje za dużo – odejmij: <b>${hm(c)}</b>.`:`Spóźnia się, czyli pokazuje za mało – dodaj: <b>${hm(c)}</b>.`,snT(c,[f?z+d:z-d,z,c+60,c-60])];},
+];
+const SN_ZEG=[
+  ()=>{const h=mxR(1,11),m=mxR(0,11)*5,c=(h+12)*60+m,s=((h*5)%60),o=m/5||12;return {lab:"Która godzina?",clk:[h,m],q:"Jest po południu. Co pokaże zegar cyfrowy?",key:h+":"+m,c:hm(c),bad:[hm(h*60+m),...snT(c,[(o+12)%24*60+s,c+60,c-60,c+10]).filter(x=>x!==hm(h*60+m))],why:`Krótka wskazówka – godziny (${h}), długa – minuty (${m}). Po południu dodaj 12: ${h} + 12 = ${h+12}, więc <b>${hm(c)}</b>.`,w:2};},
+  ()=>{const [H,p]=a1R([[mxR(5,9),"rano"],[mxR(14,16),"po południu"],[mxR(19,21),"wieczorem"]]),[m,f]=a1R([[15,(h,n)=>`kwadrans po ${TPG[h]}`],[30,(h,n)=>`wpół do ${TPG[n]}`],[45,(h,n)=>`za kwadrans ${TPN[n]}`],[20,(h,n)=>`dwadzieścia po ${TPG[h]}`],[50,(h,n)=>`za dziesięć ${TPN[n]}`],[40,(h,n)=>`za dwadzieścia ${TPN[n]}`]]),h=H%12||12,c=H*60+m,w=`${f(h,tNx(h))} ${p}`;
+    return {lab:"Zapisz cyframi",q:w[0].toUpperCase()+w.slice(1),c:hm(c),bad:[hm(c+60),...snT(c,[c+720,c-60,H*60+(60-m),c+75])].filter((x,i,a)=>a.indexOf(x)===i),why:`„${w}” = <b>${hm(c)}</b>.${m===30?` Wpół do ${TPG[tNx(h)]} to połowa godziny <b>przed</b> ${H+1}:00.`:m>30?` Brakuje ${60-m} minut do ${H+1}:00.`:""}`,w:2};},
+  ()=>{const t=mxR(7*60,20*60),[d,n]=a1R(SN_SP),b=Math.random()<.5,c=b?t-d:t+d;return {lab:b?"Która była godzina?":"Która będzie godzina?",q:`Jest ${hm(t)}. Która godzina ${b?"była":"będzie"} ${b?n+" temu":"za "+n}?`,c:hm(c),bad:snT(c,[c+60,c-60,c+10,c-10,c+(b?-40:40)]),why:`${n[0].toUpperCase()+n.slice(1)} = ${d} min. ${hm(t)} ${b?"−":"+"} ${snDur(d)} = <b>${hm(c)}</b>.`,w:3};},
+  ()=>{const t=mxR(8*60,19*60),d=mxR(12,56),b=Math.random()<.5,c=b?t-d:t+d;return {lab:b?"Która była godzina?":"Która będzie godzina?",q:`Jest ${hm(t)}. Która godzina ${b?"była "+d+" min temu":"będzie za "+d+" min"}?`,c:hm(c),bad:snT(c,[c+60,c-60,c+10,c-10,c+40]),why:`Godzina ma 60 minut, nie 100! ${hm(t)} ${b?"−":"+"} ${d} min = <b>${hm(c)}</b>.`,w:2};},
+  ()=>{const a=mxR(7*12,17*12)*5,d=mxR(13,95)*5,b=Math.min(a+d,1435),v=b-a;return {lab:"Ile czasu minie?",q:`Od ${hm(a)} do ${hm(b)}`,c:snDur(v),bad:snV(v,[v+60,v-60,v+10,v-10,v+40,v+20],snDur),why:`${snStep(a,b)} <b>${snDur(v)}</b>.`,w:3};},
+  ()=>{const a=mxR(18*4,23*4)*15,b=mxR(6*4,9*4)*15,v=1440-a+b;return {lab:"Ile czasu minie?",q:`Od ${hm(a)} do ${hm(b)} następnego dnia`,c:snDur(v),bad:snV(v,[v+60,v-60,a-b,v+30,v-30],snDur),why:`Do północy: ${snDur(1440-a)}, po północy: ${snDur(b)}. Razem <b>${snDur(v)}</b>.`,w:3};},
+  ()=>{const n=mxR(2,9),[q,c,B,y]=a1R([()=>[`${n} minut${n<5?"y":""} – ile to sekund?`,n*60,[n*100,n*6,n*60+10,n*24],`${n} × 60`],()=>[`${n} ${mkForm(n,"godzina","godziny","godzin")} i kwadrans – ile to minut?`,n*60+15,[n*100+15,n*60+25,n*60+4,n*60+30],`${n} × 60 + 15`],()=>[`${n*60} minut – ile to godzin?`,n,[n*6,n*10,n+1,n+2,n+4],`${n*60} : 60`],()=>[`${n} ${mkForm(n,"doba","doby","dób")} – ile to godzin?`,n*24,[n*12,n*60,n*20,n*24+12],`${n} × 24`],()=>[`${n} ${mkForm(n,"kwadrans","kwadranse","kwadransów")} – ile to minut?`,n*15,[n*25,n*10,n*20,n*15+5],`${n} × 15`]])();
+    return {lab:"Zamień jednostki czasu",q,c:mkN(c),bad:mkNb(c,B),why:`${y} = <b>${mkN(c)}</b>. Doba = 24 godziny, godzina = 60 minut, kwadrans = 15 minut, minuta = 60 sekund.`,w:2};},
+  snFact([["Ile sekund ma godzina?","3 600",["60","360","6 000"],"60 minut × 60 sekund = <b>3 600</b>.",3],["Dwie i pół doby to ile godzin?","60",["50","48","36"],"24 + 24 + 12 = <b>60</b>.",3],["Ile minut ma kwadrans?","15",["25","10","20"],"Kwadrans to ćwierć godziny: 60 : 4 = <b>15</b>."],["Ile minut to trzy kwadranse?","45",["75","30","35"],"3 × 15 = <b>45</b>."],["Półtorej godziny to ile minut?","90",["150","130","100"],"60 + 30 = <b>90</b>.",2],["Godzina 20:15 to inaczej…","kwadrans po ósmej wieczorem",["kwadrans po ósmej rano","za kwadrans ósma wieczorem","kwadrans po dziesiątej wieczorem"],"20 − 12 = 8, więc 20:15 to <b>8:15 wieczorem</b>.",2],["Na zegarze jest 11:30. Gdzie jest krótka wskazówka?","w połowie między 11 a 12",["dokładnie na 11","dokładnie na 12","na 6"],"O wpół krótka wskazówka jest w połowie drogi do następnej godziny, a długa stoi na 6.",2]]),
+  snStory(SN_CZ),snStory(SN_CZ)];
+
+/* dodatki do trzech tematów z Kartkówki */
+const snPal=()=>{const a=mxR(1,9),b=mxR(0,9),c=mxR(0,9);return a1R([`${a}${b}${a}`,`${a}${b}${b}${a}`,`${a}${b}${c}${b}${a}`]);};
+const SN_ADD={
+  sys:[()=>{const c=snPal(),isP=s=>s===[...s].reverse().join(""),B=[];while(B.length<3){const s=String(c.length===3?mxR(101,999):c.length===4?mxR(1001,9999):mxR(10001,99999));if(!isP(s)&&!B.includes(s)) B.push(s);}return {lab:"Liczba palindromiczna",q:"Która liczba czytana od końca jest taka sama?",key:c,c:mkN(+c),bad:B.map(s=>mkN(+s)),why:`<b>${mkN(+c)}</b> – od przodu i od tyłu te same cyfry. To liczba palindromiczna.`,w:1};},
+    ()=>{const n=mxR(2,95),[s,v,z]=a1R([["tys.",1000,3],["mln",1e6,6],["mld",1e9,9]]),c=n*v;return {lab:"Skróty",q:`${n} ${s} = ▢`,c:mkN(c),bad:snV(c,[c*1000,c/1000,c*10,c/10],mkN),why:`${s} to ${{3:"tysiące",6:"miliony",9:"miliardy"}[z]} – dopisz ${mkZer(z)}: <b>${mkN(c)}</b>. Kropka jest tylko po „tys.”`,w:2};},
+    snFact([["Jaka jest najmniejsza liczba pięciocyfrowa z różnych cyfr?","10 234",["12 345","10 000","01 234"],"Najpierw 1 (zero nie może być pierwsze), potem 0, 2, 3, 4.",3],["Jaka jest największa liczba pięciocyfrowa z różnych cyfr?","98 765",["99 999","98 760","87 654"],"Od największej cyfry w dół: 9, 8, 7, 6, 5.",3],["Ile jest liczb dwucyfrowych z cyfrą dziesiątek 7?","10",["9","7","11"],"70, 71, …, 79 – razem <b>10</b>.",2],["Ile jest wszystkich liczb dwucyfrowych?","90",["99","100","89"],"Od 10 do 99: 99 − 9 = <b>90</b>.",3],["Ile jest wszystkich liczb trzycyfrowych?","900",["999","1 000","899"],"Od 100 do 999: 999 − 99 = <b>900</b>.",3],["Ile jest liczb dwucyfrowych o dwóch takich samych cyfrach?","9",["10","8","11"],"11, 22, …, 99 – razem <b>9</b>.",2],["Ile zer ma liczba 100 razy większa niż milion?","8",["6","7","9"],"Milion ma 6 zer, a × 100 dopisuje jeszcze 2: <b>8</b>.",3]])],
+  por:[()=>{const a=mxR(230,890),b=mxR(20,180),d=a1R([10,20,30,40]),m=Math.random()<.5,s=Math.random()<.5,x=s?b:b+d,y=s?b+d:b,c=(x<y)!==m?"<":">";return {lab:"Porównaj bez liczenia",q:`${a} ${m?"−":"+"} ${x} ▢ ${a} ${m?"−":"+"} ${y}`,c,bad:["<","=",">"].filter(z=>z!==c),three:true,why:m?`Odejmujesz od tej samej liczby. Kto odejmuje <b>więcej</b>, temu zostaje <b>mniej</b>: ${mkN(a-x)} ${mkLt(c)} ${mkN(a-y)}.`:`Jedna liczba jest taka sama, więc porównaj tylko ${x} i ${y}.`,w:2};},
+    ()=>{const d=mxR(2,9),e=mxR(0,9),n=`${d}▢${e}`,h=mxR(1,8),g=Math.random()<.5,lo=+`${d}${h}${e}`,k=g?9-h:h;if(k<3) return SN_ADD.por[1]();return {lab:"Ile cyfr pasuje?",q:`${n} ${g?">":"<"} ${lo}. Ile różnych cyfr można wpisać w ▢?`,c:String(k),bad:snV(k,[k+1,k-1,k+2,10-k],String),why:`Reszta cyfr jest taka sama, więc w ▢ musi być cyfra ${g?"większa":"mniejsza"} niż ${h}: ${[0,1,2,3,4,5,6,7,8,9].filter(x=>g?x>h:x<h).join(", ")} – razem <b>${k}</b>.`,w:3};}],
+  rach:[()=>{const d=a1R([20,30,40,50,200]),q=mxR(3,d===200?12:24),r=d===200?mxR(1,199):mxR(1,d-1),n=d*q+r,f=(a,b)=>`${a} r. ${b}`;return {lab:"Dzielenie z resztą",q:`${mkN(n)} : ${d} = ▢`,c:f(q,r),bad:shuffle([f(q+1,r),f(q-1,r),f(q,r+1<d?r+1:r-1||2),f(q*10,r)]),why:`${q} × ${d} = ${mkN(q*d)}, zostaje ${mkN(n)} − ${mkN(q*d)} = ${r}. Wynik: <b>${f(q,r)}</b>. Reszta zawsze jest mniejsza od ${d}.`,w:3};},
+    ()=>{const a=mxR(2,9),z=a1R([10,100,1000]),t=a<=4&&z<1000&&Math.random()<.4,b=a*z,c=t?b**3:b**2,p=t?a**3:a*a;return {lab:"Potęga",q:`${mkN(b)}${t?"³":"²"} = ▢`,c:mkN(c),bad:mkNb(c,[c*10,c/10,b*(t?3:2),c/z,c*z]),why:`${Array(t?3:2).fill(mkN(b)).join(" × ")}: ${Array(t?3:2).fill(a).join(" × ")} = ${p} i ${mkZer(mkZ(z)*(t?3:2))} – <b>${mkN(c)}</b>.`,w:3};},
+    ()=>{const x=a1R([12,24,36,46,18,50,30,16])*a1R([100,1000]),h=Math.random()<.5,k=h?2:3,c=h?x/2:x*3;return {lab:h?"2 razy mniejsza":"3 razy większa",q:`Jaka liczba jest ${h?"2 razy mniejsza":"3 razy większa"} niż ${mkN(x)}?`,c:mkN(c),bad:mkNb(c,[h?x-2:x+3,h?x*2:x/3,c*10,c/10,c+1000]),why:`${mkN(x)} ${h?":":"×"} ${k} = <b>${mkN(c)}</b>. „Razy” to mnożenie albo dzielenie, a „o” – dodawanie albo odejmowanie.`,w:2};},
+    ()=>{const x=mxR(2,9),y=mxR(3,9),p=x*10,c=y*a1R([10,100]),m=Math.random()<.5;return {lab:"Jaka to liczba?",q:m?`${p} × ▢ = ${mkN(p*c)}`:`${mkN(p*c)} : ▢ = ${p}`,c:mkN(c),bad:mkNb(c,[c*10,c/10,c*100,c+10]),why:`${mkN(p*c)} : ${p} = <b>${mkN(c)}</b>. Sprawdź: ${p} × ${mkN(c)} = ${mkN(p*c)}.`,w:3};}]};
+const SN_ADB={
+  sys:()=>[lxH("Skróty"),`<p><b>15 tys.</b> = 15 000, <b>8 mln</b> = 8 000 000, <b>2 mld</b> = 2 000 000 000. Kropkę stawiamy tylko po „tys.”.</p>`,lxH("Ile jest takich liczb?"),`<p>Dwucyfrowych jest <b>90</b> (od 10 do 99), trzycyfrowych <b>900</b> (od 100 do 999).</p>`,lxBad("od 10 do 99 jest 89 liczb, bo 99 − 10 = 89","99 − 10 + 1 = 90, bo pierwszą też liczysz"),lxH("Liczby palindromiczne"),`<p>Czytane od przodu i od końca są takie same: <b>22, 303, 5 115, 92 729</b>.</p>`],
+  por:()=>[lxH("Porównuj bez liczenia"),`<p>327 + 175 i 327 + 165: pierwsza liczba jest taka sama, więc patrz tylko na drugą. <b>327 + 175 &gt; 327 + 165</b>.</p>`,lxTip("Przy odejmowaniu jest odwrotnie: kto odejmuje <b>więcej</b>, temu zostaje <b>mniej</b>. 482 − 57 &gt; 482 − 82.")],
+  rach:()=>[lxH("Dzielenie z resztą"),`<p>125 : 20 – ile razy 20 mieści się w 125? <b>6 razy</b> (6 × 20 = 120) i zostaje <b>5</b>.</p><div class="mx-big">125 : 20 = 6 r. 5</div>`,lxBad("125 : 20 = 5 r. 25","reszta musi być mniejsza niż 20"),lxH("Kwadrat i sześcian"),`<p><b>700²</b> = 700 × 700 = 490 000 (7 × 7 = 49 i cztery zera). <b>300³</b> = 300 × 300 × 300 = 27 000 000.</p>`,lxBad("100² = 200","100² = 100 × 100 = 10 000"),lxH("„O” czy „razy”?"),`<p>O 3 większa niż 1 200 to <b>1 203</b>. 3 <b>razy</b> większa to <b>3 600</b>.</p>`]};
+// lekcja z Kartkówki + dodatki wstawione przed „Spróbuj sam”
+const snMore=t=>({...t,gen:[...t.gen,...SN_ADD[t.id]],b:()=>{const B=t.b(),k=B.findIndex(x=>x.startsWith('<details class="mx-try"'));return [...B.slice(0,k),...SN_ADB[t.id](),...B.slice(k)];}});
+const SN_TOPICS=[...MK_TOPICS.map(snMore),
+  {id:"zl",name:"Złote i grosze",ic:"zł gr",tone:"#2b8a3e",gen:SN_ZLG,b:()=>[
+    `<p>Cały sekret to jedna równość:</p><div class="mx-big">1 zł = 100 gr</div>`,snCoins([500,200,100,50,20,10,5,2,1]),`<p>Mamy też banknoty: 10, 20, 50, 100, 200 i 500 zł.</p>`,
+    lxH("Zamiana"),lxT(["Mamy","Co robisz","Wynik"],[["7 zł 20 gr","700 + 20","<b>720 gr</b>"],["34 zł 5 gr","3 400 + 5","<b>3 405 gr</b>"],["7 500 gr","7 500 : 100","<b>75 zł</b>"],["1 001 gr","1 000 + 1","<b>10 zł 1 gr</b>"]]),
+    lxBad("34 zł 5 gr = 345 gr","34 zł 5 gr = 3 405 gr (grosze zajmują dwa miejsca: 05)"),
+    lxH("Dodawanie"),`<p>5 zł 40 gr + 3 zł 70 gr: złote do złotych, grosze do groszy.</p><ol class="mx-steps"><li>5 zł + 3 zł = 8 zł</li><li>40 gr + 70 gr = 110 gr = 1 zł 10 gr</li><li>8 zł + 1 zł 10 gr = <b>9 zł 10 gr</b></li></ol>`,
+    lxH("Odejmowanie"),`<p>8 zł 30 gr − 5 zł 80 gr: 30 gr to za mało, więc <b>rozmień 1 zł</b>.</p><div class="mx-big">7 zł 130 gr − 5 zł 80 gr = <b>2 zł 50 gr</b></div>`,lxBad("8 zł 30 gr − 5 zł 80 gr = 3 zł 50 gr","2 zł 50 gr (nie wolno odjąć na odwrót: 80 − 30)"),
+    lxH("Reszta – dopełniaj"),`<p>Kosztuje 15 zł 75 gr, płacisz 20 zł. Dokładaj: <b>25 gr</b> do 16 zł i <b>4 zł</b> do 20 zł. Reszta: <b>4 zł 25 gr</b>.</p>`,
+    lxH("Najmniej banknotów"),`<p>Bankomat ma 200, 50 i 20 zł. Zwykle zaczynasz od największych, ale sprawdź końcówkę: 260 zł = 200 + 20 + 20 + 20. Gdybyś wziął 50, zostałoby 10 zł, a takiego banknotu nie ma.</p>`,
+    mxTry("120 zł 8 gr – ile to groszy?","12 008 gr"),mxTry("Masz 10 zł. Kupujesz misia za 6 zł 85 gr. Ile reszty?","3 zł 15 gr"),mxTry("120 monet po 50 gr – ile to złotych?","6 000 gr = 60 zł")]},
+  {id:"dl",name:"Jednostki długości",ic:"mm–km",tone:"#e8590c",gen:SN_DLG,b:()=>[
+    `<p>Małe rzeczy mierzysz w <b>milimetrach</b> i <b>centymetrach</b>, pokój w <b>metrach</b>, a drogę w <b>kilometrach</b>.</p>`,
+    lxT(["Równość","Zapamiętaj"],[["<b>1 cm = 10 mm</b>","małe kreski na linijce"],["<b>1 dm = 10 cm</b>","mniej więcej szerokość dłoni"],["<b>1 m = 10 dm = 100 cm</b>","duży krok dorosłego"],["<b>1 km = 1 000 m</b>","kilkanaście minut spaceru"]]),
+    lxH("Linijka"),snRuler(0,65),`<p>6 dużych i 5 małych kresek: <b>6 cm 5 mm = 65 mm</b>.</p>`,lxTip("Gdy rzecz nie leży od zera, odejmij początek: od 2 cm do 9 cm jest 7 cm, a nie 9."),
+    lxH("Na mniejszą jednostkę – mnożysz"),lxT(["Mamy","Co robisz","Wynik"],[["25 m","25 × 100","<b>2 500 cm</b>"],["3 km","3 × 1 000","<b>3 000 m</b>"],["6 m 8 cm","600 + 8","<b>608 cm</b>"],["8 km 60 m","8 000 + 60","<b>8 060 m</b>"]]),
+    lxBad("6 m 8 cm = 68 cm","6 m 8 cm = 608 cm"),lxBad("8 km 60 m = 860 m","8 km 60 m = 8 060 m"),
+    lxH("Na większą – dzielisz"),`<p>600 mm : 10 = <b>60 cm</b>. 3 000 cm : 100 = <b>30 m</b>. 50 000 m : 1 000 = <b>50 km</b>.</p>`,
+    lxH("Dodawanie i odejmowanie"),`<p>3 m 75 cm + 2 m 60 cm = 5 m <b>135 cm</b> = <b>6 m 35 cm</b>, bo 135 cm to 1 m 35 cm.</p><p>3 km 200 m − 800 m: zamień na metry: 3 200 − 800 = <b>2 400 m</b> = 2 km 400 m.</p>`,
+    lxTip("Połowa, ćwierć i półtora: pół metra = 50 cm, ćwierć metra = 25 cm, półtora kilometra = 1 500 m."),
+    mxTry("4 km 8 m – ile to metrów?","4 008 m"),mxTry("Odcinek 10 razy dłuższy niż 2 cm 4 mm?","24 mm × 10 = 240 mm = 24 cm"),mxTry("Bieżnia ma 400 m. Ile okrążeń to 10 km?","10 000 : 400 = 25")]},
+  {id:"masa",name:"Jednostki masy",ic:"g–t",tone:"#9c36b5",gen:SN_MAG,b:()=>[
+    `<p>Masa mówi, ile coś waży. Lekkie rzeczy w <b>gramach</b> i <b>dekagramach</b>, cięższe w <b>kilogramach</b>, bardzo ciężkie w <b>tonach</b>.</p>`,
+    lxT(["Równość","Przykład"],[["<b>1 dag = 10 g</b>","dwie złotówki ważą 10 g"],["<b>1 kg = 100 dag</b>","litr wody waży 1 kg"],["<b>1 kg = 1 000 g</b>","torebka cukru"],["<b>1 t = 1 000 kg</b>","słoń waży około 5 t"]]),
+    lxTip("Uwaga: 1 kg = <b>100</b> dag, ale <b>1 000</b> g. Dekagram to 10 gramów, więc dekagramów jest 10 razy mniej."),
+    lxH("Na mniejszą – mnożysz"),lxT(["Mamy","Co robisz","Wynik"],[["3 kg 5 dag","300 + 5","<b>305 dag</b>"],["7 kg 50 g","7 000 + 50","<b>7 050 g</b>"],["8 t 6 kg","8 000 + 6","<b>8 006 kg</b>"],["35 dag","35 × 10","<b>350 g</b>"]]),
+    lxBad("5 kg 5 dag = 550 dag","5 kg 5 dag = 505 dag"),
+    lxH("Na większą – dzielisz"),`<p>600 dag : 100 = <b>6 kg</b>. 4 000 g : 1 000 = <b>4 kg</b>. 30 000 kg : 1 000 = <b>30 t</b>.</p>`,
+    lxH("Zadania: najpierw ta sama jednostka"),`<p>30 dag mąki, 200 g masła i 1 kg twarogu. Zamień wszystko na dekagramy: 30 + 20 + 100 = <b>150 dag</b> = 1 kg 50 dag.</p>`,lxBad("30 dag + 200 g = 230","30 dag + 20 dag = 50 dag"),
+    lxH("Netto, brutto, tara"),lxE([["netto","sam towar"],["tara","samo opakowanie"],["brutto = netto + tara","towar razem z opakowaniem"]]),
+    mxTry("1 t 3 kg – ile to kilogramów?","1 003 kg"),mxTry("Czekoladki: netto 320 g, pudełko 2 dag. Brutto?","320 g + 20 g = 340 g"),mxTry("Ile porcji po 100 g jest w 3 kg?","3 000 : 100 = 30")]},
+  {id:"rzym",name:"System rzymski",ic:"XIV",tone:"#a61e4d",gen:SN_RZG,b:()=>{const n=a1R([1944,1492,1794,1989,1964]);return [
+    `<p>Rzymianie zapisywali liczby literami. Dziś spotkasz je przy wiekach, miesiącach, królach, rzędach w kinie i na zegarach.</p>`,
+    lxT(["Znak","Liczba"],[["I","1"],["V","5"],["X","10"],["L","50"],["C","100"],["D","500"],["M","1 000"]].map(r=>[`<b>${r[0]}</b>`,r[1]])),
+    lxH("Zasada 1: zwykle dodajesz"),`<div class="mx-big">XXVII = 10 + 10 + 5 + 1 + 1 = <b>27</b></div><p>I, X, C, M mogą stać obok siebie najwyżej <b>trzy razy</b>, a V, L i D – tylko raz.</p>`,
+    lxH("Zasada 2: mniejsza przed większą – odejmujesz"),lxT(["Para","Ile"],[["IV","5 − 1 = <b>4</b>"],["IX","10 − 1 = <b>9</b>"],["XL","50 − 10 = <b>40</b>"],["XC","100 − 10 = <b>90</b>"],["CD","500 − 100 = <b>400</b>"],["CM","1 000 − 100 = <b>900</b>"]]),
+    lxTip("Tylko te sześć par! Nie ma zapisu IL ani IC. 49 to <b>XL + IX = XLIX</b>, a 99 to <b>XC + IX = XCIX</b>."),lxBad("40 = XXXX","40 = XL"),lxBad("6 = IV","6 = VI (IV to 4)"),
+    lxH("Jak zapisać dużą liczbę?"),`<p>Rozłóż ją na tysiące, setki, dziesiątki i jedności, a potem zapisz po kolei.</p><p>${[...String(n)].map((d,i)=>+d*10**(3-i)).filter(Boolean).map(v=>`${mkN(v)} = <b>${rom(v)}</b>`).join(", ")}</p><div class="mx-big">${mkN(n)} = <b>${rom(n)}</b></div>`,
+    lxH("Jak odczytać?"),`<p>Najpierw znajdź pary z odejmowaniem, potem dodaj wszystko: MCMXXXIV = M + CM + XXX + IV = 1 000 + 900 + 30 + 4 = <b>1934</b>.</p>`,
+    lxTip("Dłuższy zapis nie znaczy większej liczby: XXXVIII to 38, a samo L to 50."),
+    mxTry("Odczytaj: LXXII","50 + 20 + 2 = 72"),mxTry("Zapisz 89","LXXX + IX = LXXXIX"),mxTry("Rzędy od XIV do XIX – ile to rzędów?","19 − 14 + 1 = 6")];}},
+  {id:"kal",name:"Kalendarz",ic:"365",tone:"#1864ab",gen:SN_KAG,b:()=>[
+    `<p>Rok ma <b>12 miesięcy</b>, czyli <b>4 kwartały</b> po 3 miesiące. Rok zwykły to <b>365 dni</b>, a przestępny <b>366</b>.</p>`,
+    lxH("Ile dni ma miesiąc?"),lxT(["Kwartał","Miesiące"],[["I","styczeń 31, luty 28 / 29, marzec 31"],["II","kwiecień 30, maj 31, czerwiec 30"],["III","lipiec 31, sierpień 31, wrzesień 30"],["IV","październik 31, listopad 30, grudzień 31"]]),
+    lxTip("Sztuczka: zaciśnij pięść i wymieniaj miesiące od pierwszej kostki. <b>Kostka = 31 dni</b>, dołek = 30 (a luty 28 / 29). Lipiec to ostatnia kostka, sierpień zaczyna znów od kostki."),
+    lxH("Rok przestępny"),`<p>Zwykle co 4 lata – numer roku dzieli się przez 4: <b>2024, 2028, 2032</b>. Wtedy jest 29 lutego.</p><p>Wyjątek: 2100 nie będzie przestępny, bo pełne setki muszą dzielić się przez 400.</p>`,
+    lxH("Który to wiek?"),`<p>Skreśl dwie ostatnie cyfry i dodaj 1: rok <b>1410</b> → 14 + 1 = <b>XV wiek</b>. Gdy rok kończy się na 00, nic nie dodawaj: <b>2000</b> → <b>XX wiek</b>.</p>`,lxBad("rok 2000 to XXI wiek","XXI wiek zaczął się 1 stycznia 2001"),
+    lxH("Zapisywanie dat"),lxT(["Zapis","Uwaga"],[["19 lipca 2020","<b>nie</b> „19 lipiec”"],["19.07.2020","kropki między liczbami"],["19 VII 2020","rzymski miesiąc – bez kropek"],["2020-07-19","tak zapisują komputery"]]),
+    lxH("Jaki będzie dzień tygodnia?"),`<p>Co <b>7 dni</b> jest ten sam dzień. Podziel przez 7 i licz tylko resztę.</p><p>Dziś wtorek, a za 30 dni? 30 = 4 × 7 + 2, więc 2 dni dalej: <b>czwartek</b>.</p>`,
+    lxH("Ile dni minie?"),`<p>Od 15 października do 18 listopada: do końca października 31 − 15 = <b>16</b>, potem <b>18</b>. Razem <b>34 dni</b>.</p>`,
+    lxTip("Rok zwykły to 52 tygodnie i 1 dzień, więc za rok ta sama data przesuwa się o jeden dzień tygodnia. Po roku przestępnym (1 stycznia) – o dwa."),
+    mxTry("Który wiek: rok 966?","9 + 1 = X wiek"),mxTry("1 grudnia to piątek. Jaki dzień będzie 25 grudnia?","24 dni = 3 × 7 + 3, więc poniedziałek"),mxTry("6 tygodni i 6 dni – ile to dni?","42 + 6 = 48")]},
+  {id:"zeg",name:"Godziny na zegarach",ic:"12:45",tone:"#0b7285",gen:SN_ZEG,b:()=>[
+    `<p>Zegar ze wskazówkami pokazuje tę samą godzinę rano i wieczorem. Zegar cyfrowy liczy <b>do 24</b>, więc po południu dodajesz <b>12</b>.</p>`,
+    `<div class="lx-clk">${[[8,15,"8:15 albo 20:15"],[1,30,"1:30 albo 13:30"],[4,45,"4:45 albo 16:45"]].map(([h,m,t])=>`<div>${clkSvg(h,m,92)}<b>${t}</b></div>`).join("")}</div>`,
+    lxTip("Krótka wskazówka – godziny, długa – minuty. O wpół krótka stoi w połowie drogi do następnej godziny."),
+    lxH("Jednostki czasu"),lxT(["Jednostka","Ile"],[["doba","<b>24</b> godziny"],["godzina","<b>60</b> minut"],["kwadrans","<b>15</b> minut"],["minuta","<b>60</b> sekund"]]),`<p>Trzy kwadranse = 45 min, półtorej godziny = 90 min.</p>`,
+    lxH("Jak to mówimy?"),lxE([["10:30","wpół do jedenastej (połowa przed 11)"],["14:45","za kwadrans trzecia po południu"],["8:20","dwadzieścia po ósmej"],["0:15","kwadrans po północy"]]),
+    lxH("Która będzie godzina?"),`<p>13:48 i jeszcze 45 minut: najpierw 12 minut do <b>14:00</b>, zostaje 33. Wynik: <b>14:33</b>.</p>`,lxBad("13:48 + 45 min = 13:93","godzina ma 60 minut, więc po 13:59 jest 14:00"),
+    lxH("Ile czasu minęło?"),`<p>Idź do pełnej godziny. Od 14:25 do 17:40:</p><ol class="mx-steps"><li>do 15:00 – 35 min</li><li>do 17:00 – 2 godz.</li><li>do 17:40 – 40 min</li></ol><p>35 + 40 = 75 min = 1 godz. 15 min, razem <b>3 godz. 15 min</b>.</p>`,
+    lxH("Przez północ"),`<p>Od 22:00 do 8:00 następnego dnia: 2 godziny do północy i 8 po północy, czyli <b>10 godzin</b>.</p>`,
+    lxTip("Zegar się <b>spieszy</b> = pokazuje za dużo, więc odejmij. <b>Spóźnia się</b> = pokazuje za mało, więc dodaj."),
+    mxTry("Film zaczyna się o 16:00 i trwa 105 minut. Kiedy koniec?","105 min = 1 godz. 45 min, więc 17:45"),mxTry("10:17, a 25 minut wcześniej?","9:52"),mxTry("Ile sekund ma godzina?","60 × 60 = 3 600")]},
+];
+/* ciekawostki: cyfry Majów, Egipt, system dwójkowy (bez quizu) */
+const snMaya=(n,s=54)=>{const b=Math.floor(n/5),d=n%5;return `<svg width="${s}" height="${s}" viewBox="0 0 60 60" role="img" aria-label="${n} cyframi Majów" fill="currentColor">${[...Array(d).keys()].map(i=>`<circle cx="${30+(i-(d-1)/2)*13}" cy="${48-b*11}" r="4.5"/>`).join("")}${[...Array(b).keys()].map(i=>`<rect x="6" y="${49-i*11}" width="48" height="5" rx="2.5"/>`).join("")}</svg>`;};
+const snEgy=n=>{const g={1:'<path d="M8 6v24"/>',10:'<path d="M3 30V16a7 7 0 0 1 14 0v14"/>',100:'<path d="M14 30C2 28 2 8 11 8c7 0 7 11 0 11-4 0-4-6 0-6"/>'};return `<span style="display:inline-flex;flex-wrap:wrap;gap:2px" role="img" aria-label="${n} po egipsku">${[100,10,1].map(v=>`<svg width="20" height="36" viewBox="0 0 20 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">${g[v]}</svg>`.repeat(Math.floor(n/v)%10)).join("")}</span>`;};
+const snBin=n=>{const K=[64,32,16,8,4,2,1];return `<table class="lx-t" style="text-align:center"><tbody><tr>${K.map(k=>`<td>${k}</td>`).join("")}</tr><tr>${K.map(k=>`<td><b${n&k?' class="mx-hi"':""}>${n&k?1:0}</b></td>`).join("")}</tr></tbody></table>`;};
+const SN_FUN={id:"fun",name:"Ciekawostki",ic:"🤩",tone:"#f08c00",b:()=>{const m=shuffle([7,12,13,16,18,19]).slice(0,2),b=mxR(20,99),K=[64,32,16,8,4,2,1].filter(k=>b&k);return [
+  `<p>Tego nie będzie na sprawdzianie – ale fajnie wiedzieć!</p>`,
+  lxH("🗿 Majowie: kropki i kreski"),`<p>Kropka to 1, a kreska to 5. Dla zera Majowie mieli osobny znak – muszlę.</p>`,`<div class="lx-clk">${[3,5,8,11,14,17].map(n=>`<div>${snMaya(n)}<b>${n}</b></div>`).join("")}</div>`,...m.map(n=>mxTry(`Jaka to liczba? ${snMaya(n,44)}`,`${Math.floor(n/5)} × 5 + ${n%5} = ${n}`)),
+  lxH("🐫 Egipt: znaki do policzenia"),`<p>Kreska to 1, pałąk to 10, a zwój liny to 100. Rysowali po prostu tyle znaków, ile trzeba.</p>`,`<div class="lx-clk">${[14,32,123].map(n=>`<div>${snEgy(n)}<b>${n}</b></div>`).join("")}</div>`,mxTry(`Jaka to liczba? ${snEgy(241)}`,"2 × 100 + 4 × 10 + 1 = 241"),
+  lxH("🇮🇳 Skąd są nasze cyfry?"),`<p>Cyfry 0–9 wymyślono w <b>Indiach</b>. Do Europy przynieśli je Arabowie, dlatego mówimy „cyfry arabskie”.</p>`,
+  lxH("💻 System dwójkowy"),`<p>Komputer zna tylko dwie cyfry: <b>0</b> i <b>1</b>. Każde miejsce jest warte 2 razy więcej niż poprzednie: 1, 2, 4, 8, 16…</p><p>${b} = ${K.join(" + ")}</p>${snBin(b)}<p>Kod liczby ${b} to <b>${b.toString(2)}</b> (zera z przodu pomijamy).</p>`,mxTry("Jaka liczba ma kod 1101?","8 + 4 + 1 = 13"),mxTry("Zakoduj 9","8 + 1, czyli 1001"),
+  lxH("🔭 Większe niż miliard"),lxT(["Nazwa","Ile zer"],[["bilion","12"],["biliard","15"],["trylion","18"],["kwadrylion","24"]]),
+  lxH("🧠 Zagadka na koniec"),mxTry("Na zegarze ze wskazówkami, który stoi, godzina zgadza się dwa razy na dobę. A na zegarze, który codziennie spieszy się o minutę – co ile dni?","Musi uciec o całe 12 godzin, czyli 720 minut – dopiero po 720 dniach!")];}};
+const SN_BY=Object.fromEntries(SN_TOPICS.map(t=>[t.id,t]));
+const snQs=id=>(id==="all"?shuffle(SN_TOPICS.flatMap(t=>mkPick(t,3))):mkPick(SN_BY[id],12)).map(mkQ).map(q=>({...q,why:q.why.replace(/godz\.(<\/b>)?\./g,"godz.$1")})); // bez podwójnej kropki po „godz.”
+const snLast=id=>doneStats(loadHist().filter(s=>s.subj==="mat"&&s.status==="done"&&s.cfg&&s.cfg.mode==="sysz"&&s.cfg.topic===id));
+const snStart=id=>enStart(()=>snQs(id),{subj:"mat",mode:"sysz",topic:id,title:id==="all"?"Przed klasówką":SN_BY[id].name,unit:"zadań"});
+function renderSn(){const left=SN_TOPICS.filter(t=>!mkOk(t.id)).length,l=snLast("all");
+  $("mats-all").classList.toggle("lxl",left>0);$("mats-all-s").textContent=left?`🔒 Najpierw wszystkie lekcje (zostało ${left})`:l?lastTxt(l):`Wszystkie ${SN_TOPICS.length} tematów · ${SN_TOPICS.length*3} zadań`;
+  const tile=(t,at,box,sub,lk)=>`<button type="button" class="tile mt${lk?" lxl":""}" data-${at}="${t.id}" data-new="${SN_NEW}" style="--gc:${t.tone}"><span class="wm" aria-hidden="true">${esc(t.ic)}</span>${box}<span class="tt">${t.name}</span><small>${sub}</small></button>`;
+  $("mats-les").innerHTML=SN_TOPICS.map(t=>tile(t,"l",okMine("mat:"+t.id)?'<span class="mt-last"><b>✓ Rozumiem</b></span>':"",mkOk(t.id)?"Lekcja + quiz":"Przeczytaj i odblokuj quiz")).join("")+tile(SN_FUN,"l","","Majowie, Egipt, komputery – poza sprawdzianem");
+  $("mats-quiz").innerHTML=SN_TOPICS.map(t=>tile(t,"t",statBox(snLast(t.id)),mkOk(t.id)?"12 zadań":LOCK_TXT,!mkOk(t.id))).join("");
+  newBadges();}
+let SNC=null;
+const snEnd=t=>t===SN_FUN?"":okEnd("mat:"+t.id,mkOk(t.id),'<button type="button" class="go-btn" id="sn-quiz">Sprawdź się – 12 zadań ▶</button>',"quiz");
+function snOpen(t){SNC=t;$("matsv").querySelector("h1").textContent=t.name;
+  $("matsv-body").innerHTML=t.b().join("").replace(/>[^<]+/g,x=>x.replace(/(\d) (?=\d{3}(?!\d))/g,"$1"+NB))+`<div class="lx-end" id="sn-end">${snEnd(t)}</div>`;go("matsv");}
+const snNeed=t=>{if(!t||mkOk(t.id)) return false;toast("🔒 Najpierw lekcja – na jej końcu odblokujesz quiz");snOpen(t);return true;};
+$("mat-t-sys").addEventListener("click",()=>go("mats"));
+$("mats-les").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b) snOpen(SN_BY[b.dataset.l]||SN_FUN);});
+$("mats-quiz").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&!snNeed(SN_BY[b.dataset.t])) snStart(b.dataset.t);});
+$("mats-all").addEventListener("click",()=>{if(!snNeed(SN_TOPICS.find(t=>!mkOk(t.id)))) snStart("all");});
+$("matsv-body").addEventListener("click",e=>{if(e.target.closest("#sn-quiz")&&SNC) snStart(SNC.id);});
 
 /* ===== Edukacja zdrowotna: pytania z lekcji (karta „Zdrowie jako wartość” i zeszyt), quiz z angielskiego (enStart) =====
    Pytanie: {q, c, bad:[złe], why} – why to zdanie z notatki. Prawda/fałsz: c "Prawda"/"Fałsz", bez bad.
@@ -6659,7 +6960,7 @@ if(syncOn()) syncSoon(2500);
 const CUP_SUBJ={mat:"Matematyka",pl:"Polski",en:"Angielski",zd:"Edukacja zdrowotna",his:"Historia",nat:"Przyroda",sz:"Szachy",lg:"Łamigłówki"};
 const CUP_CATS=[
   {id:"mat×",subj:"mat",name:"Mnożenie",base:150},{id:"mat:",subj:"mat",name:"Dzielenie",base:150},
-  {id:"mat+",subj:"mat",name:"Dodawanie",base:100},{id:"mat−",subj:"mat",name:"Odejmowanie",base:100},{id:"mat-kart",subj:"mat",name:"Kartkówka: duże liczby",base:80},
+  {id:"mat+",subj:"mat",name:"Dodawanie",base:100},{id:"mat−",subj:"mat",name:"Odejmowanie",base:100},{id:"mat-kart",subj:"mat",name:"Kartkówka: duże liczby",base:80},{id:"mat-sys",subj:"mat",name:"Systemy zapisywania liczb",base:100},
   {id:"pl-slowka",subj:"pl",name:"Słówka: ó/u, rz/ż, ch/h",base:75},{id:"pl-dyktando",subj:"pl",name:"Dyktanda",base:75},
   {id:"pl-znaczenia",subj:"pl",name:"Znaczenie słów",base:100},
   {id:"en-tobe",subj:"en",name:"To be",base:50},{id:"en-slowka",subj:"en",name:"Słówka angielskie",base:75},{id:"en-zdania",subj:"en",name:"Zdania",base:100},{id:"en-a1",subj:"en",name:"Podstawy A1",base:60},{id:"en-czas",subj:"en",name:"Godziny",base:60},{id:"en-whose",subj:"en",name:"Czyje to?",base:60},{id:"en-things",subj:"en",name:"Our things",base:60},{id:"en-family",subj:"en",name:"Family and friends",base:60},
@@ -6671,7 +6972,7 @@ const CUP_LV=[{k:"b",name:"Brąz",to:"brązu",x:1,c:"#cd7f32"},{k:"s",name:"Sreb
   {k:"g",name:"Złoto",to:"złota",x:8,c:"#f2c230"},{k:"d",name:"Diament",to:"diamentu",x:20,c:"#4dd4ff"}];
 const CUP_STEPS=[20,30,50,75,100,150,200,300,400,500,750,1000,1500,2000,3000,4000,5000,7500,10000];
 const PARENT_KEYS=["cups","cupRewards","mods","tasks","szLimit","szRules","lgLimit","lgRules","boLimit","boRules","brLimit","brRules","thLimit","thRules","flLimit","flRules"]; // ustawia rodzic – przy konflikcie wygrywa wersja z bazy
-const cupCat=(s,r)=>{const sj=s.subj||"mat";if(sj==="zd"||sj==="his"||sj==="nat") return sj;if(sj==="mat"&&s.cfg&&s.cfg.mode==="kart") return "mat-kart";return sj==="mat"?"mat"+(Array.isArray(r.t)?r.t[1]:""):sj+"-"+((s.cfg&&s.cfg.mode)||(sj==="en"?"tobe":"slowka"));};
+const cupCat=(s,r)=>{const sj=s.subj||"mat";if(sj==="zd"||sj==="his"||sj==="nat") return sj;if(sj==="mat"&&s.cfg&&s.cfg.mode==="kart") return "mat-kart";if(sj==="mat"&&s.cfg&&s.cfg.mode==="sysz") return "mat-sys";return sj==="mat"?"mat"+(Array.isArray(r.t)?r.t[1]:""):sj+"-"+((s.cfg&&s.cfg.mode)||(sj==="en"?"tobe":"slowka"));};
 function cupCounts(H){const c={};for(const s of H) for(const r of s.recs||[]) if(r.ok){const k=cupCat(s,r);c[k]=(c[k]||0)+recW(s,r);}return c;} // punkty, nie liczba zadań
 const cupBase=(P,id)=>(P&&P.cups&&+P.cups[id])||CUP_CATS.find(x=>x.id===id).base;
 const cupLevel=(n,base)=>CUP_LV.reduce((l,L,k)=>n>=base*L.x?k:l,-1);
@@ -6845,7 +7146,7 @@ const PTS_INFO=[
     ["+ − czterocyfrowe bez / z przeniesieniem","2300+1200 / 4567+2789","6 / 7"],
     ["× przez 1, 2 albo 10","7×2, 10×4",1],["× tabliczka","4×7",2],["× trudna tabliczka (6–9 × 6–9)","7×8",3],["× pełne dziesiątki","40×30, 23×10",3],
     ["× dwucyfrowa przez jednocyfrową","23×7",4],["× dwucyfrowa przez dwucyfrową","23×17",6],
-    [": odwrotność tabliczki","56:7","jak mnożenie + 1"],[": dowolne","390:5",4],[": z ułamkiem w wyniku","7:2 = 3,5",6],["Kartkówka – wstaw znak, fakty, o 1 większa","4 500 ▢ 5 400",1],["Kartkówka – zapis i porównywanie, łatwiejsze rachunki","47 × 100",2],["Kartkówka – trudniejsze rachunki, zadania z treścią","30 × 400",3]]],
+    [": odwrotność tabliczki","56:7","jak mnożenie + 1"],[": dowolne","390:5",4],[": z ułamkiem w wyniku","7:2 = 3,5",6],["Kartkówka – wstaw znak, fakty, o 1 większa","4 500 ▢ 5 400",1],["Kartkówka – zapis i porównywanie, łatwiejsze rachunki","47 × 100",2],["Kartkówka – trudniejsze rachunki, zadania z treścią","30 × 400",3],["Systemy liczb – proste pytania, znaki, miesiące","Który miesiąc to IX?",1],["Systemy liczb – zamiana jednostek, porównywanie, odczytywanie","7 m = ▢ cm",2],["Systemy liczb – dwie jednostki, obliczanie czasu i dni, zadania z treścią","8 zł 30 gr − 5 zł 80 gr",3]]],
   ["Polski",[["Słówka ó/u, rz/ż, ch/h","g_ra",2],["Słówka – trudne słowo","_ierarchia",3],["Dyktando – każda luka","mo_e",2],
     ["Znaczenie słów – łatwe / średnie / trudne","ponury / skrupulatny / lakoniczny","2 / 3 / 5"],["…za synonim, przeciwieństwo albo zdanie z luką","","+1"]]],
   ["Angielski",[["To be – odmiana i am / is / are","On jest → He is",1],["To be – pytania i Who / What","Is he red?",2],["To be – krótkie odpowiedzi","Yes, she is.",2],
@@ -7010,7 +7311,7 @@ $("t-help").addEventListener("click",()=>openHelp());
    mods[k]===false = ukryte; brak klucza = widoczne. Przedmiot znika, gdy wszystkie jego moduły są wyłączone.
    Podsumowanie do lig niesie listę przedmiotów (subj._on), więc w rankingu przedmiotu nie ma dzieci bez dostępu do niego. */
 const MODS=[
-  {g:"Matematyka",items:[{k:"mat-kart",nw:1,name:"Kartkówka 3.12",sub:"system dziesiątkowy, porównywanie, duże liczby"},{k:"mat-nauka",nw:1,name:"Nauka: sposoby z całego świata",sub:"kreski, kratka, palce, egipskie"},{k:"mat-tab",name:"Tabliczka mnożenia",sub:"20 działań do 100"},{k:"mat-div",name:"Dzielenie z tabliczki",sub:"np. 56 : 7"},
+  {g:"Matematyka",items:[{k:"mat-sys",ask:"2026-12-22",name:"Systemy zapisywania liczb",sub:"cały rozdział: pieniądze, jednostki, rzymskie, kalendarz, zegar"},{k:"mat-kart",nw:1,name:"Kartkówka 3.12",sub:"system dziesiątkowy, porównywanie, duże liczby"},{k:"mat-nauka",nw:1,name:"Nauka: sposoby z całego świata",sub:"kreski, kratka, palce, egipskie"},{k:"mat-tab",name:"Tabliczka mnożenia",sub:"20 działań do 100"},{k:"mat-div",name:"Dzielenie z tabliczki",sub:"np. 56 : 7"},
     {k:"mat-muldiv",name:"Mnożenie i dzielenie",sub:"30 działań do 100"},{k:"mat-addsub",name:"Dodawanie i odejmowanie",sub:"do 1000"},
     {k:"mat-tens",name:"Pełne dziesiątki",sub:"np. 40 × 30"},{k:"mat-hard",name:"Poćwicz trudne",sub:"działania z błędami"},{k:"mat-own",name:"Ułóż własne",sub:"własne działania i zakresy"}]},
   {g:"Polski",items:[{k:"pl-slowka",name:"Słówka",sub:"ó/u, rz/ż, ch/h"},{k:"pl-dyktando",name:"Dyktanda",sub:"cały tekst z lukami"},{k:"pl-znaczenia",name:"Znaczenie słów",sub:"quiz i słowo dnia"}]},
@@ -7028,11 +7329,11 @@ const MODS=[
 // stare ustawienie mods.mat === false (cała matematyka) wyłącza wszystkie jej kafle
 // moduł dodany później (nw) bez zapisu u dziecka: wyłączony, gdy rodzic wyłączył wszystkie starsze moduły przedmiotu
 const MOD_OLD={};MODS.forEach(g=>g.items.forEach(x=>{if(x.nw) MOD_OLD[x.k]=g.items.filter(y=>!y.nw&&!y.ask).map(y=>y.k);}));
-/* Sekcja czekająca na decyzję rodzica: ask:"rrrr-mm-dd" (dzień dodania) w MODS → {k,name,sub,ask,open?}; open = podgląd dla rodzica.
-   mods[k]: brak = nikt nie zdecydował (dziecko i gość jej nie widzą), true = pokazana, false = ukryta. Rodzic sam widzi wszystkie.
+/* Sekcja domyślnie wyłączona: ask:"rrrr-mm-dd" (dzień dodania) w MODS → {k,name,sub,ask}; zwykły przełącznik w „Co widzi dziecko”, przez 7 dni ze znaczkiem „nowe” przy tytule.
+   mods[k]: true = pokazana, brak albo false = ukryta (też u gościa). Rodzic sam widzi wszystkie.
    Dla jednego dziecka = włączona tylko u niego. Kafel i ekran oznacz data-mod / data-vmod, a lekcję (NAT, HIS, LX, NAT_SPR) polem mod. */
-const ASKS=MODS.flatMap(g=>g.items.filter(x=>x.ask).map(x=>({...x,g:g.g}))),ASK_BY=Object.fromEntries(ASKS.map(x=>[x.k,x]));
-const askNew=x=>Date.now()<new Date(x.ask+"T00:00").getTime()+7*864e5; // „nowe” u rodzica przez 7 dni od dodania, jak znaczek na kaflu; potem sekcja zostaje na liście bez „nowe”
+const askNew=x=>x.ask&&Date.now()<new Date(x.ask+"T00:00").getTime()+7*864e5;
+const ASK_BY=Object.fromEntries(MODS.flatMap(g=>g.items.filter(x=>x.ask).map(x=>[x.k,x])));
 const amParent=()=>!!(ME&&ME.role==="parent");
 function modOn(k,P=PREFS){
   const M=P&&P.mods||{},sj=k.split("-")[0];
@@ -7089,24 +7390,9 @@ function applyMods(){
   if($("t-lig")&&!modOn("lig")) $("t-lig").hidden=true;
   // kafel dla rodzica na samej górze
   $("t-kidcfg").hidden=!(ME&&ME.role==="parent");$("t-ptask").hidden=!(ME&&ME.role==="parent");
-  $("t-admin").hidden=!(ME&&ME.admin);nmBar();
+  $("t-admin").hidden=!(ME&&ME.admin);
   if(CUR==="nat") renderNat();if(CUR==="his") renderHis();if(CUR==="enl") renderEnl();modGuard();
 }
-
-/* Nowe sekcje bez decyzji: podpis na kaflu „Co widzi dziecko” i licznik przy imieniu dziecka; decyzja zapada przy zapisie w tym widoku */
-let NM=null; // {id dziecka: moduły}
-async function loadAsk(){
-  if(!(amParent()&&ME.active&&ASKS.length)){NM=null;return nmBar();}
-  try{
-    if(!FAMILY){const {data,error}=await SB.from("profiles").select("id,name,role").eq("family_id",ME.family);if(error) throw error;FAMILY=(data||[]).filter(p=>p.role==="student");}
-    const ids=FAMILY.map(p=>p.id),{data,error}=ids.length?await SB.from("settings").select("user_id,prefs").in("user_id",ids):{data:[]};if(error) throw error;
-    NM=Object.fromEntries(ids.map(id=>{const x=data.find(d=>d.user_id===id);return [id,modsNorm(x&&x.prefs&&x.prefs.mods)];}));
-  }catch(e){}
-  nmBar();}
-const nmWait=kid=>NM&&NM[kid]?ASKS.filter(x=>askNew(x)&&NM[kid][x.k]===undefined):[];
-function nmBar(){const w=amParent()&&FAMILY?FAMILY.map(p=>[p.name||"–",nmWait(p.id).length]).filter(x=>x[1]):[];
-  $("t-kidcfg").classList.toggle("has-ask",w.length>0);$("t-kidcfg-s").textContent=w.length?"Nowe sekcje do włączenia: "+w.map(([n,c])=>`${n} ${c}`).join(" · "):"Wybierz przedmioty i moduły dla dziecka";
-  document.querySelectorAll("#kc-kids button").forEach(b=>{const n=nmWait(b.dataset.id).length;b.querySelector("i")?.remove();if(n) b.insertAdjacentHTML("beforeend",`<i style="font-style:normal"> · nowe: ${n}</i>`);});}
 
 /* widok rodzica: wybór dziecka, przełączniki modułów, zapis do ustawień dziecka w bazie */
 let KC={kid:null,prefs:null,mods:{},base:{},open:new Set()};
@@ -7120,22 +7406,20 @@ async function renderKidCfg(){
   if(!KC.prefs){
     list.innerHTML='<p class="abnote">Wczytuję ustawienia…</p>';
     try{const {data,error}=await SB.from("settings").select("prefs,plp").eq("user_id",KC.kid).maybeSingle();if(error) throw error;
-      KC.prefs=data?data.prefs||{}:{};KC.mods=modsNorm(KC.prefs.mods);KC.base={...KC.mods};
-      MODS.forEach((g,gi)=>{if(g.items.some(x=>x.ask&&askNew(x)&&KC.mods[x.k]===undefined)) KC.open.add(gi);});} // przedmiot z nową sekcją od razu rozwinięty
+      KC.prefs=data?data.prefs||{}:{};KC.mods=modsNorm(KC.prefs.mods);KC.base={...KC.mods};}
     catch(x){list.innerHTML='<p class="abnote">Nie udało się wczytać ustawień – sprawdź internet.</p>';return;}
   }
   const name=(FAMILY.find(p=>p.id===KC.kid)||{}).name||"Dziecko";
   $("kc-save").hidden=false;$("kc-save").textContent=`Zapisz dla: ${name}`;
   // grupa = przełącznik całego kafla (widoczny od razu) + rozwijana lista modułów w środku (gdy jest ich więcej niż jeden)
   list.innerHTML=MODS.map((g,gi)=>{const n=g.items.filter(x=>modOn(x.k,{mods:KC.mods})).length,many=g.items.length>1,acc=many&&!g.always,open=many&&(g.always||KC.open.has(gi));
-    const sum=n===g.items.length?(many?"wszystko włączone":"włączone"):n?`włączone: ${n} z ${g.items.length}`:"wyłączone",wait=x=>x.ask&&askNew(x)&&KC.mods[x.k]===undefined,w=g.items.filter(wait).length;
-    return `<div class="kc-head${n?" on":""}"><button type="button" class="kc-acc" ${acc?`data-g="${gi}" aria-expanded="${open}"`:"disabled"}><span><b>${g.g}</b><small>${sum}${w?` · nowe: ${w}`:""}</small></span>${acc?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>':""}</button>`+
+    const sum=n===g.items.length?(many?"wszystko włączone":"włączone"):n?`włączone: ${n} z ${g.items.length}`:"wyłączone";
+    return `<div class="kc-head${n?" on":""}"><button type="button" class="kc-acc" ${acc?`data-g="${gi}" aria-expanded="${open}"`:"disabled"}><span><b>${g.g}</b><small>${sum}</small></span>${acc?'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>':""}</button>`+
       `<button type="button" class="kc-master${n?" sel":""}" data-all="${gi}" role="switch" aria-checked="${n>0}" aria-label="${g.g} – cały kafel"><i class="tg" aria-hidden="true"></i></button></div>`+
-      (many?`<div class="grp"${open?"":" hidden"}>`+[...g.items.filter(x=>x.ask),...g.items.filter(x=>!x.ask)].map(x=>{const on=modOn(x.k,{mods:KC.mods});
-      const row=`<button type="button" class="row sw${on?" sel":""}" data-k="${x.k}" aria-pressed="${on}"><span class="rt">${x.ask?`<span class="kc-for">${wait(x)?"Nowe · t":"T"}ylko dla: ${esc(name)}</span>`:""}<b>${x.name}</b><small>${x.sub}${x.ask?on?" · włączone tylko u tego dziecka":" · to dziecko tego nie widzi":""}</small></span><i class="tg" aria-hidden="true"></i></button>`;
-      return x.ask?`<div class="kc-ask">${row}${x.open?`<button type="button" class="kc-peek" data-peek="${x.k}">Zobacz, co jest w środku ›</button>`:""}</div>`:row;}).join("")+`</div>`:"");}).join("")+
+      (many?`<div class="grp"${open?"":" hidden"}>`+g.items.map(x=>{const on=modOn(x.k,{mods:KC.mods});
+      return `<button type="button" class="row sw${on?" sel":""}" data-k="${x.k}" aria-pressed="${on}"><span class="rt"><b>${x.name}${askNew(x)?' <span class="kc-new">nowe</span>':""}</b><small>${x.sub}</small></span><i class="tg" aria-hidden="true"></i></button>`;}).join("")+`</div>`:"");}).join("")+
     `<div class="lbl">Tak zobaczy ekran startowy</div><div class="kc-phone" aria-hidden="true"><div class="kc-inner" id="kc-inner"></div></div>`;
-  kcPreview();nmBar();
+  kcPreview();
 }
 // podgląd: kopia prawdziwego ekranu startowego w skali, z kaflami tak, jak zobaczy je dziecko
 function kcPreview(){
@@ -7150,7 +7434,6 @@ function kcPreview(){
 }
 $("kc-kids").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.id===KC.kid) return;KC={kid:b.dataset.id,prefs:null,mods:{},base:{},open:KC.open};renderKidCfg();});
 $("kc-list").addEventListener("click",e=>{
-  const pk=e.target.closest("[data-peek]");if(pk) return ASK_BY[pk.dataset.peek].open();
   const a=e.target.closest("button[data-g]");if(a){const g=+a.dataset.g;KC.open.has(g)?KC.open.delete(g):KC.open.add(g);renderKidCfg();return;}
   // cały kafel: coś włączone → wyłącz wszystko w grupie, wszystko wyłączone → włącz wszystko
   const m=e.target.closest("button[data-all]");if(m){const g=MODS[+m.dataset.all],any=g.items.some(x=>modOn(x.k,{mods:KC.mods}));
@@ -7163,8 +7446,7 @@ $("kc-save").addEventListener("click",async()=>{
   const b=$("kc-save");b.disabled=true;
   // tylko różnice względem wczytanych – limit partii ustawia się w Zasadach szachów (#szrules)
   const kid=KC.kid,ch={};for(const k of new Set([...Object.keys(KC.base),...Object.keys(KC.mods)])) if(KC.base[k]!==KC.mods[k]) ch[k]=KC.mods[k];
-  ASKS.forEach(x=>{if(KC.mods[x.k]===undefined) ch[x.k]=false;}); // zapis = decyzja: niewłączona nowa sekcja zostaje ukryta
-  try{const r=await kidModsSave(kid,ch);if(NM) NM[kid]=r.mods;if(KC.kid===kid){KC.prefs=r.prefs;KC.mods={...r.mods};KC.base={...r.mods};renderKidCfg();}
+  try{const r=await kidModsSave(kid,ch);if(KC.kid===kid){KC.prefs=r.prefs;KC.mods={...r.mods};KC.base={...r.mods};renderKidCfg();}
     $("kc-msg").textContent="Zapisane. Telefon dziecka zmieni się przy najbliższym otwarciu aplikacji.";}
   catch(x){$("kc-msg").textContent=acctErr(x);}
   b.disabled=false;
@@ -7215,7 +7497,6 @@ async function loadReqs(){
     if(ME&&ME.role==="parent"&&ME.active){const r=await SB.rpc("family_requests");if(!r.error) REQS.kids=r.data||[];}
   }catch(e){}
   reqBar();if(CUR==="reqs") renderReqs();
-  await loadAsk();
 }
 function reqBar(){$("t-admin").hidden=!(ME&&ME.admin);const n=REQS.fams.length+REQS.kids.length,el=$("t-req");el.hidden=!n;if(!n) return;
   $("t-req-s").textContent=[REQS.kids.length?`${REQS.kids.map(k=>k.name).join(", ")} ${REQS.kids.length>1?"chcą":"chce"} dołączyć do rodziny`:"",REQS.fams.length?`nowe rodziny: ${REQS.fams.length}`:""].filter(Boolean).join(" · ");}
@@ -9659,7 +9940,7 @@ function gameBegin(){
   PW=PD=PZ=EN=null;
 }
 // odtworzenie gry z migawki
-const enMakeFor=(c,n)=>c.subj==="mat"?()=>mkQs(c.topic||"all"):c.subj==="his"?()=>hisQs(c.mode):c.subj==="nat"?()=>natQs(c.mode):c.subj==="zd"?(c.mode==="spr"?zdAll:()=>zdTopic(c.mode))
+const enMakeFor=(c,n)=>c.subj==="mat"?()=>(c.mode==="sysz"?snQs:mkQs)(c.topic||"all"):c.subj==="his"?()=>hisQs(c.mode):c.subj==="nat"?()=>natQs(c.mode):c.subj==="zd"?(c.mode==="spr"?zdAll:()=>zdTopic(c.mode))
   :c.mode==="a1"?()=>a1Qs(c.topic||"mix",n):c.mode==="czas"?()=>timeQs(c.topic||"mix",n):c.mode==="whose"?()=>whQs(c.topic||"mix",n):c.mode==="things"?()=>otQs(c.topic||"mix",n):c.mode==="family"?()=>ffQs(c.topic||"mix",n):c.mode==="tobe"?()=>enToBeQs(n,c.types||["form"]):()=>enVocabQs(c.mode,{lvl:c.lvl||"a1",dir:c.dir||"mix",topics:c.topics||[],n});
 function resumeGame(g){
   if(g.type==="pw"){PW={id:g.id,start:g.start,cfg:g.cfg,i:g.i,recs:g.recs,words:g.words.map(f=>WORDS.find(w=>w.full===f)),wrong:[],locked:false,over:false};
